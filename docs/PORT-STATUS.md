@@ -72,7 +72,7 @@ python3 scripts/porting-record.py check --device ../UniXNU-instantnoodlep   # 13
   `nx_superblock` 的卷 UUID（当前 `REQUIRED_OS_VOLUME_UUID`）。
 - `[kernel.prelink] early_security_init`：需要在本 kernelcache 里测未滑动 AMFI 地址；
   未测前 emit_prelink 跳过该钩子。
-- DRAM 实际容量（8 GiB 是 SKU 标称值，需在整机上确认）。
+- DRAM：2026-11-23 Android root 已确认 8 GiB 地址 span 和三段 live FDT bank；4 GiB DarwinBoot 窗口请求与 EFI 实际分配地址仍待临时启动验证（见第 9 节）。
 - `[ipsw.sha256]` 里两个 `.dmg` 与 DeviceTree 成员的 pin。
 
 ## 6. 2026-11-20 第二段：D → C
@@ -93,8 +93,10 @@ python3 scripts/porting-record.py check --device ../UniXNU-instantnoodlep   # 13
 - 已建 `src/uefi-instantnoodlep`（overlay 结构 + DSC + Resources 配置 + sync 脚本 + FACTS 文档），
   三个未知量列在 `docs/FACTS.md`：FD 载入窗口、面板时序/DSC、固件 DTB。
 
-**下一步需要你配合的一件事**：让手机进一次 Android（或 TWRP），我抓 `/proc/device-tree` 与
-`/proc/iomem`，一次把上面三个量和板级 DTS 全部落定。没有这一步，D 能跑完但 C 只能停在骨架。
+**已完成（2026-11-23）**：手机恢复 Android 并取得 ADB root；已采集 live `/proc/device-tree`、
+`/proc/iomem`、SoC/UFS/CPU 与 reserved-memory 证据，见第 9 节及
+`docs/evidence/2026-11-23-android-root-inventory.md`。固件内 EFI ConventionalMemory 的真实窗口仍未采集；
+4 GiB 配置只是首启请求，不能视为已验证。
 
 ## 7. 2026-11-20 第三段：原厂固件包 + C 落地
 
@@ -115,3 +117,20 @@ super.img（8 GiB）含 vendor 的 a650/s6sy791/UFS 固件，留待存储/GPU/�
 **C 进展**：overlay 已合并进 Mu-Silicium 底座（/root/mu-silicium），board.toml [firmware]
 packages/submodules/patches 补全（MuPatches 4 个，AsmMacroLib 已上游化），[bootimg.image] 对齐
 验证值（base 0 / page 4096 / tags 0x100）。固件构建已发起（初始化 Mu 子模块中）。
+
+## 8. 2026-11-23 当前设备状态
+
+- 设备现已进入 Android 13（`IN2020_13.1.0.185(CN01)`），ADB root 已通过 `/debug_ramdisk/su` 验证。
+- UniXNU 的 `unique_chip_id` 是生成 `IOPlatformUUID` 的非零 u64 **软件身份种子**，不是 SoC serial 或 fastboot serial；应在主机生成并在忽略的本地构建配置中稳定保存。详见官方 [设备树指南](https://unixnu.com/zh/porting/device-tree) 和 UniXNU `docs/devices/nuwa.md`。
+- 本次从 `/sys/devices/soc0/serial_number` 读取的硬件 serial 不作为 seed，也不写入仓库；此前记录的 fastboot slot 状态只作为历史快照。
+- 实测明细见 `docs/evidence/2026-11-23-android-root-inventory.md`。新的非零 64 位软件身份 seed 已生成并保存在会话私有文件 `files/platform-seed.local.toml`，未写入设备仓库；构建前应复制到忽略的 `unixnu.local.toml` 并长期复用。板级现在请求 4 GiB 连续 DarwinBoot 窗口，首个临时启动必须核对 EFI 的实际 `PhysicalBase/MemorySize` 后再继续。
+- 菜单镜像：用户已删除此前验证过的镜像和旧 UEFI 源码，手机保持 Android，本轮未重启或 fastboot。官方 Mu-Silicium 基座已重建工作树；stock boot DTB 已恢复，但最终 4 MiB stack 与 EFI Free/Reserved descriptors 尚需从原厂 XBL/UEFI 输入和实测数据推导。当前 WSL 启动仍报 VHDX sharing violation，且 Windows 缺 Python/clang/make；证据和构建环境就绪前不生成/启动候选镜像。
+- stock boot DTB 已从原厂 `boot.img` 提取并核验：11,028,247 B，文件偏移 `0x02C78000`，SHA-256 `0575e440d24fb55cbb4d6bf0099fe923e9bfddec528c4655e38f5d8691e60552`；仅保存在 Mu-Silicium 工作树的忽略路径。它不是 939,951 B 的 UEFI FDT；后者和此前的精确 IN2020 Free/Reserved descriptors、最终 stack 仍未找回。详见 `docs/evidence/2026-11-23-stock-boot-dtb.md`。
+
+## 9. 2026-11-23 Android root 实测
+
+- 设备识别：IN2020 / OnePlus8Pro，SoC `kona` / SM8250，SoC ID 356（0x164），revision 2.1；QCOM FDT board tuple 为 `0x10008/0`。Android FDT 根 model 为 `Qualcomm Technologies, Inc. kona MTP 19811`。
+- CPU：`cpu@0` 至 `cpu@700` 共 8 核，Linux `present` 和 `online` 均为 `0-7`。
+- 内存：`MemTotal=7,708,100 kB`。live FDT 的三段 DRAM 为 `0x80000000+0x3bb00000`、`0xc0000000+0xc0000000`、`0x180000000+0x100000000`，中间有 69 MiB 空洞。ADT 仍按生成器要求描述 8 GiB 地址 span；XNU 的受管物理范围由 DarwinBoot `boot_args` 给出。板级现在请求 4 GiB 连续窗口 `owned_memory_size=0x100000000`，依据 Android 将 `0x100000000-0x1ffffffff` 标为连续 System RAM。实际 EFI ConventionalMemory 尚未观测，首个临时启动必须确认分配地址和大小；8796 多段 exclusion 路径未启用。
+- UFS：live FDT 兼容项为 `qcom,ufshc`，寄存器 `0x1d84000/0x3000`、ICE `0x1d90000/0x8000`，SPI `0x109`；PHY `qcom,ufs-phy-qmp-v4` 位于 `0x1d87000/0xe00`；apps-SMMU 为 `0x15000000/0x100000`，TCU `0x15182000/0x20`。UFS 节点没有 `iommus` 属性，和已有 stock DT 记录相符。
+- 厂商 reserved-memory 的实时 `reg` 列表与命令记录在上述证据文件中；首次 DarwinBoot/XNU 内存交接和实际 UFS DMA/块读仍未验证。
