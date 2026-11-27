@@ -35,7 +35,6 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 300
     env:
-      DEVELOPER_DIR: /Applications/Xcode_${{ inputs.xcode }}.app/Contents/Developer
       TARGET: ${{ inputs.target }}
     steps:
       - name: Check out UniXNU (full-project carries the r2 baseline)
