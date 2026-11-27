@@ -52,7 +52,7 @@ jobs:
           python-version: "3.13"
 
       - name: Install host tools
-        run: brew install llvm lld glslang shaderc spirv-tools meson ninja
+        run: brew install llvm lld glslang shaderc spirv-tools meson ninja bison
 
       - name: Install the pinned Rust toolchain
         run: |
