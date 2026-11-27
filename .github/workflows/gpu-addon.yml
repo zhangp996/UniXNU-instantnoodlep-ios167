@@ -12,8 +12,8 @@ on:
       target:
         description: OS target (ios = iPadOS 17, ios27 = iPadOS 27)
         type: choice
-        options: [ios, ios27]
-        default: ios
+        options: [ios16, ios, ios27]
+        default: ios16
       xcode:
         description: Xcode version of the macos-26 image
         required: true
@@ -166,6 +166,33 @@ jobs:
           for tool in bison llvm-as ld.lld glslangValidator glslc spirv-val; do
             ".cache/mesa-tools/bin/$tool" --version 2>&1 | head -n 1 || true
           done
+
+      - name: Add an iOS 16 target to the build scripts
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          for name in ("scripts/build-turnip-darwin.py",
+                       "scripts/build-adreno-metal-plugin.py"):
+              p = pathlib.Path(name)
+              if not p.exists():
+                  print("skip", name)
+                  continue
+              s = p.read_text()
+              before = s
+              s = s.replace("choices=('host', 'ios', 'ios27', 'macos27')",
+                            "choices=('host', 'ios16', 'ios', 'ios27', 'macos27')")
+              s = s.replace("\'ios\': \'build/mesa-tu-ios\',",
+                            "\'ios16\': \'build/mesa-tu-ios16\', \'ios\': \'build/mesa-tu-ios\',")
+              s = s.replace("\'ios\': \'arm64-apple-ios17.0\',",
+                            "\'ios16\': \'arm64-apple-ios16.0\', \'ios\': \'arm64-apple-ios17.0\',")
+              s = s.replace("sdk_name = 'macosx' if args.target == 'macos27' else 'iphoneos'",
+                            "sdk_name = 'macosx' if args.target == 'macos27' else 'iphoneos'")
+              if s != before:
+                  p.write_text(s)
+                  print("patched", name)
+              else:
+                  print("no change", name, "(patterns not found)")
+          PY
 
       - name: Build Turnip with the Darwin KMD backend
         run: python3 scripts/build-turnip-darwin.py --target "$TARGET"
