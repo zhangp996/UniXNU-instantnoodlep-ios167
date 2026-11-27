@@ -12,7 +12,7 @@ on:
       os:
         description: "OS profile of the images"
         type: choice
-        options: ["17", "26", "27"]
+        options: ["16", "17", "26", "27"]
         default: "17"
 
 permissions:
@@ -38,8 +38,8 @@ jobs:
           submodules: recursive
       - uses: actions/checkout@v4
         with:
-          repository: REPLACE/uefi-example   # this board's firmware checkout
-          path: uefi-example
+          repository: zhangp996/uefi-sheng   # this board's firmware checkout
+          path: uefi-sheng
           submodules: recursive   # the firmware volume builds from the checkout's submodules
       - name: tools
         run: |
@@ -67,7 +67,7 @@ jobs:
         env:
           UNIXNU_UNIQUE_CHIP_ID: ${{ secrets.UNIXNU_UNIQUE_CHIP_ID }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: scripts/package.sh --os "${{ inputs.os }}" --uefi ../uefi-example
+        run: scripts/package.sh --os "${{ inputs.os }}" --uefi ../uefi-sheng
       - name: images
         uses: actions/upload-artifact@v4
         with:
