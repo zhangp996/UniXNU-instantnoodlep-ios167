@@ -196,6 +196,9 @@ jobs:
                   ("'ios': 'arm64-apple-ios17.0',",
                    "'ios16': 'arm64-apple-ios16.0', 'ios': 'arm64-apple-ios17.0',",
                    'compile for arm64-apple-ios16.0'),
+                  ("% (k, flags) for k in",
+                   "% (k, flags + ['-Wl,-fixup_chains'] if k.endswith('link_args') else flags) for k in",
+                   'link the Turnip dylib with chained fixups so the weak-import self-binding can run'),
               ],
               'scripts/build-adreno-metal-plugin.py': [
                   ("choices=('ios', 'ios27', 'macos27')",
@@ -214,6 +217,15 @@ jobs:
                    "'-fstack-protector-strong', '-Wno-error=unguarded-availability',"
                    " '-Wno-error=unguarded-availability-new']",
                    'keep -Werror for real diagnostics, not for iOS 17 API availability notes'),
+                  ("subprocess.run([sys.executable, ROOT / 'scripts/macho-self-bind-weak-imports.py', turnip_lib],"
+                   " check=True)",
+                   "bound = subprocess.run([sys.executable,"
+                   " ROOT / 'scripts/macho-self-bind-weak-imports.py', turnip_lib], text=True, capture_output=True)\n"
+                   "self_bind = (bound.stdout + bound.stderr).strip()\n"
+                   "if bound.returncode and 'no chained fixups' not in self_bind:\n"
+                   "    raise SystemExit('binding the Turnip weak imports failed: ' + self_bind)\n"
+                   "print('self-bind:', self_bind or 'no output')",
+                   'a missing chained-fixups table stays a warning instead of failing the build'),
               ],
               'scripts/build-adreno-metal-bridge.py': [
                   ("choices=['ios', 'ios27', 'macos27', 'host']",
@@ -281,6 +293,7 @@ jobs:
             .cache/mesa-tu-*-build.log
             build/adreno-metal-bridge/build-*.log
           if-no-files-found: ignore
+          include-hidden-files: true
 
       - name: Pack the addon
         run: |
