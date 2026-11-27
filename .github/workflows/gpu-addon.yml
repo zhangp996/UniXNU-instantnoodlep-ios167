@@ -29,7 +29,6 @@ concurrency:
 defaults:
   run:
     shell: bash
-    working-directory: core
 
 jobs:
   addon:
@@ -44,7 +43,6 @@ jobs:
         with:
           repository: zhangp996/UniXNU
           ref: full-project
-          path: core
           fetch-depth: 1
 
       - name: Lay out the R2 baseline framework
