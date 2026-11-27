@@ -203,12 +203,16 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: turnip-build-log
-          path: build-turnip.log
+          name: build-logs
+          path: |
+            build-turnip.log
+            plugin-build.log
           if-no-files-found: ignore
 
       - name: Build the NativeAdrenoMetal plugin
-        run: python3 scripts/build-adreno-metal-plugin.py --target "$TARGET" --no-replay
+        run: |
+          set -o pipefail
+          python3 scripts/build-adreno-metal-plugin.py --target "$TARGET" --no-replay 2>&1 | tee plugin-build.log
 
       - name: Pack the addon
         run: |
