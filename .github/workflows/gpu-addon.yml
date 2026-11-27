@@ -60,6 +60,8 @@ jobs:
           sh "$RUNNER_TEMP/rustup.sh" -y --profile minimal --default-toolchain 1.98.0
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
           "$HOME/.cargo/bin/cargo" --version
+          "$HOME/.cargo/bin/rustup" target add aarch64-apple-ios --toolchain 1.98.0
+          "$HOME/.cargo/bin/rustup" target list --installed --toolchain 1.98.0
 
       - name: Fetch the pinned Mesa source and apply the recorded patches
         run: |
@@ -171,27 +173,86 @@ jobs:
         run: |
           python3 - <<'PY'
           import pathlib
-          for name in ("scripts/build-turnip-darwin.py",
-                       "scripts/build-adreno-metal-plugin.py"):
-              p = pathlib.Path(name)
-              if not p.exists():
-                  print("skip", name)
-                  continue
-              s = p.read_text()
-              before = s
-              s = s.replace("choices=('host', 'ios', 'ios27', 'macos27')",
-                            "choices=('host', 'ios16', 'ios', 'ios27', 'macos27')")
-              s = s.replace("\'ios\': \'build/mesa-tu-ios\',",
-                            "\'ios16\': \'build/mesa-tu-ios16\', \'ios\': \'build/mesa-tu-ios\',")
-              s = s.replace("\'ios\': \'arm64-apple-ios17.0\',",
-                            "\'ios16\': \'arm64-apple-ios16.0\', \'ios\': \'arm64-apple-ios17.0\',")
-              s = s.replace("sdk_name = 'macosx' if args.target == 'macos27' else 'iphoneos'",
-                            "sdk_name = 'macosx' if args.target == 'macos27' else 'iphoneos'")
-              if s != before:
-                  p.write_text(s)
-                  print("patched", name)
-              else:
-                  print("no change", name, "(patterns not found)")
+          import subprocess
+          import sys
+
+          # Every edit below is load-bearing. A target table that keeps its ios (17.0) or host entry either sends the
+          # build down the Mac host fallback (build-turnip-darwin.py then compiles with /usr/bin/clang and no cross
+          # file, producing a macOS dylib that still prints PASS) or dies on a missing dictionary key, and the old
+          # version of this step printed "no change (patterns not found)" and carried on. A pattern that no longer
+          # matches therefore has to fail the step; the --help probe at the end re-parses each patched script with
+          # --target ios16 and fails when a target table did not take it.
+          EDITS = {
+              'scripts/build-turnip-darwin.py': [
+                  ("choices=('host', 'ios', 'ios27', 'macos27')",
+                   "choices=('host', 'ios16', 'ios', 'ios27', 'macos27')",
+                   'accept --target ios16'),
+                  ("'ios': 'build/mesa-tu-ios',",
+                   "'ios16': 'build/mesa-tu-ios16', 'ios': 'build/mesa-tu-ios',",
+                   'output below build/mesa-tu-ios16'),
+                  ("if args.target in ('ios', 'ios27', 'macos27'):",
+                   "if args.target in ('ios16', 'ios', 'ios27', 'macos27'):",
+                   'cross compile through the iphoneos SDK instead of the Mac host branch'),
+                  ("'ios': 'arm64-apple-ios17.0',",
+                   "'ios16': 'arm64-apple-ios16.0', 'ios': 'arm64-apple-ios17.0',",
+                   'compile for arm64-apple-ios16.0'),
+              ],
+              'scripts/build-adreno-metal-plugin.py': [
+                  ("choices=('ios', 'ios27', 'macos27')",
+                   "choices=('ios', 'ios16', 'ios27', 'macos27')",
+                   'accept --target ios16'),
+                  ("{'ios': 'adreno-metal-plugin', 'ios27'",
+                   "{'ios16': 'adreno-metal-plugin16', 'ios': 'adreno-metal-plugin', 'ios27'",
+                   'output below build/adreno-metal-plugin16'),
+                  ("'ios': 'arm64-apple-ios17.0',",
+                   "'ios16': 'arm64-apple-ios16.0', 'ios': 'arm64-apple-ios17.0',",
+                   'compile for arm64-apple-ios16.0'),
+                  ("'MinimumOSVersion': '27.0' if IOS27 else '17.0'",
+                   "'MinimumOSVersion': '27.0' if IOS27 else ('16.0' if args.target == 'ios16' else '17.0')",
+                   'declare 16.0 as the bundle minimum instead of 17.0'),
+                  ("'-fstack-protector-strong']",
+                   "'-fstack-protector-strong', '-Wno-error=unguarded-availability',"
+                   " '-Wno-error=unguarded-availability-new']",
+                   'keep -Werror for real diagnostics, not for iOS 17 API availability notes'),
+              ],
+              'scripts/build-adreno-metal-bridge.py': [
+                  ("choices=['ios', 'ios27', 'macos27', 'host']",
+                   "choices=['ios', 'ios16', 'ios27', 'macos27', 'host']",
+                   'accept --target ios16'),
+                  ("{'ios': 'aarch64-apple-ios',",
+                   "{'ios16': 'aarch64-apple-ios', 'ios': 'aarch64-apple-ios',",
+                   'Rust triple of the bridge'),
+                  ("IPHONEOS_DEPLOYMENT_TARGET='27.0' if args.target == 'ios27' else '17.0'",
+                   "IPHONEOS_DEPLOYMENT_TARGET='27.0' if args.target == 'ios27' else ('16.0' if args.target == 'ios16'"
+                   " else '17.0')",
+                   'clang side of the bridge at 16.0'),
+              ],
+          }
+          problems = []
+          for name, edits in EDITS.items():
+              path = pathlib.Path(name)
+              content = path.read_text()
+              for old, new, why in edits:
+                  if new in content:
+                      print('already patched  %-42s %s' % (name, why))
+                      continue
+                  seen = content.count(old)
+                  if seen != 1:
+                      problems.append('%s: %r occurs %d times, expected 1 (%s)' % (name, old, seen, why))
+                      continue
+                  content = content.replace(old, new, 1)
+                  print('patched          %-42s %s' % (name, why))
+              path.write_text(content)
+          for name in EDITS:
+              probe = subprocess.run([sys.executable, name, '--target', 'ios16', '--help'],
+                                     capture_output=True, text=True)
+              print('%-42s %s' % (name, 'accepts --target ios16' if probe.returncode == 0
+                                  else 'REJECTS --target ios16'))
+              if probe.returncode:
+                  problems.append('%s: --target ios16 rejected: %s' % (name, probe.stderr.strip()[-300:]))
+          if problems:
+              raise SystemExit('the build scripts no longer match this patch:\n  ' + '\n  '.join(problems))
+          print('ios16 is wired into the choices, output, triple and platform tables of all three scripts')
           PY
 
       - name: Build Turnip with the Darwin KMD backend
@@ -203,6 +264,9 @@ jobs:
       - name: Build the NativeAdrenoMetal plugin
         run: |
           set -o pipefail
+          # The plugin script runs gen-turnip-smoke-shaders.py (glslc, spirv-val) and build-adreno-metal-bridge.py
+          # (llvm-as, cargo) as children, so the tool directory has to be on PATH here, not only inside Turnip.
+          export PATH="$PWD/.cache/mesa-tools/bin:$PWD/.cache/mesa-venv/bin:$PATH"
           python3 scripts/build-adreno-metal-plugin.py --target "$TARGET" --no-replay 2>&1 | tee plugin-build.log
 
       - name: Upload the Turnip build log
@@ -213,13 +277,113 @@ jobs:
           path: |
             build-turnip.log
             plugin-build.log
+            .cache/mesa-tu-*-configure.log
+            .cache/mesa-tu-*-build.log
+            build/adreno-metal-bridge/build-*.log
           if-no-files-found: ignore
 
       - name: Pack the addon
         run: |
-          python3 scripts/make-gpu-addon.py --publish build/gpuaddon.bin
+          ADRENO_PLUGIN_DIR=build/adreno-metal-plugin16 python3 scripts/make-gpu-addon.py --publish build/gpuaddon.bin
           ls -la build/gpuaddon.bin
           shasum -a 256 build/gpuaddon.bin
+
+      - name: Verify the addon is an iOS 16 payload
+        if: always()
+        run: |
+          xcrun vtool -show-build build/adreno-metal-plugin16/NativeAdrenoMetal.bundle/NativeAdrenoMetal 2>&1 | head -20 || true
+          python3 - <<'PY'
+          import hashlib
+          import pathlib
+          import struct
+          import zlib
+
+          # The tablet runs iOS 16.7.16: every Mach-O the addon installs has to be platform=iOS with a minimum OS at
+          # or below that, otherwise the kernel's dyld refuses it. This covers the Turnip dylib carried inside the
+          # bundle too, which is how a host build of the darwin-kmd backend would show up.
+          LIMIT = (16, 7, 16)
+          PLATFORM = {1: 'macOS', 2: 'iOS', 6: 'MacCatalyst', 7: 'iOS-simulator', 11: 'visionOS'}
+
+
+          def version(value):
+              return (value >> 16 & 0xffff, value >> 8 & 0xff, value & 0xff)
+
+
+          def describe(path):
+              data = path.read_bytes()
+              magic, cputype, _sub, _type, ncmds, _sizeofcmds = struct.unpack_from('<IiiIII', data, 0)
+              if magic != 0xfeedfacf:
+                  return None
+              at, builds = 32, []
+              for _ in range(ncmds):
+                  cmd, size = struct.unpack_from('<II', data, at)
+                  if cmd == 0x32:                     # LC_BUILD_VERSION
+                      platform, minos, sdk, _tools = struct.unpack_from('<IIII', data, at + 8)
+                      builds.append((platform, version(minos), version(sdk)))
+                  elif cmd == 0x25:                   # LC_VERSION_MIN_IPHONEOS
+                      minos, sdk = struct.unpack_from('<II', data, at + 8)
+                      builds.append((2, version(minos), version(sdk)))
+                  at += size
+              return cputype, builds
+
+
+          problems = []
+
+
+          def report(label, path):
+              described = describe(path)
+              if described is None:
+                  problems.append(label + ': not a 64-bit Mach-O')
+                  return
+              cputype, builds = described
+              if not builds:
+                  problems.append(label + ': no LC_BUILD_VERSION')
+              for platform, minos, sdk in builds:
+                  ok = platform == 2 and minos <= LIMIT
+                  print('%-56s cpu=%#x platform=%-9s minos=%-7s sdk=%-7s %s' % (
+                      label, cputype, PLATFORM.get(platform, platform), '.'.join(map(str, minos)),
+                      '.'.join(map(str, sdk)), 'OK' if ok else 'NOT iOS 16'))
+                  if not ok:
+                      problems.append('%s: platform %s, minos %s' % (label, platform, minos))
+
+
+          for name in ['build/mesa-tu-ios16/src/freedreno/vulkan/libvulkan_freedreno.dylib',
+                       'build/adreno-metal-plugin16/NativeAdrenoMetal.bundle/NativeAdrenoMetal',
+                       'build/adreno-metal-plugin16/adrenoprobed']:
+              path = pathlib.Path(name)
+              if path.is_file():
+                  report(name, path)
+              else:
+                  print('%-56s missing (the build stopped earlier)' % name)
+          addon = pathlib.Path('build/gpuaddon.bin')
+          if addon.is_file():
+              print('addon: %d bytes, sha256 %s' % (addon.stat().st_size,
+                                                    hashlib.sha256(addon.read_bytes()).hexdigest()))
+              blob = addon.read_bytes()
+              count, _reserved, total = struct.unpack_from('<IIQ', blob, 8)
+              at = 24
+              print('payload: %d files, %d bytes of file data' % (count, total))
+              for _ in range(count):
+                  length, mode, size, packed = struct.unpack_from('<IIQQ', blob, at)
+                  at += 24
+                  name = blob[at:at + length - 1].decode()
+                  at += length + (-length % 8)
+                  body = zlib.decompress(blob[at:at + packed])
+                  at += packed + (-packed % 8)
+                  if len(body) != size:
+                      problems.append(name + ': payload length mismatch')
+                  print('  %-54s %o %9d bytes' % (name, mode, len(body)))
+                  if body[:4] == b'\xcf\xfa\xed\xfe':
+                      scratch = pathlib.Path('/tmp/addon-payload') / name
+                      scratch.parent.mkdir(parents=True, exist_ok=True)
+                      scratch.write_bytes(body)
+                      report(name, scratch)
+          else:
+              print('build/gpuaddon.bin missing (the build stopped earlier)')
+          if problems:
+              raise SystemExit('not loadable on iOS 16.7.16:\n  ' + '\n  '.join(problems))
+          print('PASS: every Mach-O in the addon is platform=iOS with minos <= 16.7.16')
+          PY
 
       - name: Upload the addon
         if: always()
