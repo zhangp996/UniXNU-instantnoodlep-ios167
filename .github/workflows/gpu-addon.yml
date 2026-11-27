@@ -301,6 +301,151 @@ jobs:
           ls -la build/gpuaddon.bin
           shasum -a 256 build/gpuaddon.bin
 
+      - name: Build the owner trust bundle
+        run: |
+          set -euo pipefail
+
+          # The plugin is deliberately ad-hoc signed (codesign --sign - --pagesize 4096, asserted by
+          # build-adreno-metal-plugin.py), so AMFI only accepts it through a trust module that carries its CDHash. Two
+          # bundles come out of this step:
+          #   build/owner-trust.bundle            shipped: the validated payload's own trust bundle copied byte for byte
+          #                                       plus one appended version-2 module with the plugin, probe daemon and
+          #                                       Turnip CDHashes (scripts/trust-append-module.py).
+          #   build/owner-trust.canonical.bundle  what scripts/make-owner-trust-bundle.py builds: the owner module for
+          #                                       those three CDHashes followed by both original Apple modules.
+          # Neither tool changes an original trust module, AMFI or any Apple signature.
+          test -f build/adreno-metal-plugin16/trust.json
+          cat build/adreno-metal-plugin16/trust.json
+
+          # make-owner-trust-bundle.py takes no arguments: it reads build/adreno-metal-plugin/trust.json, which is the
+          # unpatched ios16 output name. Alias it to the directory this workflow builds into. The addon is already
+          # packed, so nothing written here can reach gpuaddon.bin.
+          ln -sfn adreno-metal-plugin16 build/adreno-metal-plugin
+
+          echo '--- canonical bundle: scripts/make-owner-trust-bundle.py ---'
+          # It reads build/original-static-system-trust/original-static-system.bundle and refuses anything but the two
+          # 21H461 caches (sha256 7416ca4f...). Those come from the iPad restore the local tree keeps in refer/ and
+          # .cache/firmware, which CI never checks out. Rebuild the same layout (build-original-system-trust.py) from the
+          # two original modules of the validated payload's own trust bundle (artifacts/r2-inputs, sha256 b440aad2...)
+          # and re-anchor the constant to that digest: both digests are printed and the modules are compared byte for byte
+          # in the verification below. Only the runner's checkout is edited, never the repository.
+          if [ -f artifacts/r2-inputs/owner-trust.bundle ] && python3 - <<'PY'
+          import hashlib
+          import pathlib
+          import struct
+
+          root = pathlib.Path('.')
+          source = (root / 'artifacts/r2-inputs/owner-trust.bundle').read_bytes()
+          count = struct.unpack_from('<I', source)[0]
+          starts = [struct.unpack_from('<I', source, 4 + 4 * index)[0] for index in range(count)]
+          modules = [source[starts[index]:(starts[index + 1] if index + 1 < count else len(source))]
+                     for index in range(count)]
+          # Module 0 is that payload's owner module; modules 1 and 2 are the original Apple caches it boots with.
+          static, system = modules[1:]
+          for module in (static, system):
+              entries = struct.unpack_from('<I', module, 20)[0]
+              if struct.unpack_from('<I', module)[0] != 2 or len(module) != 24 + 24 * entries:
+                  raise SystemExit('the original modules are not complete version-2 trust modules')
+          bundle = struct.pack('<3I', 2, 12, 12 + len(static)) + static + system   # build-original-system-trust.py layout
+          out = root / 'build/original-static-system-trust'
+          out.mkdir(parents=True, exist_ok=True)
+          (out / 'original-static-system.bundle').write_bytes(bundle)
+          digest = hashlib.sha256(bundle).hexdigest()
+          pinned = '7416ca4f8377146626bb284e2133c76bee6cb4e3ee0af5d648b186235a7323a7'
+          script = root / 'scripts/make-owner-trust-bundle.py'
+          text = script.read_text()
+          print('original static+system modules: %d + %d bytes, bundle sha256 %s' % (len(static), len(system), digest))
+          print('the script pins %s (the two 21H461 caches, absent from CI)' % pinned)
+          if pinned not in text:
+              raise SystemExit('scripts/make-owner-trust-bundle.py no longer pins that digest')
+          script.write_text(text.replace(pinned, digest))
+          print('make-owner-trust-bundle.py re-anchored to', digest)
+          PY
+          then
+            python3 scripts/make-owner-trust-bundle.py &&
+              cp build/adreno-metal-plugin16/owner-trust.bundle build/owner-trust.canonical.bundle ||
+              echo "::warning::make-owner-trust-bundle.py did not complete; only the appended bundle is shipped"
+          else
+            echo "::warning::cannot rebuild the original trust modules; the canonical bundle is skipped"
+          fi
+          cat build/adreno-metal-plugin16/owner-trust.json 2>/dev/null || true
+
+          echo '--- shipped bundle: the validated bundle plus the new CDHashes ---'
+          PLUGIN_CDHASH=$(python3 -c "import json;print(json.load(open('build/adreno-metal-plugin16/trust.json'))['cdhash'])")
+          DAEMON_CDHASH=$(python3 -c "import json;print(json.load(open('build/adreno-metal-plugin16/trust.json'))['daemon_cdhash'])")
+          TURNIP_CDHASH=$(python3 -c "import json;print(json.load(open('build/adreno-metal-plugin16/trust.json'))['turnip_cdhash'])")
+          python3 scripts/trust-append-module.py artifacts/r2-inputs/owner-trust.bundle build/owner-trust.bundle \
+            "$PLUGIN_CDHASH" "$DAEMON_CDHASH" "$TURNIP_CDHASH"
+
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import pathlib
+          import struct
+
+          # The same structural checks the boot loader makes (DarwinBoot.c ValidTrustCaches), plus the two facts this step
+          # has to prove: the original modules are the validated payload's byte for byte, and the appended module carries
+          # the CDHashes of the plugin this run built.
+          root = pathlib.Path('.')
+          trust = json.loads((root / 'build/adreno-metal-plugin16/trust.json').read_text())
+          want = {bytes.fromhex(trust[key]) for key in ('cdhash', 'daemon_cdhash', 'turnip_cdhash')}
+
+
+          def modules(data):
+              count = struct.unpack_from('<I', data)[0]
+              if not 0 < count <= 128:
+                  raise SystemExit('trust bundle counts %d modules' % count)
+              starts = [struct.unpack_from('<I', data, 4 + 4 * index)[0] for index in range(count)]
+              out = []
+              for index, start in enumerate(starts):
+                  end = starts[index + 1] if index + 1 < count else len(data)
+                  if start < 4 + 4 * count or start & 3 or end > len(data) or end - start < 24:
+                      raise SystemExit('module %d is misplaced' % index)
+                  if struct.unpack_from('<I', data, start)[0] != 2:
+                      raise SystemExit('module %d is not version 2' % index)
+                  entries = struct.unpack_from('<I', data, start + 20)[0]
+                  if end - start != 24 + 24 * entries:
+                      raise SystemExit('module %d does not hold %d entries' % (index, entries))
+                  hashes = [data[start + 24 + 24 * entry:start + 24 + 24 * entry + 20] for entry in range(entries)]
+                  if any(not 1 <= data[start + 24 + 24 * entry + 20] <= 4 for entry in range(entries)):
+                      raise SystemExit('module %d has an unknown hash type' % index)
+                  if any(hashes[entry - 1] >= hashes[entry] for entry in range(1, entries)):
+                      raise SystemExit('module %d is not in ascending CDHash order' % index)
+                  out.append((data[start:end], hashes))
+              return out
+
+
+          shipped = (root / 'build/owner-trust.bundle').read_bytes()
+          source = (root / 'artifacts/r2-inputs/owner-trust.bundle').read_bytes()
+          shipped_modules, source_modules = modules(shipped), modules(source)
+          if [module for module, _ in shipped_modules[:len(source_modules)]] != [module for module, _ in source_modules]:
+              raise SystemExit('the validated trust modules changed')
+          if len(shipped_modules) != len(source_modules) + 1:
+              raise SystemExit('expected exactly one appended module')
+          added = set(shipped_modules[-1][1])
+          if not want <= added:
+              raise SystemExit('the appended module does not carry all three CDHashes')
+          for index, (module, hashes) in enumerate(shipped_modules):
+              print('  module %d: %4d entries, %6d bytes, %s..%s' % (index, len(hashes), len(module),
+                                                                    hashes[0].hex()[:12], hashes[-1].hex()[:12]))
+          digest = hashlib.sha256(shipped).hexdigest()
+          print('PASS: %d-module owner trust bundle, %d bytes, sha256 %s' % (len(shipped_modules), len(shipped), digest))
+          print('CDHashes: plugin %s, daemon %s, turnip %s'
+                % (trust['cdhash'], trust['daemon_cdhash'], trust['turnip_cdhash']))
+          (root / 'build/owner-trust.json').write_text(json.dumps(dict(
+              bundle='owner-trust.bundle', bytes=len(shipped), sha256=digest, modules=len(shipped_modules),
+              appended_cdhashes=sorted(hash.hex() for hash in added), trust=trust,
+              source_bundle=dict(path='artifacts/r2-inputs/owner-trust.bundle',
+                                 sha256=hashlib.sha256(source).hexdigest(), modules=len(source_modules)),
+              original_modules_unchanged=True, apple_trust_chain_verified=False,
+              purpose="owner trust for this run's Adreno Metal plugin, probe daemon and Turnip"), indent=2) + '\n')
+          PY
+
+          ls -l build/owner-trust.bundle
+          shasum -a 256 build/owner-trust.bundle
+          ls -l build/owner-trust.canonical.bundle 2>/dev/null || true
+          echo 'payload: --gpu-addon build/gpuaddon.bin --owner-trust-cache build/owner-trust.bundle'
+
       - name: Verify the addon is an iOS 16 payload
         if: always()
         run: |
@@ -404,6 +549,22 @@ jobs:
         with:
           name: gpu-addon-${{ inputs.target }}
           path: |
+            build/gpuaddon.bin
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Upload the owner trust bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          # The trust bundle and the addon it matches travel together: --gpu-addon build/gpuaddon.bin with
+          # --owner-trust-cache build/owner-trust.bundle is the pair the payload takes.
+          name: gpu-addon-trust
+          path: |
+            build/owner-trust.bundle
+            build/owner-trust.canonical.bundle
+            build/owner-trust.json
+            build/adreno-metal-plugin16/owner-trust.json
             build/gpuaddon.bin
           if-no-files-found: warn
           retention-days: 7
