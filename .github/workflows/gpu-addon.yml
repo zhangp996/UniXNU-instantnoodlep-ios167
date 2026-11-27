@@ -195,7 +195,17 @@ jobs:
           PY
 
       - name: Build Turnip with the Darwin KMD backend
-        run: python3 scripts/build-turnip-darwin.py --target "$TARGET"
+        run: |
+          set -o pipefail
+          python3 scripts/build-turnip-darwin.py --target "$TARGET" 2>&1 | tee build-turnip.log
+
+      - name: Upload the Turnip build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: turnip-build-log
+          path: build-turnip.log
+          if-no-files-found: ignore
 
       - name: Build the NativeAdrenoMetal plugin
         run: python3 scripts/build-adreno-metal-plugin.py --target "$TARGET" --no-replay
