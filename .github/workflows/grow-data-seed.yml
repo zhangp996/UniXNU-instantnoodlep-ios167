@@ -191,9 +191,10 @@ jobs:
           PY
             hdiutil attach -imagekey diskimage-class=CRawDiskImage -nomount -nobrowse -plist "$RAW" \
               > "$RUNNER_TEMP/attach.plist" 2>> "$LOGS/apfs-volumes.log"
-            # The physical store is the only /dev/diskN entity that is neither the APFS container nor one of its
-            # partitions (which carry a different content hint and a device name such as disk8s1).
-            STORE=$(python3 - "$RUNNER_TEMP/attach.plist" <<'PY'
+            # hdiutil publishes two whole-disk entities for the image: the physical store and the APFS container on
+            # it. diskutil apfs list needs the container (a physical store is "not an APFS Container"), and hdiutil
+            # detach needs the store.
+            python3 - "$RUNNER_TEMP/attach.plist" "$RUNNER_TEMP/stores.txt" <<'PY' 2>&1 | tee -a "$LOGS/apfs-volumes.log"
           import plistlib
           import re
           import sys
@@ -201,14 +202,20 @@ jobs:
           attached = plistlib.load(open(sys.argv[1], 'rb'))
           entities = [(entry.get('dev-entry', ''), entry.get('content-hint', '').upper())
                       for entry in attached.get('system-entities', [])]
-          print('entities: %s' % (entities,), file=sys.stderr)
-          stores = [device for device, hint in entities
-                    if re.fullmatch(r'/dev/disk\d+', device) and hint != 'EF57347C-0000-11AA-AA11-00306543ECAC']
-          print(stores[0] if len(stores) == 1 else '')
+          print('entities: %s' % (entities,))
+          hints = dict(entities)
+          container_hint = 'EF57347C-0000-11AA-AA11-00306543ECAC'
+          whole = [device for device, _ in entities if re.fullmatch(r'/dev/disk\d+', device)]
+          stores = [device for device in whole if hints[device] != container_hint]
+          containers = [device for device in whole if hints[device] == container_hint]
+          print('physical store %s, APFS container %s' % (stores, containers))
+          open(sys.argv[2], 'w').write('%s\n%s\n' % (stores[0] if len(stores) == 1 else '',
+                                                      containers[0] if len(containers) == 1 else ''))
           PY
-            )
+            STORE=$(sed -n 1p "$RUNNER_TEMP/stores.txt")
+            CONTAINER=$(sed -n 2p "$RUNNER_TEMP/stores.txt")
             [ -n "$STORE" ] || { echo "physical store not identified; skipping" | tee -a "$LOGS/apfs-volumes.log"; continue; }
-            diskutil apfs list -plist "$STORE" > "$RUNNER_TEMP/apfs.plist" 2>> "$LOGS/apfs-volumes.log" || true
+            diskutil apfs list -plist "${CONTAINER:-$STORE}" > "$RUNNER_TEMP/apfs.plist" 2>> "$LOGS/apfs-volumes.log" || true
             python3 - "$RUNNER_TEMP/apfs.plist" <<'PY' 2>&1 | tee -a "$LOGS/apfs-volumes.log"
           import plistlib
           import sys
