@@ -1,0 +1,330 @@
+name: grow-data-seed
+
+# Grow the packed DBRDISK1 Data seed of instantnoodlep (IN2020, iOS 16.7.16 / 20H392) on a macOS runner.
+#
+# scripts/seed-data-grow.py expands the packed seed into a sparse raw image, attaches it with hdiutil, resizes its
+# APFS container with `diskutil apfs resizeContainer` and packs the result again; hdiutil and diskutil only exist on
+# macOS, so the Linux host of the port cannot run this step.
+#
+# Base seed: the `data.dbr` asset of the prerelease tag seed-20H392 in this repository (1,040,512 B, sha256
+# 85eb04bb1e5db389fbe091ee5414d5ffb96e77565096341e1e1fff4eb2c8f158). Run 44852521181 (data-seed.yml:
+# make-data-seed.py --gib 8 --skip-setup) produced it, so it already carries an **8 GiB** APFS container and
+# seed-data-grow.py refuses `--gib 8` with "The seed already holds 8 GiB": growing needs a larger size.
+#
+# The job therefore records that refusal first, with the exact command docs/guide/userdata.md documents, and then
+# grows the same base to the size the tablet's userdata partition holds: board.toml [userdata] is 0x1928453000 =
+# 108,049,805,312 B = 100.63 GiB, and the script's own auto formula (1 GiB log reserve, 4 MiB guard, rounds down to
+# whole GiB, one more GiB free) gives 98 GiB for a partition that holds no userdata-root image.
+#
+# Artifacts (1 day): data-grow (the grown seed, container = fit_gib) and data-grow-8g (only when the first attempt
+# produced one). Logs (7 days) always. The run summary carries the sizes and sha256 of both.
+
+on:
+  workflow_dispatch:
+    inputs:
+      gib:
+        description: "Container size to try first, the command docs/guide/userdata.md documents (3..1024)"
+        required: true
+        default: "8"
+      fit_gib:
+        description: "Container size the userdata partition fits, grown after that attempt (3..1024)"
+        required: true
+        default: "98"
+      unixnu_ref:
+        description: "zhangp996/UniXNU ref carrying scripts/seed-data-grow.py"
+        required: true
+        default: "instantnoodlep-ios167"
+      seed_url:
+        description: "Base seed (DBRDISK1) URL"
+        required: true
+        default: "https://github.com/zhangp996/UniXNU-instantnoodlep-ios167/releases/download/seed-20H392/data.dbr"
+      seed_sha256:
+        description: "sha256 the base seed must have"
+        required: true
+        default: "85eb04bb1e5db389fbe091ee5414d5ffb96e77565096341e1e1fff4eb2c8f158"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: grow-data-seed-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  HOMEBREW_NO_AUTO_UPDATE: 1
+  HOMEBREW_NO_INSTALL_CLEANUP: 1
+  HOMEBREW_NO_ENV_HINTS: 1
+  LOGS: ${{ github.workspace }}/logs
+  OUT: ${{ runner.temp }}/out
+
+jobs:
+  grow:
+    runs-on: macos-26
+    timeout-minutes: 150
+    steps:
+      - name: Check out the device repository
+        uses: actions/checkout@v4
+        with:
+          path: device
+
+      - name: Check out UniXNU (fork ref carrying scripts/seed-data-grow.py)
+        uses: actions/checkout@v4
+        with:
+          repository: zhangp996/UniXNU
+          ref: ${{ inputs.unixnu_ref }}
+          path: UniXNU
+          submodules: recursive
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install bison
+        # Cheap and first: earlier runs of the seed pipeline on this account failed only on a missing bison, and a
+        # failing tool step must not be discovered after a multi-gigabyte image has been written.
+        run: |
+          set -o pipefail
+          mkdir -p "$LOGS"
+          brew install bison 2>&1 | tee "$LOGS/brew-bison.log"
+          "$(brew --prefix bison)/bin/bison" --version | head -n 1 | tee -a "$LOGS/brew-bison.log"
+
+      - name: Fetch the base seed
+        env:
+          SEED_URL: ${{ inputs.seed_url }}
+          SEED_SHA256: ${{ inputs.seed_sha256 }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$LOGS" "$OUT"
+          curl -fL --retry 3 --retry-delay 2 -o "$RUNNER_TEMP/base.dbr" "$SEED_URL"
+          echo "$SEED_SHA256  $RUNNER_TEMP/base.dbr" | shasum -a 256 -c - | tee "$LOGS/base-seed.log"
+          ls -l "$RUNNER_TEMP/base.dbr" | tee -a "$LOGS/base-seed.log"
+          xxd -l 32 "$RUNNER_TEMP/base.dbr" | tee -a "$LOGS/base-seed.log"
+
+      - name: Report the packed header of the base seed
+        working-directory: UniXNU
+        run: |
+          set -o pipefail
+          python3 - "$RUNNER_TEMP/base.dbr" <<'PY' 2>&1 | tee "$LOGS/base-geometry.log"
+          import struct
+          import sys
+          import uuid
+          from pathlib import Path
+
+          sys.path.insert(0, 'drivers/DarwinBoot/Test')
+          import packed_ramdisk
+
+          blob = Path(sys.argv[1]).read_bytes()
+          magic, version, page, logical, count = struct.unpack_from('<8sIIQQ', blob)
+          print('DBRDISK1 header: magic=%r version=%d page=%d logical=%d (%s GiB) extents=%d packed=%d bytes'
+                % (magic, version, page, logical, logical / 1024**3, count, len(blob)))
+          logical, extents = packed_ramdisk.regions(blob)
+          first = bytes(extents[0][1]) if extents[0][0] == 0 else b''
+          print('first extent at offset %d, %d bytes' % (extents[0][0], len(first)))
+          print('APFS container superblock magic at 32: %r' % first[32:36])
+          block_size = int.from_bytes(first[36:40], 'little')
+          blocks = int.from_bytes(first[40:48], 'little')
+          print('APFS block_size=%d block_count=%d => container %d bytes (%s GiB)'
+                % (block_size, blocks, block_size * blocks, block_size * blocks / 1024**3))
+          print('APFS container UUID %s' % uuid.UUID(bytes=first[72:88]))
+          PY
+
+      - name: Attach the base seed and list its APFS containers and volumes
+        # macOS-only evidence that the packed seed really is the port's Data disk, not a copy of some other seed:
+        # hdiutil publishes the container of the attached image and diskutil reports its volumes. The volume UUID a
+        # port binds with runtime.bind_seed must appear here (CBDB1ED7-3342-4815-B901-3A2BCE7BF6D2 for this seed).
+        continue-on-error: true
+        working-directory: UniXNU
+        run: |
+          set -uo pipefail
+          python3 - "$RUNNER_TEMP/base.dbr" "$RUNNER_TEMP/base.raw" <<'PY' 2>&1 | tee "$LOGS/base-attach.log"
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, 'drivers/DarwinBoot/Test')
+          import packed_ramdisk
+
+          blob = Path(sys.argv[1]).read_bytes()
+          logical, extents = packed_ramdisk.regions(blob)
+          with Path(sys.argv[2]).open('wb') as handle:
+              handle.truncate(logical)
+              for offset, data in extents:
+                  handle.seek(offset)
+                  handle.write(bytes(data))
+          print('expanded %d packed bytes into a %d-byte sparse raw image' % (len(blob), logical))
+          PY
+          hdiutil attach -imagekey diskimage-class=CRawDiskImage -nomount -nobrowse -plist "$RUNNER_TEMP/base.raw" \
+            > "$RUNNER_TEMP/attach.plist" 2>> "$LOGS/base-attach.log"
+          python3 - "$RUNNER_TEMP/attach.plist" "$RUNNER_TEMP/store.txt" <<'PY' 2>&1 | tee -a "$LOGS/base-attach.log"
+          import plistlib
+          import sys
+
+          attached = plistlib.load(open(sys.argv[1], 'rb'))
+          entities = [(entry.get('dev-entry', ''), entry.get('content-hint', ''))
+                      for entry in attached.get('system-entities', [])]
+          print('attached entities: %s' % (entities,))
+          container_hint = 'EF57347C-0000-11AA-AA11-00306543ECAC'
+          stores = [device for device, hint in entities
+                    if device.startswith('/dev/disk') and '/dev/disk' in device and hint.upper() != container_hint]
+          open(sys.argv[2], 'w').write(stores[0] if len(stores) == 1 else '')
+          print('physical store: %s' % (stores[0] if len(stores) == 1 else 'not identified'))
+          PY
+          STORE=$(cat "$RUNNER_TEMP/store.txt")
+          if [ -n "$STORE" ]; then
+            diskutil apfs list -plist "$STORE" > "$RUNNER_TEMP/apfs.plist" 2>> "$LOGS/base-attach.log" || true
+            python3 - "$RUNNER_TEMP/apfs.plist" <<'PY' 2>&1 | tee -a "$LOGS/base-attach.log"
+          import plistlib
+          import sys
+
+          listing = plistlib.load(open(sys.argv[1], 'rb'))
+          for container in listing.get('Containers', []):
+              print('container %s uuid=%s ceiling=%s bytes free=%s bytes'
+                    % (container.get('ContainerReference'), container.get('APFSContainerUUID'),
+                       container.get('CapacityCeiling'), container.get('CapacityFree')))
+              print('  physical stores: %s'
+                    % ([store.get('DeviceIdentifier') for store in container.get('PhysicalStores', [])],))
+              for volume in container.get('Volumes', []):
+                  print('  volume %s uuid=%s name=%r capacity=%s quota=%s reserve=%s roles=%s'
+                        % (volume.get('DeviceIdentifier'), volume.get('APFSVolumeUUID'), volume.get('Name'),
+                           volume.get('CapacityCeiling'), volume.get('CapacityQuota'), volume.get('CapacityReserve'),
+                           volume.get('Roles')))
+          PY
+            hdiutil detach "$STORE" -force 2>&1 | tee -a "$LOGS/base-attach.log" || true
+          fi
+
+      - name: Grow the seed to the size the guide documents (--gib)
+        # The exact command docs/guide/userdata.md gives, kept verbatim so the run records what it does with a seed
+        # that already holds this container size. A refusal here is the evidence, not a failure of the workflow.
+        id: grow
+        continue-on-error: true
+        working-directory: UniXNU
+        env:
+          GIB: ${{ inputs.gib }}
+        run: |
+          set -o pipefail
+          mkdir -p "$OUT"
+          python3 scripts/seed-data-grow.py --gib "$GIB" "$RUNNER_TEMP/base.dbr" "$OUT/data-grow-${GIB}g.dbr" \
+            2>&1 | tee "$LOGS/grow-${GIB}g.log"
+
+      - name: Grow the seed to the size the tablet's userdata partition fits
+        id: fit
+        continue-on-error: true
+        working-directory: UniXNU
+        env:
+          GIB: ${{ inputs.fit_gib }}
+        run: |
+          set -o pipefail
+          mkdir -p "$OUT"
+          python3 scripts/seed-data-grow.py --gib "$GIB" "$RUNNER_TEMP/base.dbr" "$OUT/data-grow.dbr" \
+            2>&1 | tee "$LOGS/grow-fit-${GIB}g.log"
+
+      - name: Verify the grown seeds and write the run summary
+        if: always()
+        env:
+          GIB: ${{ inputs.gib }}
+          FIT_GIB: ${{ inputs.fit_gib }}
+          GROW_OUTCOME: ${{ steps.grow.outcome }}
+          FIT_OUTCOME: ${{ steps.fit.outcome }}
+        run: |
+          set -o pipefail
+          python3 - "$OUT/data-grow.dbr" "$OUT/data-grow-${GIB}g.dbr" <<'PY' 2>&1 | tee "$LOGS/verify.log"
+          import hashlib
+          import os
+          import struct
+          import sys
+          import uuid
+          from pathlib import Path
+
+          PAGE = 4096
+
+
+          def describe(path):
+              blob = path.read_bytes()
+              magic, version, page, logical, count = struct.unpack_from('<8sIIQQ', blob)
+              if magic != b'DBRDISK1' or version != 1 or page != PAGE:
+                  raise SystemExit('%s is not a packed DBRDISK1 seed' % path)
+              offset, length = struct.unpack_from('<QQ', blob, 32)
+              first = blob[32 + 16 * count:32 + 16 * count + length]
+              if offset != 0 or first[32:36] != b'NXSB':
+                  raise SystemExit('%s does not start with an APFS container superblock' % path)
+              block_size = int.from_bytes(first[36:40], 'little')
+              blocks = int.from_bytes(first[40:48], 'little')
+              return dict(logical=logical, container=block_size * blocks, block_size=block_size,
+                          uuid=str(uuid.UUID(bytes=first[72:88])), extents=count,
+                          packed=len(blob), sha256=hashlib.sha256(blob).hexdigest())
+
+
+          rows, problems = [], []
+          for target, label in ((sys.argv[1], 'data-grow (fit %s GiB)' % os.environ['FIT_GIB']),
+                                (sys.argv[2], 'data-grow-%sg (%s GiB)' % (os.environ['GIB'], os.environ['GIB']))):
+              path = Path(target)
+              if not path.is_file():
+                  rows.append((label, path.name, 'not produced', '-', '-', '-'))
+                  continue
+              described = describe(path)
+              gib = described['container'] / 1024**3
+              print('%s: %s, %d packed bytes (%.1f MiB), container %.3f GiB, %d extents, UUID %s'
+                    % (label, path.name, described['packed'], described['packed'] / 1024**2,
+                       gib, described['extents'], described['uuid']))
+              print('  sha256 %s' % described['sha256'])
+              expected = int(float(os.environ['FIT_GIB']) if path.name == 'data-grow.dbr' else os.environ['GIB'])
+              if abs(gib - expected) > 1 / 16:
+                  problems.append('%s holds %.3f GiB, not %d GiB' % (path.name, gib, expected))
+              rows.append((label, path.name, '%d bytes' % described['packed'],
+                           '%.3f GiB' % gib, described['uuid'], described['sha256']))
+
+          produced = [row for row in rows if row[2] != 'not produced']
+          summary = ['## grow-data-seed', '',
+                     '`--gib %s` (docs/guide/userdata.md): **%s**' % (os.environ['GIB'], os.environ['GROW_OUTCOME']),
+                     '`--gib %s` (userdata fit): **%s**' % (os.environ['FIT_GIB'], os.environ['FIT_OUTCOME']), '',
+                     '| artifact | file | packed size | APFS container | container UUID | sha256 |',
+                     '| --- | --- | --- | --- | --- | --- |']
+          summary += ['| %s |' % ' | '.join(row) for row in rows]
+          summary += ['', 'Download: `gh run download <run-id> -n data-grow` once the run finishes.', '']
+          text = '\n'.join(summary)
+          print('\n' + text)
+          if target_summary := os.environ.get('GITHUB_STEP_SUMMARY'):
+              with open(target_summary, 'a') as handle:
+                  handle.write(text + '\n')
+          if not produced:
+              raise SystemExit('no grown seed was produced; see logs/grow-*.log')
+          if problems:
+              raise SystemExit('; '.join(problems))
+          PY
+
+      - name: Upload the grown Data seed
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-grow
+          retention-days: 1
+          if-no-files-found: warn
+          path: ${{ runner.temp }}/out/data-grow.dbr
+
+      - name: Upload the seed grown to the first size, when that attempt produced one
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-grow-8g
+          retention-days: 1
+          if-no-files-found: ignore
+          path: ${{ runner.temp }}/out/data-grow-*g.dbr
+
+      - name: Upload the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs
+          retention-days: 7
+          if-no-files-found: ignore
+          path: logs/
+
+      - name: Remove the expanded images
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/base.dbr" "$RUNNER_TEMP/base.raw" "$RUNNER_TEMP/attach.plist" \
+                "$RUNNER_TEMP/apfs.plist" "$RUNNER_TEMP/store.txt"
+          rm -rf "$OUT"/data-grow-*/
