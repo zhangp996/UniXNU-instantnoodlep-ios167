@@ -132,69 +132,6 @@ jobs:
           print('APFS container UUID %s' % uuid.UUID(bytes=first[72:88]))
           PY
 
-      - name: Attach the base seed and list its APFS containers and volumes
-        # macOS-only evidence that the packed seed really is the port's Data disk, not a copy of some other seed:
-        # hdiutil publishes the container of the attached image and diskutil reports its volumes. The volume UUID a
-        # port binds with runtime.bind_seed must appear here (CBDB1ED7-3342-4815-B901-3A2BCE7BF6D2 for this seed).
-        continue-on-error: true
-        working-directory: UniXNU
-        run: |
-          set -uo pipefail
-          python3 - "$RUNNER_TEMP/base.dbr" "$RUNNER_TEMP/base.raw" <<'PY' 2>&1 | tee "$LOGS/base-attach.log"
-          import sys
-          from pathlib import Path
-
-          sys.path.insert(0, 'drivers/DarwinBoot/Test')
-          import packed_ramdisk
-
-          blob = Path(sys.argv[1]).read_bytes()
-          logical, extents = packed_ramdisk.regions(blob)
-          with Path(sys.argv[2]).open('wb') as handle:
-              handle.truncate(logical)
-              for offset, data in extents:
-                  handle.seek(offset)
-                  handle.write(bytes(data))
-          print('expanded %d packed bytes into a %d-byte sparse raw image' % (len(blob), logical))
-          PY
-          hdiutil attach -imagekey diskimage-class=CRawDiskImage -nomount -nobrowse -plist "$RUNNER_TEMP/base.raw" \
-            > "$RUNNER_TEMP/attach.plist" 2>> "$LOGS/base-attach.log"
-          python3 - "$RUNNER_TEMP/attach.plist" "$RUNNER_TEMP/store.txt" <<'PY' 2>&1 | tee -a "$LOGS/base-attach.log"
-          import plistlib
-          import sys
-
-          attached = plistlib.load(open(sys.argv[1], 'rb'))
-          entities = [(entry.get('dev-entry', ''), entry.get('content-hint', ''))
-                      for entry in attached.get('system-entities', [])]
-          print('attached entities: %s' % (entities,))
-          container_hint = 'EF57347C-0000-11AA-AA11-00306543ECAC'
-          stores = [device for device, hint in entities
-                    if device.startswith('/dev/disk') and '/dev/disk' in device and hint.upper() != container_hint]
-          open(sys.argv[2], 'w').write(stores[0] if len(stores) == 1 else '')
-          print('physical store: %s' % (stores[0] if len(stores) == 1 else 'not identified'))
-          PY
-          STORE=$(cat "$RUNNER_TEMP/store.txt")
-          if [ -n "$STORE" ]; then
-            diskutil apfs list -plist "$STORE" > "$RUNNER_TEMP/apfs.plist" 2>> "$LOGS/base-attach.log" || true
-            python3 - "$RUNNER_TEMP/apfs.plist" <<'PY' 2>&1 | tee -a "$LOGS/base-attach.log"
-          import plistlib
-          import sys
-
-          listing = plistlib.load(open(sys.argv[1], 'rb'))
-          for container in listing.get('Containers', []):
-              print('container %s uuid=%s ceiling=%s bytes free=%s bytes'
-                    % (container.get('ContainerReference'), container.get('APFSContainerUUID'),
-                       container.get('CapacityCeiling'), container.get('CapacityFree')))
-              print('  physical stores: %s'
-                    % ([store.get('DeviceIdentifier') for store in container.get('PhysicalStores', [])],))
-              for volume in container.get('Volumes', []):
-                  print('  volume %s uuid=%s name=%r capacity=%s quota=%s reserve=%s roles=%s'
-                        % (volume.get('DeviceIdentifier'), volume.get('APFSVolumeUUID'), volume.get('Name'),
-                           volume.get('CapacityCeiling'), volume.get('CapacityQuota'), volume.get('CapacityReserve'),
-                           volume.get('Roles')))
-          PY
-            hdiutil detach "$STORE" -force 2>&1 | tee -a "$LOGS/base-attach.log" || true
-          fi
-
       - name: Grow the seed to the size the guide documents (--gib)
         # The exact command docs/guide/userdata.md gives, kept verbatim so the run records what it does with a seed
         # that already holds this container size. A refusal here is the evidence, not a failure of the workflow.
@@ -220,6 +157,79 @@ jobs:
           mkdir -p "$OUT"
           python3 scripts/seed-data-grow.py --gib "$GIB" "$RUNNER_TEMP/base.dbr" "$OUT/data-grow.dbr" \
             2>&1 | tee "$LOGS/grow-fit-${GIB}g.log"
+
+      - name: Attach the seeds and list their APFS containers and volumes
+        # macOS-only evidence, after the grows, that the packed seeds are real APFS Data disks: hdiutil publishes the
+        # container of each attached image and diskutil reports its volumes. The Data volume UUID the port binds with
+        # runtime.bind_seed must survive the resize (CBDB1ED7-3342-4815-B901-3A2BCE7BF6D2 for this seed), and the
+        # container ceiling must be the requested size.
+        continue-on-error: true
+        working-directory: UniXNU
+        env:
+          GIB: ${{ inputs.gib }}
+        run: |
+          set -uo pipefail
+          for SEED in "$RUNNER_TEMP/base.dbr" "$OUT/data-grow.dbr" "$OUT/data-grow-${GIB}g.dbr"; do
+            [ -f "$SEED" ] || continue
+            RAW="$RUNNER_TEMP/$(basename "$SEED" .dbr).raw"
+            echo "===== $SEED =====" | tee -a "$LOGS/apfs-volumes.log"
+            python3 - "$SEED" "$RAW" <<'PY' 2>&1 | tee -a "$LOGS/apfs-volumes.log"
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, 'drivers/DarwinBoot/Test')
+          import packed_ramdisk
+
+          blob = Path(sys.argv[1]).read_bytes()
+          logical, extents = packed_ramdisk.regions(blob)
+          with Path(sys.argv[2]).open('wb') as handle:
+              handle.truncate(logical)
+              for offset, data in extents:
+                  handle.seek(offset)
+                  handle.write(bytes(data))
+          print('expanded %d packed bytes into a %d-byte sparse raw image' % (len(blob), logical))
+          PY
+            hdiutil attach -imagekey diskimage-class=CRawDiskImage -nomount -nobrowse -plist "$RAW" \
+              > "$RUNNER_TEMP/attach.plist" 2>> "$LOGS/apfs-volumes.log"
+            # The physical store is the only /dev/diskN entity that is neither the APFS container nor one of its
+            # partitions (which carry a different content hint and a device name such as disk8s1).
+            STORE=$(python3 - "$RUNNER_TEMP/attach.plist" <<'PY'
+          import plistlib
+          import re
+          import sys
+
+          attached = plistlib.load(open(sys.argv[1], 'rb'))
+          entities = [(entry.get('dev-entry', ''), entry.get('content-hint', '').upper())
+                      for entry in attached.get('system-entities', [])]
+          print('entities: %s' % (entities,), file=sys.stderr)
+          stores = [device for device, hint in entities
+                    if re.fullmatch(r'/dev/disk\d+', device) and hint != 'EF57347C-0000-11AA-AA11-00306543ECAC']
+          print(stores[0] if len(stores) == 1 else '')
+          PY
+            )
+            [ -n "$STORE" ] || { echo "physical store not identified; skipping" | tee -a "$LOGS/apfs-volumes.log"; continue; }
+            diskutil apfs list -plist "$STORE" > "$RUNNER_TEMP/apfs.plist" 2>> "$LOGS/apfs-volumes.log" || true
+            python3 - "$RUNNER_TEMP/apfs.plist" <<'PY' 2>&1 | tee -a "$LOGS/apfs-volumes.log"
+          import plistlib
+          import sys
+
+          listing = plistlib.load(open(sys.argv[1], 'rb'))
+          for container in listing.get('Containers', []):
+              print('container %s uuid=%s ceiling=%s bytes (%s GiB) free=%s bytes'
+                    % (container.get('ContainerReference'), container.get('APFSContainerUUID'),
+                       container.get('CapacityCeiling'),
+                       (container.get('CapacityCeiling') or 0) / 1024**3, container.get('CapacityFree')))
+              print('  physical stores: %s'
+                    % ([store.get('DeviceIdentifier') for store in container.get('PhysicalStores', [])],))
+              for volume in container.get('Volumes', []):
+                  print('  volume %s uuid=%s name=%r ceiling=%s quota=%s reserve=%s roles=%s'
+                        % (volume.get('DeviceIdentifier'), volume.get('APFSVolumeUUID'), volume.get('Name'),
+                           volume.get('CapacityCeiling'), volume.get('CapacityQuota'), volume.get('CapacityReserve'),
+                           volume.get('Roles')))
+          PY
+            hdiutil detach "$STORE" -force 2>&1 | tee -a "$LOGS/apfs-volumes.log" || true
+            rm -f "$RAW"
+          done
 
       - name: Verify the grown seeds and write the run summary
         if: always()
