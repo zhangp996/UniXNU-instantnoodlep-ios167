@@ -111,6 +111,87 @@ jobs:
           python3 scripts/make-data-seed.py "$MOUNT" "$RUNNER_TEMP/data.dbr" "${args[@]}"
           ls -la "$RUNNER_TEMP/data.dbr"
 
+      - name: Report the APFS container and Data volume UUID of the seed
+        # A regenerated seed is a new installation: the APFS container and the Data volume get fresh UUIDs, and the
+        # port binds the volume UUID (CONFIG_XNU_OWNER_DATA_VOLUME_UUID, runtime.bind_seed). Without this step the run
+        # produces a seed whose UUID nobody knows. The commands are the ones that read the 8 GiB seed of run
+        # 44852521181 (container 6F6B614C..., Data volume CBDB1ED7...).
+        continue-on-error: true
+        working-directory: UniXNU
+        run: |
+          set -uo pipefail
+          SEED="$RUNNER_TEMP/data.dbr"
+          RAW="$RUNNER_TEMP/seed-uuid.raw"
+          LOG="$RUNNER_TEMP/seed-uuid.log"
+          python3 - "$SEED" "$RAW" <<'PY' 2>&1 | tee "$LOG"
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, 'drivers/DarwinBoot/Test')
+          import packed_ramdisk
+
+          blob = Path(sys.argv[1]).read_bytes()
+          logical, extents = packed_ramdisk.regions(blob)
+          with Path(sys.argv[2]).open('wb') as handle:
+              handle.truncate(logical)
+              for offset, data in extents:
+                  handle.seek(offset)
+                  handle.write(bytes(data))
+          print('expanded %d packed bytes into a %d-byte sparse raw image' % (len(blob), logical))
+          PY
+          hdiutil attach -imagekey diskimage-class=CRawDiskImage -nomount -nobrowse -plist "$RAW" \
+            > "$RUNNER_TEMP/attach.plist" 2>> "$LOG"
+          python3 - "$RUNNER_TEMP/attach.plist" "$RUNNER_TEMP/stores.txt" <<'PY' 2>&1 | tee -a "$LOG"
+          import plistlib
+          import re
+          import sys
+
+          attached = plistlib.load(open(sys.argv[1], 'rb'))
+          entities = [(entry.get('dev-entry', ''), entry.get('content-hint', '').upper())
+                      for entry in attached.get('system-entities', [])]
+          print('entities: %s' % (entities,))
+          hints = dict(entities)
+          container_hint = 'EF57347C-0000-11AA-AA11-00306543ECAC'
+          whole = [device for device, _ in entities if re.fullmatch(r'/dev/disk\d+', device)]
+          stores = [device for device in whole if hints[device] != container_hint]
+          containers = [device for device in whole if hints[device] == container_hint]
+          print('physical store %s, APFS container %s' % (stores, containers))
+          open(sys.argv[2], 'w').write('%s\n%s\n' % (stores[0] if len(stores) == 1 else '',
+                                                      containers[0] if len(containers) == 1 else ''))
+          PY
+          STORE=$(sed -n 1p "$RUNNER_TEMP/stores.txt")
+          CONTAINER=$(sed -n 2p "$RUNNER_TEMP/stores.txt")
+          if [ -n "$STORE" ]; then
+            diskutil apfs list -plist "${CONTAINER:-$STORE}" > "$RUNNER_TEMP/apfs.plist" 2>> "$LOG" || true
+            python3 - "$RUNNER_TEMP/apfs.plist" <<'PY' 2>&1 | tee -a "$LOG"
+          import plistlib
+          import sys
+
+          listing = plistlib.load(open(sys.argv[1], 'rb'))
+          for container in listing.get('Containers', []):
+              print('container %s uuid=%s ceiling=%s bytes (%s GiB)'
+                    % (container.get('ContainerReference'), container.get('APFSContainerUUID'),
+                       container.get('CapacityCeiling'), (container.get('CapacityCeiling') or 0) / 1024**3))
+              print('  physical stores: %s'
+                    % ([store.get('DeviceIdentifier') for store in container.get('PhysicalStores', [])],))
+              for volume in container.get('Volumes', []):
+                  print('  volume %s uuid=%s name=%r ceiling=%s'
+                        % (volume.get('DeviceIdentifier'), volume.get('APFSVolumeUUID'), volume.get('Name'),
+                           volume.get('CapacityCeiling')))
+          PY
+            hdiutil detach "$STORE" -force 2>&1 | tee -a "$LOG" || true
+          fi
+          rm -f "$RAW"
+
+      - name: Upload the seed UUID report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-seed-uuid
+          retention-days: 1
+          if-no-files-found: ignore
+          path: ${{ runner.temp }}/seed-uuid.log
+
       - name: Upload the Data seed
         uses: actions/upload-artifact@v4
         with:
