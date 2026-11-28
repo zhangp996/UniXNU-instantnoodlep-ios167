@@ -59,7 +59,7 @@ env:
   HOMEBREW_NO_INSTALL_CLEANUP: 1
   HOMEBREW_NO_ENV_HINTS: 1
   LOGS: ${{ github.workspace }}/logs
-  OUT: ${{ runner.temp }}/out
+  OUT: ${{ github.workspace }}/out
 
 jobs:
   grow:
@@ -302,7 +302,7 @@ jobs:
           name: data-grow
           retention-days: 1
           if-no-files-found: warn
-          path: ${{ runner.temp }}/out/data-grow.dbr
+          path: ${{ github.workspace }}/out/data-grow.dbr
 
       - name: Upload the seed grown to the first size, when that attempt produced one
         if: always()
@@ -311,7 +311,7 @@ jobs:
           name: data-grow-8g
           retention-days: 1
           if-no-files-found: ignore
-          path: ${{ runner.temp }}/out/data-grow-*g.dbr
+          path: ${{ github.workspace }}/out/data-grow-*g.dbr
 
       - name: Upload the logs
         if: always()
