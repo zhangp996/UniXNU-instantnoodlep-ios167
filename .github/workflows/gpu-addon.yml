@@ -97,6 +97,66 @@ jobs:
           print(str(applied) + ' recorded patches applied to ' + head)
           PY
 
+      - name: Neutralise the selectors the kernel's 16-method table does not answer
+        # Route A. The device kernel's IOExternalMethodDispatch table has 16 entries (Query=1 .. BoImport=16), but the
+        # patched Turnip source is written against the 18-method header (SetPriority=17, Note=18) because the three
+        # priority/note patches need its types to compile. Switching tu-darwin-abi-dir to the 16-method header would
+        # therefore not compile, so instead the call sites that emit selectors 17 and 18 are replaced with the answer
+        # the kernel gives for an out-of-range selector, kIOReturnUnsupported. The dylib then sends only selectors
+        # 1..16; the ABI version negotiation is untouched (both headers declare NativeAdrenoAbiVersion = 2), and
+        # tu_darwin_set_queue_priority/tu_darwin_note keep their signatures and their failure result.
+        run: |
+          set -o pipefail
+          python3 - <<'PY' 2>&1 | tee neutralise-selectors.log
+          import difflib
+          import pathlib
+          import re
+
+          path = pathlib.Path('.cache/mesa-work/src/freedreno/vulkan/tu_knl_darwin.cc')
+          source = path.read_text()
+          # The methods the kernel's 16-entry table answers; any other selector is out of range.
+          answered = {
+              'NativeAdrenoMethodQuery', 'NativeAdrenoMethodBoAlloc', 'NativeAdrenoMethodBoMap',
+              'NativeAdrenoMethodBoFree', 'NativeAdrenoMethodSubmit', 'NativeAdrenoMethodWaitFence',
+              'NativeAdrenoMethodGetTimestamp', 'NativeAdrenoMethodGetStatus', 'NativeAdrenoMethodSetMetadata',
+              'NativeAdrenoMethodGetMetadata', 'NativeAdrenoMethodCreateQueue', 'NativeAdrenoMethodCloseQueue',
+              'NativeAdrenoMethodBoCpuMap', 'NativeAdrenoMethodBoCpuUnmap', 'NativeAdrenoMethodGetDeviceInfo',
+              'NativeAdrenoMethodBoImport',
+          }
+          # call site -> the selector it emits; the counts are what the current patch stack produces (gmem-mutable-swap
+          # adds the open-time and set_queue_priority calls plus tu_darwin_note, current-queue-priorities rewrites the
+          # second one). A count of zero means the code moved and a human has to look, so it fails instead of passing.
+          sites = {
+              'dw_call(NativeAdrenoMethodSetPriority, &priority, sizeof(priority), NULL, 0)': (17, 2),
+              'dw_call(NativeAdrenoMethodNote, &note, sizeof(note), NULL, 0)': (18, 1),
+          }
+          report, updated = [], source
+          for needle, (selector, expected) in sites.items():
+              seen = updated.count(needle)
+              if seen == 0:
+                  raise SystemExit('selector %d is no longer emitted by %r: the patch stack changed, review this step'
+                                   % (selector, needle))
+              report.append('selector %d: %d call site(s), expected %d' % (selector, seen, expected))
+              updated = updated.replace(needle, '(kern_return_t)kIOReturnUnsupported')
+          for name in ('NativeAdrenoMethodSetPriority', 'NativeAdrenoMethodNote'):
+              leftover = [line.strip() for line in updated.splitlines() if 'dw_call(' + name in line]
+              if leftover:
+                  raise SystemExit('%s still reaches dw_call: %r' % (name, leftover[:3]))
+          sent = sorted(set(re.findall(r'dw_call\(\s*(NativeAdrenoMethod\w+)', updated)))
+          unknown = [name for name in sent if name not in answered]
+          if unknown:
+              raise SystemExit('these selectors are outside the 16-method table: ' + ', '.join(unknown))
+          if updated == source:
+              raise SystemExit('nothing was neutralised')
+          path.write_text(updated)
+          for line in report:
+              print(line)
+          print('selectors the dylib still sends (%d): %s' % (len(sent), ', '.join(sent)))
+          for line in difflib.unified_diff(source.splitlines(), updated.splitlines(),
+                                           '%s (as patched)' % path, '%s (route A)' % path, lineterm='', n=3):
+              print(line)
+          PY
+
       - name: Fetch the pinned metal2vulkan translator
         run: |
           python3 - <<'PY'
@@ -288,6 +348,7 @@ jobs:
           name: build-logs
           path: |
             build-turnip.log
+            neutralise-selectors.log
             plugin-build.log
             .cache/mesa-tu-*-configure.log
             .cache/mesa-tu-*-build.log
