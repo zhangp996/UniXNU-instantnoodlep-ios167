@@ -97,24 +97,18 @@ jobs:
           print(str(applied) + ' recorded patches applied to ' + head)
           PY
 
-      - name: Neutralise the selectors the kernel's 16-method table does not answer
-        # Route A. The device kernel's IOExternalMethodDispatch table has 16 entries (Query=1 .. BoImport=16), but the
-        # patched Turnip source is written against the 18-method header (SetPriority=17, Note=18) because the three
-        # priority/note patches need its types to compile. Switching tu-darwin-abi-dir to the 16-method header would
-        # therefore not compile, so instead the call sites that emit selectors 17 and 18 are replaced with the answer
-        # the kernel gives for an out-of-range selector, kIOReturnUnsupported. The dylib then sends only selectors
-        # 1..16; the ABI version negotiation is untouched (both headers declare NativeAdrenoAbiVersion = 2), and
-        # tu_darwin_set_queue_priority/tu_darwin_note keep their signatures and their failure result.
+      - name: Verify the dylib will send only the methods the kernel answers
+        # Route A is a recorded patch (patches/mesa/turnip-16-method-selectors.patch), applied above with the other
+        # recorded patches, so the working tree stays exactly HEAD + the recorded sequence and
+        # validate_recorded_patches still reconstructs the pinned source. This step only reads the result back: it
+        # fails when a dw_call would name a method the kernel's 16-entry table does not answer.
         run: |
           set -o pipefail
-          python3 - <<'PY' 2>&1 | tee neutralise-selectors.log
-          import difflib
+          python3 - <<'PY' 2>&1 | tee verify-selectors.log
           import pathlib
           import re
 
-          path = pathlib.Path('.cache/mesa-work/src/freedreno/vulkan/tu_knl_darwin.cc')
-          source = path.read_text()
-          # The methods the kernel's 16-entry table answers; any other selector is out of range.
+          # The 16 methods of the kernel's IOExternalMethodDispatch table: Query=1 .. BoImport=16.
           answered = {
               'NativeAdrenoMethodQuery', 'NativeAdrenoMethodBoAlloc', 'NativeAdrenoMethodBoMap',
               'NativeAdrenoMethodBoFree', 'NativeAdrenoMethodSubmit', 'NativeAdrenoMethodWaitFence',
@@ -123,38 +117,18 @@ jobs:
               'NativeAdrenoMethodBoCpuMap', 'NativeAdrenoMethodBoCpuUnmap', 'NativeAdrenoMethodGetDeviceInfo',
               'NativeAdrenoMethodBoImport',
           }
-          # call site -> the selector it emits; the counts are what the current patch stack produces (gmem-mutable-swap
-          # adds the open-time and set_queue_priority calls plus tu_darwin_note, current-queue-priorities rewrites the
-          # second one). A count of zero means the code moved and a human has to look, so it fails instead of passing.
-          sites = {
-              'dw_call(NativeAdrenoMethodSetPriority, &priority, sizeof(priority), NULL, 0)': (17, 2),
-              'dw_call(NativeAdrenoMethodNote, &note, sizeof(note), NULL, 0)': (18, 1),
-          }
-          report, updated = [], source
-          for needle, (selector, expected) in sites.items():
-              seen = updated.count(needle)
-              if seen == 0:
-                  raise SystemExit('selector %d is no longer emitted by %r: the patch stack changed, review this step'
-                                   % (selector, needle))
-              report.append('selector %d: %d call site(s), expected %d' % (selector, seen, expected))
-              updated = updated.replace(needle, '(kern_return_t)kIOReturnUnsupported')
+          path = pathlib.Path('.cache/mesa-work/src/freedreno/vulkan/tu_knl_darwin.cc')
+          text = path.read_text()
+          sent = sorted(set(re.findall(r'dw_call\(\s*(NativeAdrenoMethod\w+)', text)))
           for name in ('NativeAdrenoMethodSetPriority', 'NativeAdrenoMethodNote'):
-              leftover = [line.strip() for line in updated.splitlines() if 'dw_call(' + name in line]
-              if leftover:
-                  raise SystemExit('%s still reaches dw_call: %r' % (name, leftover[:3]))
-          sent = sorted(set(re.findall(r'dw_call\(\s*(NativeAdrenoMethod\w+)', updated)))
+              calls = re.findall(r'dw_call\(\s*' + name + r'\s*,', text)
+              if calls:
+                  raise SystemExit('%s still reaches dw_call %d time(s)' % (name, len(calls)))
           unknown = [name for name in sent if name not in answered]
           if unknown:
-              raise SystemExit('these selectors are outside the 16-method table: ' + ', '.join(unknown))
-          if updated == source:
-              raise SystemExit('nothing was neutralised')
-          path.write_text(updated)
-          for line in report:
-              print(line)
-          print('selectors the dylib still sends (%d): %s' % (len(sent), ', '.join(sent)))
-          for line in difflib.unified_diff(source.splitlines(), updated.splitlines(),
-                                           '%s (as patched)' % path, '%s (route A)' % path, lineterm='', n=3):
-              print(line)
+              raise SystemExit('selectors outside the 16-method table: ' + ', '.join(unknown))
+          print('selectors the dylib sends (%d): %s' % (len(sent), ', '.join(sent)))
+          print('PASS: no selector 17 (SetPriority) or 18 (Note) reaches dw_call')
           PY
 
       - name: Fetch the pinned metal2vulkan translator
@@ -348,7 +322,7 @@ jobs:
           name: build-logs
           path: |
             build-turnip.log
-            neutralise-selectors.log
+            verify-selectors.log
             plugin-build.log
             .cache/mesa-tu-*-configure.log
             .cache/mesa-tu-*-build.log
