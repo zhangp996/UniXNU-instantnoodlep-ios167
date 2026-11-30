@@ -225,8 +225,8 @@ jobs:
               mount = scratch / 'mount'
               mount.mkdir()
               attached = plistlib.loads(subprocess.check_output(
-                  ['hdiutil', 'attach', '-readonly', '-nobrowse', '-owners', 'off', '-mountpoint', str(mount),
-                   '-plist', str(raw)]))
+                  ['hdiutil', 'attach', '-imagekey', 'diskimage-class=CRawDiskImage', '-readonly', '-nobrowse',
+                   '-owners', 'off', '-mountpoint', str(mount), '-plist', str(raw)]))
               device = attached['system-entities'][0]['dev-entry']
               try:
                   prefs = mount / 'mobile/Library/Preferences'
