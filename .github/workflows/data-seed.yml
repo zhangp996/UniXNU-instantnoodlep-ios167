@@ -163,11 +163,13 @@ jobs:
           CONTAINER=$(sed -n 2p "$RUNNER_TEMP/stores.txt")
           if [ -n "$STORE" ]; then
             diskutil apfs list -plist "${CONTAINER:-$STORE}" > "$RUNNER_TEMP/apfs.plist" 2>> "$LOG" || true
-            python3 - "$RUNNER_TEMP/apfs.plist" <<'PY' 2>&1 | tee -a "$LOG"
+            python3 - "$RUNNER_TEMP/apfs.plist" "$RUNNER_TEMP/seed-role.json" <<'PY' 2>&1 | tee -a "$LOG"
+          import json
           import plistlib
           import sys
 
           listing = plistlib.load(open(sys.argv[1], 'rb'))
+          volumes = []
           for container in listing.get('Containers', []):
               print('container %s uuid=%s ceiling=%s bytes (%s GiB)'
                     % (container.get('ContainerReference'), container.get('APFSContainerUUID'),
@@ -175,9 +177,16 @@ jobs:
               print('  physical stores: %s'
                     % ([store.get('DeviceIdentifier') for store in container.get('PhysicalStores', [])],))
               for volume in container.get('Volumes', []):
-                  print('  volume %s uuid=%s name=%r ceiling=%s'
+                  roles = volume.get('Roles') or []
+                  print('  volume %s uuid=%s name=%r ceiling=%s roles=%s'
                         % (volume.get('DeviceIdentifier'), volume.get('APFSVolumeUUID'), volume.get('Name'),
-                           volume.get('CapacityCeiling')))
+                           volume.get('CapacityCeiling'), roles))
+                  volumes.append(dict(device=volume.get('DeviceIdentifier'), uuid=volume.get('APFSVolumeUUID'),
+                                      name=volume.get('Name'), roles=roles))
+          # usermanagerd identifies the userdata volume by APFS role; 0x40 is APFS_VOL_ROLE_DATA.
+          data_role = any('Data' in volume['roles'] for volume in volumes)
+          json.dump(dict(volumes=volumes, data_role=data_role), open(sys.argv[2], 'w'), indent=2)
+          print('volume Data carries APFS_VOL_ROLE_DATA: %s' % ('yes' if data_role else 'NO'))
           PY
             hdiutil detach "$STORE" -force 2>&1 | tee -a "$LOG" || true
           fi
@@ -190,7 +199,9 @@ jobs:
           name: data-seed-uuid
           retention-days: 1
           if-no-files-found: ignore
-          path: ${{ runner.temp }}/seed-uuid.log
+          path: |
+            ${{ runner.temp }}/seed-uuid.log
+            ${{ runner.temp }}/seed-role.log
 
       - name: Upload the Data seed
         uses: actions/upload-artifact@v4
@@ -199,6 +210,28 @@ jobs:
           retention-days: 1
           if-no-files-found: error
           path: ${{ runner.temp }}/data.dbr
+
+      - name: Require APFS_VOL_ROLE_DATA on the Data volume
+        # usermanagerd and launchd identify the userdata volume by its APFS role: a role-less Data volume fails
+        # UMD_INIT with ENODEV and launchd keeps the LoginWindow UID, so SpringBoard cannot run as user 501. The seed
+        # artifact is uploaded before this gate, so a failure colours the run without losing the image.
+        if: always()
+        run: |
+          set -o pipefail
+          python3 - "$RUNNER_TEMP/seed-role.json" <<'PY' 2>&1 | tee "$RUNNER_TEMP/seed-role.log"
+          import json
+          import sys
+
+          try:
+              report = json.load(open(sys.argv[1]))
+          except (OSError, ValueError) as error:
+              raise SystemExit('no volume report (%s): the seed could not be inspected' % error)
+          for volume in report.get('volumes', []):
+              print('volume %s name=%r roles=%s' % (volume.get('device'), volume.get('name'), volume.get('roles')))
+          if not report.get('data_role'):
+              raise SystemExit('the Data volume does not carry APFS_VOL_ROLE_DATA (0x40): usermanagerd will refuse it')
+          print('PASS: the Data volume carries APFS_VOL_ROLE_DATA (0x40)')
+          PY
 
       - name: Remove proprietary inputs
         if: always()
