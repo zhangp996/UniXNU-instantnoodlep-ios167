@@ -1,0 +1,309 @@
+name: seed-skip-setup
+
+# Mark Setup as done in a COPY of the working Data seed on a macOS runner: scripts/seed-data-skip-setup.py expands the
+# packed seed, attaches it read-write with hdiutil, merges the preferences under /private/var/mobile/Library/Preferences
+# and packs it again. The size and the APFS volume UUID stay those of BASE (docs/guide/userdata.md:82: changing the seed
+# size changes its persistence identity and initialises a new Data store).
+#
+# BASE is the `data.dbr` asset of the prerelease tag seed-20H392: 1,040,512 B, sha256 85eb04bb…, the seed the device has
+# been booting.
+#
+# --build must name the OS the seed boots, board.toml [ipsw] build = 20H392. The tool's default is 21H461 (the iPadOS
+# build), and a com.apple.migration LastSystemVersion that differs from the running system makes the first boot migrate
+# the data (the progress bar under the Apple logo).
+# --no-auto-dim sets com.apple.springboard SBDisableAutoDim, SBDontDimOrLockOnAC and SBDisableIdleSleep: without them a
+# board with no buttons turns the display off about 30 seconds after SpringBoard starts (docs/zh/guide/skip-setup.md:50).
+
+on:
+  workflow_dispatch:
+    inputs:
+      unixnu_ref:
+        description: "zhangp996/UniXNU ref carrying scripts/seed-data-skip-setup.py"
+        required: true
+        default: "instantnoodlep-ios167"
+      seed_url:
+        description: "Base seed (DBRDISK1) URL"
+        required: true
+        default: "https://github.com/zhangp996/UniXNU-instantnoodlep-ios167/releases/download/seed-20H392/data.dbr"
+      seed_sha256:
+        description: "sha256 the base seed must have"
+        required: true
+        default: "85eb04bb1e5db389fbe091ee5414d5ffb96e77565096341e1e1fff4eb2c8f158"
+      build:
+        description: "OS build the seed boots (board.toml [ipsw] build)"
+        required: true
+        default: "20H392"
+      no_auto_dim:
+        description: "Also disable auto-dim and idle sleep (needed on a panel with no buttons)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seed-skip-setup-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  HOMEBREW_NO_AUTO_UPDATE: 1
+  HOMEBREW_NO_INSTALL_CLEANUP: 1
+  HOMEBREW_NO_ENV_HINTS: 1
+  LOGS: ${{ github.workspace }}/logs
+  OUT: ${{ github.workspace }}/out
+
+jobs:
+  skip:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - name: Check out the device repository
+        uses: actions/checkout@v4
+        with:
+          path: device
+
+      - name: Check out UniXNU (the fork carrying the seed tools)
+        uses: actions/checkout@v4
+        with:
+          repository: zhangp996/UniXNU
+          ref: ${{ inputs.unixnu_ref }}
+          path: UniXNU
+          submodules: recursive
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Check the inputs and the build the seed boots
+        env:
+          BUILD: ${{ inputs.build }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$LOGS" "$OUT"
+          grep -n 'build' device/board.toml | grep "20H392\|$BUILD" | tee "$LOGS/inputs.log" || true
+          # board.toml [ipsw] build decides the com.apple.migration LastSystemVersion the copy must carry.
+          board_build=$(python3 - <<'PY'
+          import re
+          text = open('device/board.toml').read()
+          match = re.search(r'^build\s*=\s*"([^"]+)"', text, re.M)
+          print(match.group(1) if match else '')
+          PY
+          )
+          echo "board.toml build="$board_build " input build="$BUILD | tee -a "$LOGS/inputs.log"
+          test "$board_build" = "$BUILD" || { echo "::error::input build $BUILD != board.toml build $board_build"; exit 1; }
+
+      - name: Fetch the base seed
+        env:
+          SEED_URL: ${{ inputs.seed_url }}
+          SEED_SHA256: ${{ inputs.seed_sha256 }}
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --retry-delay 2 -o "$OUT/base.dbr" "$SEED_URL"
+          echo "$SEED_SHA256  $OUT/base.dbr" | shasum -a 256 -c - | tee "$LOGS/base-seed.log"
+          ls -l "$OUT/base.dbr" | tee -a "$LOGS/base-seed.log"
+
+      - name: Report the packed geometry of the base seed
+        working-directory: UniXNU
+        run: |
+          set -o pipefail
+          python3 - "$OUT/base.dbr" <<'PY' 2>&1 | tee "$LOGS/geometry.log"
+          import struct
+          import sys
+          import uuid
+          from pathlib import Path
+
+          sys.path.insert(0, 'drivers/DarwinBoot/Test')
+          import packed_ramdisk
+
+          blob = Path(sys.argv[1]).read_bytes()
+          magic, version, page, logical, count = struct.unpack_from('<8sIIQQ', blob)
+          print('DBRDISK1 %r v%d page %d logical %d (%.3f GiB) extents %d packed %d bytes'
+                % (magic, version, page, logical, logical / 1024**3, count, len(blob)))
+          logical, extents = packed_ramdisk.regions(blob)
+          first = bytes(extents[0][1])[:4096]
+          print('container NXSB %r uuid %s' % (first[32:36], uuid.UUID(bytes=first[72:88])))
+          print('identity sha256 %s' % packed_ramdisk.inspect(Path(sys.argv[1]))[0]['sha256'])
+          PY
+
+      - name: Mark Setup as done on a copy
+        working-directory: UniXNU
+        env:
+          BUILD: ${{ inputs.build }}
+          NO_AUTO_DIM: ${{ inputs.no_auto_dim }}
+        run: |
+          set -o pipefail
+          args=(--no-auto-dim --build="$BUILD")
+          if [ "$NO_AUTO_DIM" != true ]; then args=(--build="$BUILD"); fi
+          python3 scripts/seed-data-skip-setup.py "${args[@]}" "$OUT/base.dbr" "$OUT/data-skipsetup.dbr" \
+            2>&1 | tee "$LOGS/skip-setup.log"
+          ls -l "$OUT/data-skipsetup.dbr" "$OUT/data-skipsetup.json" | tee -a "$LOGS/skip-setup.log"
+
+      - name: Verify the copy
+        # Reads the copy back: the preferences inside it, the container directories the device expects, and that the size
+        # and both APFS UUIDs are still the base seed's. macOS mounts the image, so the checks run on the real mount.
+        working-directory: UniXNU
+        env:
+          BUILD: ${{ inputs.build }}
+        run: |
+          set -o pipefail
+          python3 - "$OUT/base.dbr" "$OUT/data-skipsetup.dbr" "$BUILD" <<'PY' 2>&1 | tee "$LOGS/verify.log"
+          import json
+          import os
+          import plistlib
+          import re
+          import struct
+          import subprocess
+          import sys
+          import tempfile
+          import uuid
+          from pathlib import Path
+
+          sys.path.insert(0, 'drivers/DarwinBoot/Test')
+          import packed_ramdisk
+
+          base, copy, build = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
+          CONTAINER_HINT = 'EF57347C-0000-11AA-AA11-00306543ECAC'
+          problems = []
+
+
+          def expand(seed, target):
+              blob = seed.read_bytes()
+              logical, extents = packed_ramdisk.regions(blob)
+              with target.open('wb') as handle:
+                  handle.truncate(logical)
+                  for offset, data in extents:
+                      handle.seek(offset)
+                      handle.write(bytes(data))
+              return logical
+
+
+          def apfs(seed, scratch):
+              raw = scratch / (seed.stem + '.raw')
+              logical = expand(seed, raw)
+              attached = plistlib.loads(subprocess.check_output(
+                  ['hdiutil', 'attach', '-imagekey', 'diskimage-class=CRawDiskImage', '-nomount', '-nobrowse',
+                   '-plist', str(raw)]))
+              entities = [(entry.get('dev-entry', ''), entry.get('content-hint', '').upper())
+                          for entry in attached.get('system-entities', [])]
+              hints = dict(entities)
+              stores = [d for d, _ in entities if re.fullmatch(r'/dev/disk\d+', d) and hints[d] != CONTAINER_HINT]
+              containers = [d for d, _ in entities if re.fullmatch(r'/dev/disk\d+', d) and hints[d] == CONTAINER_HINT]
+              if len(stores) != 1 or len(containers) != 1:
+                  raise SystemExit('unexpected attachment for %s: %s' % (seed, entities))
+              listing = plistlib.loads(subprocess.check_output(
+                  ['diskutil', 'apfs', 'list', '-plist', containers[0]]))
+              entry = listing['Containers'][0]
+              info = dict(logical=logical, container=str(entry.get('APFSContainerUUID')),
+                          ceiling=entry.get('CapacityCeiling'),
+                          volumes=[dict(uuid=str(v.get('APFSVolumeUUID')), name=v.get('Name'),
+                                        roles=v.get('Roles') or []) for v in entry.get('Volumes', [])])
+              subprocess.run(['hdiutil', 'detach', stores[0], '-force'], check=True, capture_output=True)
+              return info
+
+
+          with tempfile.TemporaryDirectory(prefix='verify-') as name:
+              scratch = Path(name)
+              before, after = apfs(base, scratch), apfs(copy, scratch)
+              print('base : logical %d (%.3f GiB), container %s, volumes %s'
+                    % (before['logical'], before['logical'] / 1024**3, before['container'], before['volumes']))
+              print('copy : logical %d (%.3f GiB), container %s, volumes %s'
+                    % (after['logical'], after['logical'] / 1024**3, after['container'], after['volumes']))
+              if after['logical'] != before['logical']:
+                  problems.append('the copy was resized: %d -> %d bytes' % (before['logical'], after['logical']))
+              if after['container'] != before['container']:
+                  problems.append('the container UUID changed: %s -> %s' % (before['container'], after['container']))
+              if [v['uuid'] for v in after['volumes']] != [v['uuid'] for v in before['volumes']]:
+                  problems.append('the volume UUIDs changed: %s -> %s'
+                                  % ([v['uuid'] for v in before['volumes']], [v['uuid'] for v in after['volumes']]))
+
+              raw = scratch / 'copy.raw'
+              expand(copy, raw)
+              mount = scratch / 'mount'
+              mount.mkdir()
+              attached = plistlib.loads(subprocess.check_output(
+                  ['hdiutil', 'attach', '-readonly', '-nobrowse', '-owners', 'off', '-mountpoint', str(mount),
+                   '-plist', str(raw)]))
+              device = attached['system-entities'][0]['dev-entry']
+              try:
+                  prefs = mount / 'mobile/Library/Preferences'
+                  expected = {
+                      'com.apple.purplebuddy': {'SetupDone': True, 'SetupFinishedAllSteps': True},
+                      'com.apple.springboard': {'SBDisableAutoDim': True, 'SBDontDimOrLockOnAC': True,
+                                                'SBDisableIdleSleep': True},
+                      'com.apple.migration': {'LastSystemVersion': build},
+                  }
+                  for domain, wanted in expected.items():
+                      path = prefs / (domain + '.plist')
+                      if not path.is_file():
+                          problems.append('missing ' + str(path.relative_to(mount)))
+                          continue
+                      values = plistlib.loads(path.read_bytes())
+                      print('\nplutil -p %s' % path.relative_to(mount))
+                      print(subprocess.run(['plutil', '-p', str(path)], capture_output=True, text=True).stdout.rstrip())
+                      for key, value in wanted.items():
+                          if values.get(key) != value:
+                              problems.append('%s.%s is %r, expected %r' % (domain, key, values.get(key), value))
+                  for sub in ('Bundle', 'Data/System', 'Shared/SystemGroup', 'Temp'):
+                      target = mount / 'containers' / sub
+                      print('  containers/%-22s %s' % (sub, 'present' if target.is_dir() else 'MISSING'))
+                      if not target.is_dir():
+                          problems.append('missing directory containers/' + sub)
+              finally:
+                  subprocess.run(['hdiutil', 'detach', device, '-force'], check=True, capture_output=True)
+
+          print('\n=== verdict ===')
+          if problems:
+              raise SystemExit('\n'.join(problems))
+          print('PASS: Setup is marked done, the auto-dim keys are set, the container directories exist, and the copy '
+                'keeps the base seed size, container UUID and volume UUID')
+          PY
+
+      - name: Report the copy
+        if: always()
+        run: |
+          set -o pipefail
+          {
+            echo '## seed-skip-setup'
+            echo
+            echo "base: $(shasum -a 256 "$OUT/base.dbr" | cut -d' ' -f1) ($(stat -f%z "$OUT/base.dbr") bytes)"
+            if [ -f "$OUT/data-skipsetup.dbr" ]; then
+              echo "copy: $(shasum -a 256 "$OUT/data-skipsetup.dbr" | cut -d' ' -f1) ($(stat -f%z "$OUT/data-skipsetup.dbr") bytes)"
+              echo
+              echo '```json'
+              cat "$OUT/data-skipsetup.json"
+              echo '```'
+            else
+              echo 'copy: not produced'
+            fi
+          } | tee "$LOGS/summary.log"
+          cat "$LOGS/summary.log" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the skip-setup seed
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-skip-setup
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            ${{ github.workspace }}/out/data-skipsetup.dbr
+            ${{ github.workspace }}/out/data-skipsetup.json
+
+      - name: Upload the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-skip-setup-logs
+          retention-days: 7
+          if-no-files-found: ignore
+          path: logs/
+
+      - name: Remove the expanded images
+        if: always()
+        run: |
+          rm -f "$OUT/base.dbr"
+          rm -rf "$OUT"/data-seed-* "$OUT"/*.raw
