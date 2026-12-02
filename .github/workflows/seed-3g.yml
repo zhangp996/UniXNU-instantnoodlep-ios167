@@ -1,0 +1,321 @@
+name: seed-3g
+
+# A 3 GiB (3,221,225,472 bytes) logical Data seed for instantnoodlep, iOS 16.7.16 / 20H392, produced on a macOS runner
+# because hdiutil and diskutil are macOS-only. Same recipe as the 8 GiB skip-setup seed the device has been using:
+#
+#   1. scripts/make-data-seed.py --gib 3 --build 20H392 --skip-setup
+#      creates a 32 MiB APFS Data volume, populates it from the IPSW's /private/var, marks Setup done, packs it and
+#      grows the container to exactly 3 GiB with seed-data-grow.py.
+#   2. scripts/seed-data-skip-setup.py --no-auto-dim --build=20H392
+#      merges the same preferences into a COPY (size and APFS volume UUID are kept) and adds the auto-dim keys that a
+#      board with no buttons needs: SBDisableAutoDim, SBDontDimOrLockOnAC, SBDisableIdleSleep.
+#
+# --build 20H392 is not the tools' default (21H461 is the iPadOS build) and com.apple.migration.LastSystemVersion must
+# equal the running system, or the first boot migrates the data.
+#
+# The seed is a new installation, so its APFS container and Data volume carry new UUIDs; the run prints both.
+
+on:
+  workflow_dispatch:
+    inputs:
+      ipsw_url:
+        description: "20H392 restore IPSW URL (Apple firmware server or a hosted copy)"
+        required: true
+        default: "https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77006/1158E502-D76D-4226-AA06-ED5E30CD1111/iPhone10,3,iPhone10,6_16.7.16_20H392_Restore.ipsw"
+      gib:
+        description: "Data container size in GiB (this run is for 3)"
+        required: true
+        default: "3"
+      skip_setup:
+        description: "Mark Setup as done in the seed"
+        type: boolean
+        default: true
+      no_auto_dim:
+        description: "Also disable auto-dim and idle sleep on the copy"
+        type: boolean
+        default: true
+      unixnu_ref:
+        description: "zhangp996/UniXNU ref carrying the 20H392 profile and the seed tools"
+        required: true
+        default: "instantnoodlep-ios167"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seed-3g-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  HOMEBREW_NO_AUTO_UPDATE: 1
+  HOMEBREW_NO_INSTALL_CLEANUP: 1
+  HOMEBREW_NO_ENV_HINTS: 1
+  LOGS: ${{ github.workspace }}/logs
+  OUT: ${{ github.workspace }}/out
+
+jobs:
+  seed3g:
+    runs-on: macos-26
+    timeout-minutes: 120
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+      UNIXNU_DEVICE: ${{ github.workspace }}/device
+    steps:
+      - name: Check out the device repository
+        uses: actions/checkout@v4
+        with:
+          path: device
+
+      - name: Check out UniXNU (fork with the 20H392 OS profile)
+        uses: actions/checkout@v4
+        with:
+          repository: zhangp996/UniXNU
+          ref: ${{ inputs.unixnu_ref }}
+          path: UniXNU
+          submodules: recursive
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install host tools
+        run: |
+          set -o pipefail
+          mkdir -p "$LOGS" "$OUT"
+          brew install dtc mtools blacktop/tap/ipsw 2>&1 | tee "$LOGS/brew.log"
+
+      - name: Check the inputs
+        env:
+          GIB: ${{ inputs.gib }}
+        run: |
+          set -euo pipefail
+          [[ "$GIB" =~ ^[0-9]+$ ]] || { echo "::error::gib must be a whole number"; exit 1; }
+          [ "$GIB" = 3 ] || { echo "::error::this workflow produces the 3 GiB seed, got gib=$GIB"; exit 1; }
+          [ -f device/board.toml ] || { echo "::error::device board.toml missing"; exit 1; }
+          python3 - <<'PY' | tee "$LOGS/inputs.log"
+          import re
+          text = open('device/board.toml').read()
+          build = re.search(r'^build\s*=\s*"([^"]+)"', text, re.M).group(1)
+          print('board.toml [ipsw] build=%s, version=%s'
+                % (build, re.search(r'^version\s*=\s*"([^"]+)"', text, re.M).group(1)))
+          assert build == '20H392', 'this seed is for 20H392, board says ' + build
+          print('target logical size = 3 GiB = %d bytes' % (3 * 1024**3))
+          PY
+          df -h "$GITHUB_WORKSPACE" | tee -a "$LOGS/inputs.log"
+
+      - name: Fetch the SoC source (board resolution needs it cached)
+        working-directory: UniXNU
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          python3 unixnu fetch sm8250 -D ../device --out out 2>&1 | tee "$LOGS/fetch-soc.log"
+
+      - name: Fetch the IPSW OS disk image
+        working-directory: UniXNU
+        env:
+          IPSW_URL: ${{ inputs.ipsw_url }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          echo "::add-mask::$IPSW_URL"
+          python3 unixnu ipsw fetch OS --ipsw "$IPSW_URL" --out out -D ../device 2>&1 | tee "$LOGS/fetch-ipsw.log"
+          ls -la out/ipsw/20H392/ | tee -a "$LOGS/fetch-ipsw.log"
+
+      - name: Create the 3 GiB seed
+        working-directory: UniXNU
+        env:
+          GIB: ${{ inputs.gib }}
+          SKIP_SETUP: ${{ inputs.skip_setup }}
+        run: |
+          set -o pipefail
+          git submodule update --init --depth 1 drivers/DarwinBoot
+          OS_DMG=out/ipsw/20H392/087-86698-044.dmg
+          MOUNT="$RUNNER_TEMP/os-mount"
+          mkdir -p "$MOUNT" build
+          hdiutil attach -readonly -nobrowse -owners off -mountpoint "$MOUNT" "$OS_DMG"
+          trap 'hdiutil detach "$MOUNT" || true' EXIT
+          args=(--gib "$GIB" --build 20H392)
+          if [ "$SKIP_SETUP" = true ]; then args+=(--skip-setup); fi
+          python3 scripts/make-data-seed.py "$MOUNT" "$OUT/data-3g.dbr" "${args[@]}" 2>&1 | tee "$LOGS/make-data-seed.log"
+          ls -l "$OUT/data-3g.dbr" | tee -a "$LOGS/make-data-seed.log"
+
+      - name: Add the auto-dim preferences on a copy
+        # Same tool and arguments the 8 GiB skip-setup seed was made with; it keeps the size and the volume UUID.
+        working-directory: UniXNU
+        env:
+          NO_AUTO_DIM: ${{ inputs.no_auto_dim }}
+        run: |
+          set -o pipefail
+          args=(--build=20H392)
+          if [ "$NO_AUTO_DIM" = true ]; then args=(--no-auto-dim --build=20H392); fi
+          python3 scripts/seed-data-skip-setup.py "${args[@]}" "$OUT/data-3g.dbr" "$OUT/data-3g-skipsetup.dbr" \
+            2>&1 | tee "$LOGS/skip-setup.log"
+          ls -l "$OUT/data-3g-skipsetup.dbr" "$OUT/data-3g-skipsetup.json" | tee -a "$LOGS/skip-setup.log"
+
+      - name: Verify the seed
+        # Reads the delivered seed back on macOS: the exact logical size, the container and volume identity, the
+        # preferences the device reads (Setup, auto-dim, LastSystemVersion = the running build) and the container dirs.
+        working-directory: UniXNU
+        env:
+          GIB: ${{ inputs.gib }}
+        run: |
+          set -o pipefail
+          python3 - "$OUT/data-3g-skipsetup.dbr" "$GIB" <<'PY' 2>&1 | tee "$LOGS/verify.log"
+          import json
+          import os
+          import plistlib
+          import re
+          import struct
+          import subprocess
+          import sys
+          import tempfile
+          import uuid
+          from pathlib import Path
+
+          sys.path.insert(0, 'drivers/DarwinBoot/Test')
+          import packed_ramdisk
+
+          seed, gib = Path(sys.argv[1]), int(sys.argv[2])
+          wanted_bytes = gib * 1024**3
+          CONTAINER_HINT = 'EF57347C-0000-11AA-AA11-00306543ECAC'
+          problems, report = [], {}
+
+          blob = seed.read_bytes()
+          magic, version, page, logical, count = struct.unpack_from('<8sIIQQ', blob)
+          report['packed_bytes'] = len(blob)
+          report['logical'] = logical
+          report['extents'] = count
+          print('DBRDISK1 %r v%d page %d logical %d (%.6f GiB) extents %d packed %d bytes'
+                % (magic, version, page, logical, logical / 1024**3, count, len(blob)))
+          if magic != b'DBRDISK1' or page != 4096:
+              problems.append('not a packed DBRDISK1 seed')
+          if logical != wanted_bytes:
+              problems.append('logical size is %d, expected %d (%d GiB)' % (logical, wanted_bytes, gib))
+          logical, extents = packed_ramdisk.regions(blob)
+          first = bytes(extents[0][1])[:4096]
+          report['container_uuid_in_header'] = str(uuid.UUID(bytes=first[72:88]))
+          print('container superblock %r uuid %s, identity sha256 %s'
+                % (first[32:36], report['container_uuid_in_header'], packed_ramdisk.inspect(seed)[0]['sha256']))
+
+          with tempfile.TemporaryDirectory(prefix='verify-3g-') as name:
+              scratch = Path(name)
+              raw = scratch / 'seed.raw'
+              with raw.open('wb') as handle:
+                  handle.truncate(logical)
+                  for offset, data in extents:
+                      handle.seek(offset)
+                      handle.write(bytes(data))
+              attached = plistlib.loads(subprocess.check_output(
+                  ['hdiutil', 'attach', '-imagekey', 'diskimage-class=CRawDiskImage', '-nomount', '-nobrowse',
+                   '-plist', str(raw)]))
+              entities = [(entry.get('dev-entry', ''), entry.get('content-hint', '').upper())
+                          for entry in attached.get('system-entities', [])]
+              hints = dict(entities)
+              stores = [d for d, _ in entities if re.fullmatch(r'/dev/disk\d+', d) and hints[d] != CONTAINER_HINT]
+              containers = [d for d, _ in entities if re.fullmatch(r'/dev/disk\d+', d) and hints[d] == CONTAINER_HINT]
+              if len(stores) != 1 or len(containers) != 1:
+                  raise SystemExit('unexpected APFS attachment: %s' % (entities,))
+              listing = plistlib.loads(subprocess.check_output(['diskutil', 'apfs', 'list', '-plist', containers[0]]))
+              entry = listing['Containers'][0]
+              report['container_uuid'] = str(entry.get('APFSContainerUUID'))
+              report['container_ceiling'] = entry.get('CapacityCeiling')
+              report['volumes'] = [dict(uuid=str(volume.get('APFSVolumeUUID')), name=volume.get('Name'),
+                                        roles=volume.get('Roles') or []) for volume in entry.get('Volumes', [])]
+              print('container %s uuid %s ceiling %s bytes (%.6f GiB) volumes %s'
+                    % (entry.get('ContainerReference'), report['container_uuid'], entry.get('CapacityCeiling'),
+                       (entry.get('CapacityCeiling') or 0) / 1024**3, report['volumes']))
+              if entry.get('CapacityCeiling') != wanted_bytes:
+                  problems.append('container ceiling is %s, expected %d' % (entry.get('CapacityCeiling'), wanted_bytes))
+              subprocess.run(['hdiutil', 'detach', stores[0], '-force'], check=True, capture_output=True)
+
+              mount = scratch / 'mount'
+              mount.mkdir()
+              attached = plistlib.loads(subprocess.check_output(
+                  ['hdiutil', 'attach', '-imagekey', 'diskimage-class=CRawDiskImage', '-readonly', '-nobrowse',
+                   '-owners', 'off', '-mountpoint', str(mount), '-plist', str(raw)]))
+              device = attached['system-entities'][0]['dev-entry']
+              try:
+                  prefs = mount / 'mobile/Library/Preferences'
+                  expected = {
+                      'com.apple.purplebuddy': {'SetupDone': True, 'SetupFinishedAllSteps': True},
+                      'com.apple.springboard': {'SBDisableAutoDim': True, 'SBDontDimOrLockOnAC': True,
+                                                'SBDisableIdleSleep': True},
+                      'com.apple.migration': {'LastSystemVersion': '20H392'},
+                  }
+                  for domain, values in expected.items():
+                      path = prefs / (domain + '.plist')
+                      if not path.is_file():
+                          problems.append('missing ' + str(path.relative_to(mount)))
+                          continue
+                      print('\nplutil -p %s' % path.relative_to(mount))
+                      print(subprocess.run(['plutil', '-p', str(path)], capture_output=True, text=True).stdout.rstrip())
+                      loaded = plistlib.loads(path.read_bytes())
+                      for key, value in values.items():
+                          if loaded.get(key) != value:
+                              problems.append('%s.%s is %r, expected %r' % (domain, key, loaded.get(key), value))
+                  for sub in ('Bundle', 'Data/System', 'Shared/SystemGroup', 'Temp'):
+                      target = mount / 'containers' / sub
+                      print('  containers/%-22s %s' % (sub, 'present' if target.is_dir() else 'MISSING'))
+                      if not target.is_dir():
+                          problems.append('missing directory containers/' + sub)
+              finally:
+                  subprocess.run(['hdiutil', 'detach', device, '-force'], check=True, capture_output=True)
+
+          (Path(os.environ['OUT']) / 'data-3g-verify.json').write_text(json.dumps(report, indent=2) + '\n')
+          print('\n=== verdict ===')
+          if problems:
+              raise SystemExit('\n'.join(problems))
+          print('PASS: %d bytes (%d GiB) logical, container %s, volume %s, 20H392 preferences and containers dirs in place'
+                % (wanted_bytes, gib, report['container_uuid'],
+                   ', '.join(volume['uuid'] for volume in report['volumes'])))
+          PY
+
+      - name: Report the seed
+        if: always()
+        run: |
+          set -o pipefail
+          {
+            echo '## seed-3g'
+            echo
+            echo '| file | bytes | sha256 |'
+            echo '| --- | --- | --- |'
+            for f in "$OUT"/data-3g-skipsetup.dbr "$OUT"/data-3g.dbr; do
+              [ -f "$f" ] && echo "| $(basename "$f") | $(stat -f%z "$f") | $(shasum -a 256 "$f" | cut -d' ' -f1) |"
+            done
+            echo
+            [ -f "$OUT/data-3g-skipsetup.json" ] && { echo '```json'; cat "$OUT/data-3g-skipsetup.json"; echo '```'; }
+          } | tee "$LOGS/summary.log"
+          cat "$LOGS/summary.log" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the 3 GiB seed
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-seed-3g
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            ${{ github.workspace }}/out/data-3g-skipsetup.dbr
+            ${{ github.workspace }}/out/data-3g-skipsetup.json
+            ${{ github.workspace }}/out/data-3g-verify.json
+            ${{ github.workspace }}/out/data-3g.dbr
+
+      - name: Upload the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-seed-3g-logs
+          retention-days: 7
+          if-no-files-found: ignore
+          path: logs/
+
+      - name: Remove the proprietary inputs
+        if: always()
+        run: |
+          rm -rf UniXNU/out/ipsw
+          rm -f "$OUT"/data-seed-* "$OUT"/*.raw
