@@ -45,21 +45,19 @@
 
 - 五槽布局确实解决了加速器连接槽耗尽；slot0 缩到 934 MiB 没有让 backboardd 的
   render server 挂载失败（它成功拿到 `0x20000000+0x3a700000`）。
-- 桌面卡点前移到 **`IOAccelerator` 类不存在**。这不是槽位或 Vulkan 参数问题：
-  `IOAcceleratorFamily2` 的 bundle id 在 20H392 donor kernelcache
-  (`kernelcache.decompressed`) 中出现 **0 次**，因此仅把名字加入
-  `[kernel.prelink] roots` 也拿不到这份 kext。
-- 后续只有三条路：
-  1. 让运行时从 root/cryptex 加载 `IOAcceleratorFamily2.kext`（需要处理
-     “requests to user space are disabled”的 kext 加载策略）；
-  2. 在 GPU addon/用户态插件里提供 `IOAccelerator` 类（官方 addon 路线）；
-  3. 改 Metal 插件，让它直接使用 A650 的 `NativeAdrenoGpuPublished`，不依赖
-     `IOAcceleratorFamily2`。
-- 在选定路线前，五槽布局可以保留作为后续基线；它不是桌面修复本身。
+- 但 `IOAcceleratorFamily2` **不是**插件路径的 blocker。补充检查：OS raw、SystemOS
+  cryptex raw 和 donor kernelcache 中该 bundle id 都是 **0 次**；`addon-line/REPORT.md`
+  的 [F] 结论是插件消费预链接的 `IOAcceleratorES`，family2 只影响未使用的
+  `IOAccelerator` 基类，不阻断插件发现。
+- 真正的 discovery 门是 **IOGPU type-1 user client**：Metal 通过 type-1 打开取
+  accelerator port；我们的 type-1 是 handoff-only（`NativeAdrenoPublish.cpp:730+`），
+  不实现 `IOGPUDeviceUserClient`/API property/port，所以 Metal 拿不到 port，也不会去
+  读 `MetalPluginName`，插件 bundle 不会被发现。
+- 五槽布局保留为后续对比基线；它不是桌面修复本身。
 
 ## 下一步
 
-1. 在 20H392 root/cryptex 中确认是否存在 `IOAcceleratorFamily2.kext`；若存在，评估
-   kext 加载策略，而不是重复改 prelink roots；
-2. 或沿 GPU addon 路线把 `IOAccelerator` 类带进用户态；
-3. 每次只动一条路线，并保持 8 GiB seed、595 B args 和五槽布局不变，便于对比。
+1. 先在 `NativeAdrenoProbeDaemon.cpp`（`adrenoprobed`）打印
+   `class_getInstanceSize(objc_getClass("_MTLDevice"))`，确认 536 门是否必然失败；
+2. 若 `_MTLDevice == 536`，再实现 type-1 的 IOGPU port/API-property 路径；否则补内核也白补；
+3. 保持 8 GiB seed、595 B args 和五槽布局不变，每次只动一条路线。

@@ -150,9 +150,9 @@ packages/submodules/patches 补全（MuPatches 4 个，AsmMacroLib 已上游化�
 | 存储 | 8 GiB 到 SpringBoard；3 GiB 未定 | OS `DADD93F8-…`、SystemCryptex `96096B28-…`、Data `4B55ED11-…` 挂载；3 GiB adopt 在 Data 挂载后约 2 分钟丢 CDC 端口、回 fastboot（见证据归档） |
 | 显示 | 部分 | legacy CPU blit 出 Apple logo；单帧、无 present/retire，console 会覆盖 |
 | 输入 | 未通 | s6sy791 初始化正常，但 0 个手指坐标 |
-| GPU | 未通（槽位已解） | 五槽布局消除 NoSpace（slot4 成功给 backboardd）；`IOAcceleratorFamily2` 未加载（`0xdc00800a`），Metal 仍无设备 |
+| GPU | 未通（槽位已解） | 五槽布局消除 NoSpace；family2 不在镜像但不阻断插件（用预链接 IOAcceleratorES）；门在 IOGPU type-1 port，待 `_MTLDevice` 探针 |
 | 桌面 | 未达 | launchd early boot 完成、SpringBoard 进程在，但无可见 UI；LS/lsd 待持续观测 |
 
-当前主要缺口：`IOAcceleratorFamily2`/`IOAccelerator` 类缺失、LaunchServices/lsd、显示 present/retire、触摸事件读取，
+当前主要缺口：IOGPU type-1 port/`_MTLDevice` 门、LaunchServices/lsd、显示 present/retire、触摸事件读取，
 以及实际构建树（225 个未提交文件）仍未入库。`porting.toml` 已在 `5ffe473` 中按本节校正
 （cpu/memory 保持 planned；firmware/storage/packaging 按实测更新），本表为摘要，细节以记录为准。
