@@ -19,9 +19,10 @@ unavailable (accelerator client slots exhausted).
 
 The checked-in configuration still pins the xnu-8796 host-side chain. The live build
 is a local hybrid (Darwin 23.6.0 / XNU 10063.141.1 with 20H392 volumes) built from an
-uncommitted working tree; records lag reality and a source/record sync is the next
-maintenance action. See [docs/PROGRESS-2026-12-03.md](docs/PROGRESS-2026-12-03.md) for
-the measured state and [docs/PORT-STATUS.md](docs/PORT-STATUS.md) for history.
+uncommitted working tree; the porting record was reconciled on 2026-12-03, and freezing
+that build tree into the repository is the next maintenance action. See
+[docs/PROGRESS-2026-12-03.md](docs/PROGRESS-2026-12-03.md) for the measured state and
+[docs/PORT-STATUS.md](docs/PORT-STATUS.md) for history.
 
 ## Commands
 

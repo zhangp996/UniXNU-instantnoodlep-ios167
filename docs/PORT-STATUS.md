@@ -153,6 +153,6 @@ packages/submodules/patches 补全（MuPatches 4 个，AsmMacroLib 已上游化�
 | GPU | 未通 | Vk 物理设备枚举 `-3`：4 个 accelerator 槽被 backboardd/mediaserverd 占满 |
 | 桌面 | 未达 | launchd early boot 完成、SpringBoard 进程在，但无可见 UI；LS/lsd 待持续观测 |
 
-当前主要缺口：GPU 槽位、LaunchServices/lsd、显示 present/retire、触摸事件读取、
-实际构建树（225 个未提交文件）与仓库记录不同步。`porting.toml` 的完成等级尚未同步到本节，
-不能把本表当作 schema 记录已更新。
+当前主要缺口：GPU 槽位、LaunchServices/lsd、显示 present/retire、触摸事件读取，
+以及实际构建树（225 个未提交文件）仍未入库。`porting.toml` 已在 `5ffe473` 中按本节校正
+（cpu/memory 保持 planned；firmware/storage/packaging 按实测更新），本表为摘要，细节以记录为准。
