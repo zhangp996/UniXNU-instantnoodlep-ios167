@@ -67,3 +67,10 @@
 - 平台 seed 和 vendor 固件本体（按设计不提交）。
 
 因此干净的 `scripts/package.sh` 构建仍**不能**完整复现当前工作镜像；这是已知的 P0 仓库边界，已写入 `porting.toml` 的 display / gpu / input / packaging limits，而不是继续用 u2 脚本充当仓库。
+
+## 4. P0 进展 2026-12-03 15:13
+
+- **背光已重新发布**：`u2/gpu-probe/build.sh` 从 `bisect-backlight/NativeLegacyDisplay.cpp` 切到完整 `overlay/NativeLegacyDisplay.cpp`；两者只差一行（`native_legacy_backlight_publish()` vs `GPU66 BISECT ...`）。
+- 新镜像 `Mu-gpu-probe-backlight.img`（kernel `fe96cc76`，image `A8110F9F`）启动：`BACKLIGHT: service started level=399 min=0 max=4095 conformance=1 control=1`、`BACKLIGHT: publish parent=IOResources init=1 attach=1 start=1`，无 `GPU66 BISECT`；SpringBoard 与 `Early boot complete` 正常，XNU 仍是 null-check 内核。
+- `GOP20: VS heartbeat ... sends=0 head=0`：显示后端没有被提交帧；剩余桌面卡点是 GPU/Metal（`PUB no device`），不是背光/swap。
+- GPU addon CI `47049866936` 成功（34m10s），插件 `PROBE _MTLDevice` 产物已生成，尚未合并 trust / 重打 / 上机。
