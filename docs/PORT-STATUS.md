@@ -2,6 +2,10 @@
 
 > 记录时间 2026-11-20。按官方文档 https://unixnu.com/zh/porting/ 的八个步骤推进，当前完成到第 4 步
 > （解析并检查构建配置），第 5～7 步被四个硬门槛挡住。本文只记录实测事实与命令，不引用其他分支的产物。
+>
+> **2026-12-03 更新**：第 1～7 节是 11-20～11-23 的历史快照，已被后续真机进展覆盖。当前状态以
+> [docs/PROGRESS-2026-12-03.md](PROGRESS-2026-12-03.md) 与第 8 节为准：内核已能启动、UFS
+> 根卷/Data 已挂载、launchd/SpringBoard 进程已在运行，但尚未进入可见桌面。
 
 ## 1. 设备实测（fastboot）
 
@@ -115,3 +119,21 @@ super.img（8 GiB）含 vendor 的 a650/s6sy791/UFS 固件，留待存储/GPU/�
 **C 进展**：overlay 已合并进 Mu-Silicium 底座（/root/mu-silicium），board.toml [firmware]
 packages/submodules/patches 补全（MuPatches 4 个，AsmMacroLib 已上游化），[bootimg.image] 对齐
 验证值（base 0 / page 4096 / tags 0x100）。固件构建已发起（初始化 Mu 子模块中）。
+
+## 8. 2026-12-03 当前状态（摘要）
+
+完整说明与证据索引见 [docs/PROGRESS-2026-12-03.md](PROGRESS-2026-12-03.md)。
+
+| 层 | 状态 | 备注 |
+| --- | --- | --- |
+| 固件 | 可用 | BootShim + Mu，FD 0x9E400000 / 4 MiB，header v2，stock DTB 0x1f00000 |
+| 内核 | 可启动 | 实际产物为 Darwin 23.6.0 / XNU 10063.141.1（混合体，非仓库锁定的 8796） |
+| 存储 | 打通 | OS `DADD93F8-…`、SystemCryptex `96096B28-…`、Data `4B55ED11-…` 挂载；3 GiB seed 可用 |
+| 显示 | 部分 | legacy CPU blit 出 Apple logo；单帧、无 present/retire，console 会覆盖 |
+| 输入 | 未通 | s6sy791 初始化正常，但 0 个手指坐标 |
+| GPU | 未通 | Vk 物理设备枚举 `-3`：4 个 accelerator 槽被 backboardd/mediaserverd 占满 |
+| 桌面 | 未达 | launchd early boot 完成、SpringBoard 进程在，但无可见 UI；LS/lsd 待持续观测 |
+
+当前主要缺口：GPU 槽位、LaunchServices/lsd、显示 present/retire、触摸事件读取、
+实际构建树（225 个未提交文件）与仓库记录不同步。`porting.toml` 的完成等级尚未同步到本节，
+不能把本表当作 schema 记录已更新。
