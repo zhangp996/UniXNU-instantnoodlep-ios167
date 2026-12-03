@@ -32,11 +32,13 @@ vendor/firmware/a650_zap.b02 | IN2020_11.F.64_2640_202304071314:vendor | a415e54
 vendor/firmware/a650_zap.mdt | IN2020_11.F.64_2640_202304071314:vendor | f549801110c7686527b036e8e530f09b932f09f3cceaca13f18089f2569a5c08 | Adreno 650 ZAP split
 vendor/firmware/a650_sqe.fw | IN2020_11.F.64_2640_202304071314:vendor | b4c27420fd6a5c6b511b254cc0fad8cdd40eea38ceb3418f895a1084f4460487 | Adreno 650 SQE
 vendor/firmware/a650_gmu.bin | IN2020_11.F.64_2640_202304071314:vendor | df79fa8482fcc7587bb239b9c9e2b24bce4729893b990fe3f82b30da8175b01c | Adreno 650 GMU
-# Required from the stock ColorOS 11 super.img (vendor_a); the Hydrogen 15.H.45
-# vendor/odm/system do not carry the S6SY791/UFS firmware.
-vendor/firmware/s6sy791.fw | IN2020domestic_11_13.1.0.185CN01:vendor_a | REQUIRED_SHA256 | S6SY791 touch
-vendor/firmware/ufs_phy.bin | IN2020domestic_11_13.1.0.185CN01:vendor_a | REQUIRED_SHA256 | UFS PHY
-vendor/firmware/ice.bin | IN2020domestic_11_13.1.0.185CN01:vendor_a | REQUIRED_SHA256 | UFS ICE
+# S6SY791 touch firmware for project 19811, from the stock ColorOS 11.F.64 odm partition
+# (erofs, extracted 2026-12-03). 0x4d63 = 19811 matches this unit's project_id.
+#   relative path | source | SHA-256 | consumer
+odm/firmware/tp/19811/FW_S6SY791_SAMSUNG.bin | IN2020_11.F.64_2640_202304071314:odm | 4cfcca35d268c4fad4ac194f8e192e31bb198d56035af8faf7206277df953e77 | S6SY791 touch firmware
+odm/firmware/tp/19811/FW_S6SY791_SAMSUNG_FAE.bin | IN2020_11.F.64_2640_202304071314:odm | 694cd3925f9af27ea36ec583bb85c89a1a4f0bee5612a64c176e718dde41484e | S6SY791 touch FAE firmware
+odm/firmware/tp/19811/LIMIT_S6SY791_SAMSUNG.img | IN2020_11.F.64_2640_202304071314:odm | 0a5d7a0ff89bf7c56372fc33226ffab33c86173d6a536da7270a0b339aafc86f | S6SY791 touch limit image
+# UFS PHY/ICE firmware is not in vendor/odm/system; it is in the XBL/bootloader (P2).
 #   NON-HLOS.bin (modem/adsp/cdsp/slpi) | stock NON-HLOS | (in package) | baseband/DSP [network/audio]
 #   dspso.bin | stock dspso | (in package) | DSP shared objects [audio]
 #
