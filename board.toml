@@ -118,6 +118,10 @@ loader = "firmware"
 title = "iOS 16.7.16"
 dram_size = "0x200000000"
 timeout = 3
+# Skip-setup copy is produced by the payload step (guide/skip-setup); the tool defaults
+# to the 21H461 iPadOS build, so this board passes its own 20H392 build explicitly.
+skip_setup_tool = "scripts/seed-data-skip-setup.py"
+skip_setup_args = ["--no-auto-dim", "--build=20H392"]
 kernel_args = ["-v", "serial=3", "native-ufs-root=1"]
 
 [payload.adt]
