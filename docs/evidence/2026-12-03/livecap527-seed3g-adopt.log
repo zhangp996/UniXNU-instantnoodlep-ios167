@@ -1,0 +1,379 @@
+mb                      : 0xfffffffbe9d3a000 - 0xfffffffbefd3a000 (96M)
+gIOKitPageableFixed0    : 0xfffffffbefd3a000 - 0xfffffffbf5d3a000 (96M)
+gIOKitPageableFixed1    : 0xfffffffbf5d3a000 - 0xfffffffbfbd3a000 (96M)
+kmem_large_ranges[1]    : 0 - 0 (0B)
+kmem_large_ranges[2]    : 0 - 0 (0B)
+kmem_large_ranges[3]    : 0 - 0 (0B)
+kmem_large_ranges[4]    : 0xfffffffb7cbe0000 - 0xfffffffbe9d3a000 (1745M)
+kmem_large_ranges[5]    : 0xfffffff8b4e91c00 - 0xfffffffa8e546000 (7G)
+"vm_compressor_mode" is 2
+Unable to find vm tag  for btlog
+zone_init: pgzalloc  0xfffffff136800000:0xfffffff136fcb000 (7M) [997 slots]
+zone_init: map VM    0xfffffff136fcb000:0xfffffff21d506000 (3685M)
+zone_init: map RO    0xfffffff21d506000:0xfffffff26a16f000 (1228M)
+zone_init: map GEN0  0xfffffff26a16f000:0xfffffff3506aa000 (3685M)
+zone_init: map GEN1  0xfffffff3506aa000:0xfffffff436be5000 (3685M)
+zone_init: map GEN2  0xfffffff436be5000:0xfffffff51d120000 (3685M)
+zone_init: map GEN3  0xfffffff51d120000:0xfffffff60365b000 (3685M)
+zone_init: map DATA  0xfffffff60365b000:0xfffffff736800000 (4913M)
+zone_init: metadata  0xfffffff73c810000:0xfffffff742810000 (96M)
+zone_init: metabits  0xfffffff742810000:0xfffffff7433c1000 (11M)
+zone_init: extra     0:0 (0B)
+VM bootstrap done: 39 maps, 112 entries and 116 holes left
+Log queues configured: slot count: 64, per-slot size: 32768, total size: 2097152
+Long logs support configured: size: 16384
+OSLog stream configured: stream: 8192 bytes, cache: 2112 bytes
+OSLog stream verification: 0
+Firehose configured: 16 chunks, 8 io pages
+standard timeslicing quantum is 10000 us
+standard background quantum is 2500 us
+mig_table_max_displ = 54 mach_kobj_count = 372
+debug_log_init: Error!! gPanicBase is still not initialized
+debug_log_init: Error!! gPanicBase is still not initialized
+kdp_core zlib memory 0x7000
+Serial requested, consistent debug disabled or debug boot arg not present, configuring debugging over serial
+bp: bind base=fffffff003976000 w=1080 h=2376 rb=4320 depth=32 enabled=2 owned=0
+bp: bind base=fffffff003976000 w=1080 h=2376 rb=4320 depth=32 enabled=2 owned=0
+iBoot version: 
+iBoot Stage 2 version: 
+IONVRAM.cpp:initImageFormat:1433 - NVRAM size is 8192 bytes
+IONVRAM.cpp:getNVRAMProperties:1244 - _bankSize=0x2000, _bankCount=0x1, _currentBank=0
+IONVRAMCHRPHandler.cpp:unserializeImage:479 - NVRAM : commonPartitionOffset - 0x30, commonPartitionSize - 0x800, systemPartitionOffset - 0xffffffff, systemPartitionSize - 0
+lockdown_mode: lockdown mode in nvram is off
+bp: bind base=fffffff003976000 w=1080 h=2376 rb=4320 depth=32 enabled=2 owned=0
+Darwin Image4 Validator Version 5.0.0: Fri Jul 11 15:51:49 PDT 2025; root:AppleImage4-202.120.2~1071/AppleImage4/RELEASE_ARM64
+calling mpo_policy_init for AppleImage4
+Security policy loaded: AppleImage4 sysctl hook (AppleImage4)
+AppleImage4: failed to read nvram property: oblit-inprogress: 2
+AppleImage4: failed to read nvram property: 40A0DDD2-77F8-4392-B4A3-1E7304206516:nonce-seeds: 2
+AppleImage4: nonce manager: error reading seeds: 2
+AppleImage4: nonce manager: nonce blob has unexpected length: version = 0, actual = 0, minimum = 266
+explicit BNCH-shadow-set not supported without a monitor
+calling mpo_policy_init for AMFI
+Security policy loaded: Apple Mobile File Integrity (AMFI)
+calling mpo_policy_init for Sandbox
+Security policy loaded: Seatbelt sandbox policy (Sandbox)
+attempting to load 4 external trust cache modules
+loaded external trust cache module: 0
+loaded external trust cache module: 1
+loaded external trust cache module: 2
+loaded external trust cache module: 3
+completed loading external trust cache modules
+No POST boot-arg set.
+UITRACE diag: threads=0 groups=0 busy=0 omitted=0 read_failures=0 pid0=0 pid1=0
+ARMDT: /vram published pa=0x9c000000 len=0x9ca000 mem=yes ok=1
+AppleARMBootPerf: Error: profile handoff region not found (1)
+AppleARMBootPerf: Error: failed to publish profile data (1)
+virtual bool CoreAnalyticsHub::start(IOService *)::139:CoreAnalyticsHub start
+Registered CoreAnalyticsHub functions with xnu.virtual bool CoreAnalyticsHub::start(IOService *)::218:CoreAnalyticsHub start completed
+Copyright (c) 1982, 1986, 1989, 1991, 1993
+	The Regents of the University of California. All rights reserved.
+
+MAC Framework successfully initialized
+using 16384 buffer headers and 10240 cluster IO buffer headers
+ShengPlatformPower: development ApplePMGRNub published (sheng-pmgr=2)
+ktriage_register_subsystem_strings: set subsystem 8 strings
+DISPLAY: probe entered (registered=0) mobile-graphics-load=0
+DISPLAY: preModLoad handle=0xfffffff51d0c5ec0
+DISPLAY: static init done; postModLoad=0x0
+DISPLAY: embedded class NativeLegacyDisplay meta=0xfffffff007bc14e0 size=0x1900
+DISPLAY: bootargs video base=0x9c000000 w=1080 h=2376 rb=4320 depth=32 display=1
+DISPLAY: bootargs raw 20002 fffffff007004000 100004000 100000000 106a64000 9c000000 1 10e0 438 948
+DISPLAY: GOP console 0xfffffff003976000 1080x2376 depth=32 stride=4320
+DISPLAY: allocated NativeLegacyDisplay size=0x1900 legacy=1 mobilefb=1
+DISPLAY: bound parent meta=0xfffffff00ca45540 raw=fffffff00bdf0388 fffffff51d23b900 fffffff00ca41000 fffffff51d029f40
+DISPLAY: registered family meta=0xfffffff00ca45540 name=IOMobileFramebufferLegacy size=0x1660
+DISPLAY: meta[0] NativeLegacyDisplay size=0x1900 super=IOMobileFramebufferLegacy
+DISPLAY: meta[1] IOMobileFramebufferLegacy size=0x1660 super=IOMobileFramebufferService
+DISPLAY: meta[2] IOMobileFramebufferService size=0x90 super=IOMobileFramebuffer
+DISPLAY: meta[3] IOMobileFramebuffer size=0x90 super=IOService
+DISPLAY: meta[4] IOService size=0x88 super=IORegistryEntry
+DISPLAY: meta[5] IORegistryEntry size=0x28 super=OSObject
+DISPLAY: meta[6] OSObject size=0x10 super=-
+DISPLAY: init ok phase=4
+mbinit: done [96 MB total pool size, (96/0) split]
+dlil_init: Waiting for all the create dlil kernel threads to get scheduled at least once.
+AppleARMBacklight::start: _minDACLevel=0 _maxDACLevel=5888
+AMFI: PMGRAON latched to: ffffffff
+AMFI: Enabling developer mode since protected data is not available
+AMFI: finished: 1 1
+dlil_init: All the created dlil kernel threads have been scheduled at least once. Proceeding.
+RAM_WATCHDOG registered matched started: original IOWatchdog/client; software deadline backend
+RAM_WATCHDOG state stage=3 clients=0
+DISPLAY: late probe (load handled by offline-mobile-graphics-load)
+NLD20: ACCELEARLY chain begin mode=12
+GPU53 alioth mode6 begin
+com.apple.AppleFSCompressionTypeZlib kmod start
+apfs_module_start:3058: load: com.apple.filesystems.apfs, v2142.140.9, apfs-2142.140.9.704.1, 2025/07/11
+ktriage_register_subsystem_strings: set subsystem 7 strings
+IOCPUInterruptController: not registry member at registerService()
+GPU50 active GCC memnoc=80004221>00004221 dvm=80000001>00000001
+GPU50 GPU SMMU GR0 ID read begin
+GPU50 SMMU IDR0=4c017e06 IDR1=20000005 IDR2=00005511
+GPU51 command-db cx=30000 mx=30010 gfx=30050 min=48 level=64 hlvl=2 bytes=32/32/32
+GPU51 GMU clocks cmd=80000000 cfg=00000001 gmu=80004220 cxo=00000001 pll=01206d7f axi=00100000
+GPU53 clocks step=5 failed=0 cmd=00000000 cfg=00000602 gmu=00004ff1 ahb=00000001 cxo=00000001 axi=00100001 memnoc=00004221
+GPU53 alioth mode6 complete cx=1 smmu=5 db=5 io=0 readable=1 reset=00000001 fw=00000000 hfi=00000000 fence=00000000
+PLATFORM-DMA gmu-context bank=1 ttbr0=100010cc82000 spans=5 oas=36
+PLATFORM-DMA gmu index=0 pa=10bc73000 bytes=ffc000 iova=4000
+PLATFORM-DMA gmu index=1 pa=10cc6f000 bytes=4000 iova=60000000
+PLATFORM-DMA gmu index=2 pa=10cc73000 bytes=7000 iova=60400000
+PLATFORM-DMA gmu index=3 pa=10cc7a000 bytes=4000 iova=60004000
+PLATFORM-DMA gmu index=4 pa=10cc7e000 bytes=4000 iova=60008000
+GPU54 mode7 result status=0 phase=8 routes=2 blocks=16 fw=20010008 ready=1/1 hfi=0 ack=c6 error=0
+GPU55 mode8 result status=0 on=1 perf=5 vote=0 error=0 oob=2 gx=000000c0>00000000 gdscr=f8222800 rbbm=00000001
+RAMBLK: start enter
+RAMBLK: packed=1 physical=0x105bc1000 bytes=0x177090
+RAMBLK: online capacity=0x600000 sparse=1
+com.apple.AppleFSCompressionTypeZlib load succeeded
+Setting up notifier for CoreAnalyticsHub
+apfs_sysctl_register:1562: done registering sysctls.
+dev_init:296: disk0 device accelerated crypto: 0 (compiled @ Jul 11 2025 15:52:26)
+dev_init:299: disk0 device_handle block size 4096 block count 786432 features 0 internal 
+nx_mount:1224: disk0 initializing cache w/hash_size 4096 and cache size 10064
+nx_mount:1553: disk0 checkpoint search: largest xid 13, best xid 13 @ 5
+nx_mount:1580: disk0 stable checkpoint indices: desc 4 data 9
+probe:3995: disk0 Caching extended container info for container disk0
+import_iboot_forwarded_roothash:3317: importing root hash (basesystem ? 0)...
+apfs_extract_root_hash_arm:12140: could not retrieve system-volume-auth-blob from device tree
+import_iboot_forwarded_roothash:3322: apfs_extract_root_hash_and_manifest failed with error: No such file or directory (2)
+GPU56 mode9 result status=0 routes=4 fence=0 seen=2 marker=a6500c0d rptr=1b wptr=1b fault=0
+PLATFORM-DMA gpu-context bank=0 ttbr0=200010d385000 spans=5 oas=36
+PLATFORM-DMA gpu index=0 pa=10dc92000 bytes=13000 iova=2000000
+PLATFORM-DMA gpu index=1 pa=10dca5000 bytes=8000 iova=2100000
+PLATFORM-DMA gpu index=2 pa=10d2ad000 bytes=1000 iova=2200000
+PLATFORM-DMA gpu index=3 pa=10d2af000 bytes=1000 iova=2201000
+PLATFORM-DMA gpu index=4 pa=10d2b0000 bytes=1000 iova=2202000
+GPU57 PAS init_image
+GPU57 PAS mem_setup
+GPU57 PAS copy
+GPU57 PAS auth_and_reset
+GPU57 mode10 result status=0 zap=1 secure=1 intid=332 irq=0>1 readback=a002 nop=1 fence=4
+GPU58 mode11 published service=0xfffffff350719240
+SLOTASSIGN name=kernel_task kernel=1 slot=3 va=75552000+aaa9000
+GPU64 KNOWNIMAGE w=8 h=8 px=64 bad=0 first=ff0000ff
+GPU58 mode11 result status=0 publish=0 timer=0 phase=readback fence=5 marker=0badc0de close=0
+Can't load kext com.apple.iokit.IOAcceleratorFamily2 - requests to user space are disabled.
+GPU61 METAL family2 loaded=0 load=0xdc00800a IOAccelerator=0
+GPU59 METAL accelerator=0xfffffff3507199c0 inPlane=1 plugin=NativeAdrenoMetal registered=0
+GPU59 METAL register rc=0
+NLD20: ACCELEARLY chain probe returned service=0xfffffff350719240
+GPU60 METAL early register rc=e00002d5
+NLD20: ACCELEARLY rc=0xe00002d5
+ifnet_attach: All kernel threads created for interface lo0 have been scheduled at least once. Proceeding.
+skip attaching fsw to lo0 using legacy TX modelWaiting on <dict ID="0"><key>IOProviderClass</key><string ID="1">IOMedia</string><key>IOPropertyMatch</key><dict ID="2"><key>UUID</key><string ID="3">DADD93F8-DBBF-4B17-A1DF-0F11E64172F7</string></dict></dict>
+UITRACE diag: threads=0 groups=0 busy=0 omitted=0 read_failures=0 pid0=0 pid1=0
+RAM_WATCHDOG state polls=1 beats=0 enabled=1 deadline=2db51ff22
+UITRACE diag: threads=0 groups=0 busy=0 omitted=0 read_failures=0 pid0=0 pid1=0
+DISPLAY: IOSurface kext rc=0x0
+DISPLAY: IOSurface root found=1
+DISPLAY: IOSurfaceRoot 0xfffffff436dd3e00 class=IOSurfaceRoot size=0x470 vtable=0xfffffff00bd86998
+DISPLAY:   vt[0]=0xfffffff00aa58408
+DISPLAY:   vt[1]=0xfffffff00aa584f4
+DISPLAY:   vt[2]=0xfffffff0078d5d94
+DISPLAY:   vt[3]=0xfffffff0078d5b2c
+DISPLAY:   vt[4]=0xfffffff0078d5d6c
+DISPLAY:   vt[5]=0xfffffff0078d5d5c
+DISPLAY:   vt[6]=0xfffffff0078d5da8
+DISPLAY:   vt[7]=0xfffffff00aa58538
+DISPLAY: nub class AppleARMIODevice
+DISPLAY: nub memory create before phys=0x9c000000 bytes=0x9c9f00
+DISPLAY: nub memory create after mem=0xfffffff3507661c0
+DISPLAY: nub ranges=0xfffffff603542e20 parent=0xfffffff3507197e0
+DISPLAY: nub init=1 (nub=0xfffffff51cf260c0 memory=0xfffffff3507661c0 ranges=0xfffffff603542e20 parent=0xfffffff3507197e0)
+DISPLAY: nub setDeviceMemory before
+DISPLAY: nub setDeviceMemory after
+DISPLAY: nub attach before parent=0xfffffff3507197e0
+DISPLAY: nub attach after=1
+DISPLAY: nub start before
+DISPLAY: nub start after=1
+DISPLAY: nub 0xfffffff51cf260c0 attach=1 start=1 mem=0x9c000000+0x9c9f00
+DISPLAY: dt attach=1
+DISPLAY: seeded surface region 0xfffffff60337dfb0 bytes=33554432
+GOP20: DOTPITCH publish experimental=rowBytes value=4320 set=1 provider=0xfffffff51cf260c0
+DISPLAY: display attach before display=0xfffffff436aae000 nub=0xfffffff51cf260c0
+DISPLAY: display attach after=1
+DISPLAY: display start before
+GOP20: START entry provider=0xfffffff51cf260c0
+GOP20: SD entry provider=0xfffffff51cf260c0 primary=0 bootMapping=0
+virtual bool IOMobileFramebufferLegacy::start(IOService *)
+IOMFB: driver commit: 
+GOP20: HWREADY return true
+GOP20: SHW derived entry this=0xfffffff436aae000 enabled=1
+GOP20: SHW PE console rc=0 base=0xfffffff003976000 w=1080 h=2376 rb=4320 depth=32 rot=0
+GOP20: SHW boot helper=1 phys=0x9c000000 w=1080 h=2376 rb=4320 depth=32 rot=0
+GOP20: SHW geometry compare=1 boot=1080x2376/rb4320/d32/r0 PE=1080x2376/rb4320/d32/r0
+GOP20: SHW map before provider=0xfffffff51cf260c0 phys=0x9c000000 expectedLen=0x9c9f00
+GOP20: SHW map after mapping=0xfffffff51cfbfbb0
+GOP20: SHW mapping VA=0xfffffff8ba3a3000 PA=0x9c000000 len=0x9c9f00 expectedPA=0x9c000000 expectedLen=0x9c9f00
+GOP20: SHW dimensions after install=1080x2376 expected=1080x2376
+GOP20: SHW observer rc=1
+GOP20: SHW return valid=1
+GOP20: SD parent start rc=1
+GOP20: SD ring=0xfffffffb6aea6000 cap=65536
+GOP20: SD announcePoweredByFirmware done
+GOP20: SD pm enabled=1 phase=4 provider=0xfffffff51cf260c0 bootMapping=0xfffffff51cfbfbb0 primary=1
+GOP20: SD PMinit before
+GOP20: SD PMinit after logicalPM=1 initialized=1
+GOP20: SD joinPMtree before
+GOP20: SD joinPMtree after
+GOP20: SD registerPowerDriver before
+GOP20: SD registerPowerDriver after rc=0x0
+GOP20: SD changePowerStateToPriv before
+GOP20: SD changePowerStateToPriv after rc=0x0
+GOP20: SD return true reason=pm-ok
+GPU66 BISECT board-backlight publication disabled
+AKSSTEP parse ok=1 enabled=1 stage=0
+AKSSTEP chosen ok ephemeral=0 state=1 original=0
+AKSSTEP metaclass registered=0
+AKSSTEP preModLoad handle=0xfffffff51cf74100
+AKSSTEP postModLoad status=0x0
+AKSPROBE: enabled registered=0 stage=1
+AKSSTEP allocate=0xfffffff35071f920
+AKSSTEP published=0xfffffff35071f920 status=0x0
+GOP20: KEYSTORE probe called
+HIDTOUCH: start entered provider=0xfffffff3507191a0
+HIDTOUCH: publishInterface skipped (base builds the interfaces)
+HIDTOUCH: props page=1 usage=6 client=set
+HIDTOUCH: props2 dispatch=set builtin=set
+HIDTOUCH: started, report 3 digitizer published
+GOP20: TOUCH parent=IOHIDResource init=1 attach=1 start=1
+GOP20: TOUCH controller started
+GOP20: START startDisplay rc=1
+GOP20: VS start-entry timer=0 armed=0 hz=0 head1380=0 head1388=0xfffffff436aaf380
+DISPLAY: vsync 4 120
+GOP20: VS start-timer timer=0xfffffff436a57e80 armed=0 hz=120 head1380=0 head1388=0xfffffff436aaf380
+DISPLAY: vsync 0 120
+GOP20: VS arm n=1 next=788372775 head=0
+GOP20: START return true
+DISPLAY: display start after=1
+NGPX: video cc=0 base=fffffff003976000 w=1080 h=2376 depth=32 rot=0 rowBytes=4320
+s6sy791: as found: gpio36 (I2C data): cfg 0x1 io 0: function 0, pull 1, 2 mA, input, reads 0
+NGPX: nub map phys=9c000000 len=10264320 va=0xfffffff8ba3a3000 want_phys=fffffff003976000 want_len=10264320
+NGPX: presenter start WITHOUT mapping framebuffer
+NGPX: step1 src=0xfffffff51cf260c0 map=0xfffffff51cfbfbb0 pa=0x9c000000 len=10264320 gop=0x9c000000 need=10264320
+s6sy791: as found: gpio37 (I2C clock): cfg 0x1 io 0: function 0, pull 1, 2 mA, input, reads 0
+s6sy791: as found: gpio38 (reset): cfg 0x1 io 0: function 0, pull 1, 2 mA, input, reads 0
+s6sy791: as found: gpio39 (interrupt): cfg 0x1 io 0: function 0, pull 1, 2 mA, input, reads 0
+NGPX: step3 presenter online, hand-off armed, not published
+DISPLAY: gpu handoff presenter started home=0xfffffff51cf260c0 source=0xfffffff51cf260c0
+DISPLAY: display attach=1 start=1
+DISPLAY: service register before name=NativeLegacyDisplay inPlane=1 entryID=0x10000019b
+DISPLAY: service register after name=NativeLegacyDisplay inPlane=1 entryID=0x10000019b
+DISPLAY: field scan of the 0x1660 object
+  +0x000 = 0xfffffff007245008 vtable=0xfffffff007a5bd0c
+  +0x010 = 0xfffffff51d0c5720 vtable=0xfffffff26a17b700
+  +0x018 = 0xfffffff26a21fc68 vtable=0xfffffff0071f2e18
+  +0x020 = 0xfffffff26a21f6a0 vtable=0xfffffff0071f2e18
+  +0x028 = 0xfffffff436b76e00 vtable=0x0
+  +0x030 = 0xfffffff51cf260c0 vtable=0xfffffff00bc7df38
+  +0x060 = 0xfffffff436a87f00 vtable=0xfffffff0071f9818
+  +0x1318 = 0xfffffff436aaf310 vtable=0x0
+  +0x1328 = 0xfffffff436aaf320 vtable=0x0
+HIDTOUCH: handleOpen n=1 client=0xfffffff350624bc0
+  +0x1338 = 0xfffffff436aaf330 vtable=0x0
+  +0x1348 = 0xfffffff436aaf340 vtable=0x0
+  +0x1358 = 0xfffffff436aaf350 vtable=0x0
+  +0x1368 = 0xfffffff436aaf360 vtable=0x0
+  +0x1378 = 0xfffffff436aaf370 vtable=0x0
+  +0x1388 = 0xfffffff436aaf380 vtable=0x0
+  +0x13a8 = 0xfffffff436dd3e00 vtable=0xfffffff00bd86998
+  +0x13b0 = 0xfffffff51d20a600 vtable=0xfffffff0071fb458
+  +0x13b8 = 0xfffffff51d202b00 vtable=0xfffffff0071faf48
+  +0x13e0 = 0xfffffff436bd6280 vtable=0xfffffff0071fb2f436a56bc0 vtable=0xfffffff0071fbc68
+  +0x1580 = 0xfffffff436aaf578 vtable=0x0
+  +0x1590 = 0xfffffff7367dbb30 vtable=0x8000011122000000
+  +0x1600 = 0xfffffff3507aeaf0 vtable=0x8000011122000000
+DISPLAY: field scan done (24 pointer slots)
+GPUHO offers=0 completions=0 failures=0 abandoned=0
+DISPLAY: surfaces default=0 temp=0
+HIDTOUCH: pair shot=1 ifaces=1 drivers=1
+open by IOHIDEventDriver 0x1000001a3 (0x0)
+
+QCOM USB LOSS overflow=0 contention=80 transport=0
+GOP20: VS poll-empty timer=0xfffffff436a57e80 armed=0 hz=120 head1380=0 head1388=0xfffffff436aaf380
+DISPLAY: vsync 2 120
+s6sy791: ldoa13 (0x40d00): 3008 mV, enabled, high-power mode
+s6sy791: ldoc1 (0x43000): 1800 mV, enabled, high-power mode
+GOP20: VS poll-empty timer=0xfffffff436a57e80 armed=0 hz=120 head1380=0 head1388=0xfffffff436aaf380
+s6sy791: reset high: cfg 0x200 io 0x3
+DISPLAY: vsync 2 120
+GOP20: VS poll-empty timer=0xfffffff436a57e80 armed=0 hz=120 head1380=0 head1388=0xfffffff436aaf380
+GOP20: VS poll-empty timer=0xfffffff436a57e80 armed=0 hz=120 head1380=0 head1388=0xfffffff436aaf380
+s6sy791: powered, out of reset: gpio36 (I2C data): cfg 0x1 io 0x1: function 0, pull 1, 2 mA, input, reads 1
+s6sy791: powered, out of reset: gpio37 (I2C clock): cfg 0x1 io 0x1: function 0, pull 1, 2 mA, input, reads 1
+s6sy791: powered, out of reset: gpio38 (reset): cfg 0x200 io 0x3: function 0, pull 0, 2 mA, drives high, reads 1
+s6sy791: powered, out of reset: gpio39 (interrupt): cfg 0x3 io 0: function 0, pull 3, 2 mA, input, reads 0
+s6sy791: the bus: 0x48 answers (the S6SY791's address)
+s6sy791: the bus: 1 of 112 addresses answer
+s6sy791: first event 09 00 10 00 00 00 00 00
+s6sy791: boot status 0x20 (application)
+s6sy791: device id 0x3791 (ac 37 91)
+s6sy791: panel: 1440 x 3168, 17 transmit channels, 60 05 a0 0c 60 26 3699b880
+s6sy791: firmware integrity register 0xff (not the 0x80 of the S6SY761's family: this chip's own answer, not a failure of the run)
+s6sy791: the touch function write was not acknowledged (the chip reports without it)
+s6sy791: touch screen ready (1440 x 3168); the interrupt line is looked at every 8000 us
+NativeUfs: published SystemOS
+dev_init:296: disk2 device accelerated crypto: 0 (compiled @ Jul 11 2025 15:52:26)
+dev_init:299: disk2 device_handle block size 4096 block count 669696 features 0 internal 
+nx_mount:1224: disk2 initializing cache w/hash_size 4096 and cache size 10064
+nx_mount:1553: disk2 checkpoint search: largest xid 24, best xid 24 @ 9
+nx_mount:1580: disk2 stable checkpoint indices: desc 8 data 16
+probe:3995: disk2 Caching extended container info for container disk2
+NativeUfs: SystemOS volume 96096B28-B6DC-4BC7-9D3A-2632A0FE53F1 ready
+NativeUfs: published OS
+dev_init:296: disk4s1 device accelerated crypto: 0 (compiled @ Jul 11 2025 15:52:26)
+dev_init:299: disk4s1 device_handle block size 4096 block count 1375744 features 0 internal 
+nx_mount:1224: disk4s1 initializing cache w/hash_size 4096 and cache size 10064
+nx_mount:1553: disk4s1 checkpoint search: largest xid 255, best xid 255 @ 3
+nx_mount:1580: disk4s1 stable checkpoint indices: desc 2 data 4
+probe:3995: disk4s1 Caching extended container info for container disk4s1
+Got boot device = IOService:/NativeUfs/NativeUfsBlock/IOBlockStorageDriver/Native OS Media/IOGUIDPartitionScheme/Untitled 1@1/AppleAPFSContainerScheme/AppleAPFSMedia/AppleAPFSContainer/SydneyUpdate20H392.D22D221OS@1
+BSD root: disk5s1, major 1, minor 9
+spec_open : si_devbsdunit initialized to (4), throttle_mask is (0x30), isssd is (1)
+disk5s1: device is not readable.
+mockfs_mountroot failed: 13
+apfs_vfsop_mountroot:2745: apfs: mountroot called!
+spec_open : si_devbsdunit initialized to (4), throttle_mask is (0x30), isssd is (1)
+dev_init:296: disk5 device accelerated crypto: 0 (compiled @ Jul 11 2025 15:52:26)
+dev_init:299: disk5 device_handle block size 4096 block count 1375744 features 0 internal solidstate
+nx_mount:1224: disk5 initializing cache w/hash_size 4096 and cache size 10064
+nx_mount:1553: disk5 checkpoint search: largest xid 255, best xid 255 @ 3
+nx_mount:1580: disk5 stable checkpoint indices: desc 2 data 4
+apfs_vfsop_mount:2408: disk5 Promoter has been locked 
+apfs_log_mount_unmount:2039: disk5s1 mounting volume SydneyUpdate20H392.D22D221OS, requested by: kernel_task (pid 0); parent: kernel_task (pid 0)
+handle_mount:765: disk5s1 vol-uuid: DADD93F8-DBBF-4B17-A1DF-0F11E64172F7 block size: 4096 block count: 1375744 (unencrypted; flags: 0x1; features: 8.0.12)
+handle_mount:778: disk5s1 setting dev block size to 4096 from 512
+nx_volume_group_update:7903: disk5s1 Volume SydneyUpdate20H392.D22D221OS is not in a volume group
+is_root_hash_authentication_required_ios:456: disk5s1 Release kext, booting xid: 0
+is_root_hash_authentication_required:540: disk5s1 Root Volume, root hash authentication is required
+No POST boot-arg set.
+VM Swap Subsystem is ON
+spec_open : si_devbsdunit initialized to (2), throttle_mask is (0xc), isssd is (1)
+spec_open : si_devbsdunit initialized to (2), throttle_mask is (0xc), isssd is (1)
+dev_init:296: disk3 device accelerated crypto: 0 (compiled @ Jul 11 2025 15:52:26)
+dev_init:299: disk3 device_handle block size 4096 block count 669696 features 0 internal solidstate
+nx_mount:1224: disk3 initializing cache w/hash_size 4096 and cache size 10064
+Failed to open swap file 30
+vm_swap_create_file failed @ 41 secs
+nx_mount:1553: disk3 checkpoint search: largest xid 24, best xid 24 @ 9
+nx_mount:1580: disk3 stable checkpoint indices: desc 8 data 16
+apfs_log_mount_unmount:2039: disk3s1 mounting volume SydneyUpdate20H392.D22D221SystemCryptex, requested by: init (pid 1); parent: kernel_task (pid 0)
+handle_mount:765: disk3s1 vol-uuid: 96096B28-B6DC-4BC7-9D3A-2632A0FE53F1 block size: 4096 block count: 669696 (unencrypted; flags: 0x1; features: 28.0.2)
+handle_mount:778: disk3s1 setting dev block size to 4096 from 512
+nx_volume_group_update:7897: disk3s1 Volume SydneyUpdate20H392.D22D221SystemCryptex role 0 Not a System or data volume
+NativeUfs: OS volume DADD93F8-DBBF-4B17-A1DF-0F11E64172F7 ready
+UITRACE diag: threads=0 groups=0 busy=0 omitted=0 read_failures=0 pid0=0 pid1=0
+spec_open : si_devbsdunit initialized to (0), throttle_mask is (0x3), isssd is (1)
+spec_open : si_devbsdunit initialized to (0), throttle_mask is (0x3), isssd is (1)
+dev_init:296: disk1 device accelerated crypto: 0 (compiled @ Jul 11 2025 15:52:26)
+dev_init:299: disk1 device_handle block size 4096 block count 786432 features 0 internal solidstate
+nx_mount:1224: disk1 initializing cache w/hash_size 4096 and cache size 10064
+nx_mount:1553: disk1 checkpoint search: largest xid 13, best xid 13 @ 5
+nx_mount:1580: disk1 stable checkpoint indices: desc 4 data 9
+spaceman_metazone_init:110: disk1 no metazone for device 0, of size 3221225472 bytes, block_size 4096
+spaceman_scan_free_blocks:3374: disk1 scan took 0.000187 s (no trims)
+apfs_log_mount_unmount:2039: disk1s1 mounting volume Data, requested by: init (pid 1); parent: kernel_task (pid 0)
+handle_mount:765: disk1s1 vol-uuid: 4B55ED11-DBF6-42C7-94C8-10DB8D04D65A block size: 4096 block count: 786432 (unencrypted; flags: 0x1; features: 1.0.2)
+handle_mount:778: disk1s1 setting dev block size to 4096 from 512
+nx_volume_group_update:7903: disk1s1 Volume Data is not in a volume group

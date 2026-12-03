@@ -147,7 +147,7 @@ packages/submodules/patches 补全（MuPatches 4 个，AsmMacroLib 已上游化�
 | --- | --- | --- |
 | 固件 | 可用 | BootShim + Mu，FD 0x9E400000 / 4 MiB，header v2，stock DTB 0x1f00000 |
 | 内核 | 可启动 | 实际产物为 Darwin 23.6.0 / XNU 10063.141.1（混合体，非仓库锁定的 8796） |
-| 存储 | 打通 | OS `DADD93F8-…`、SystemCryptex `96096B28-…`、Data `4B55ED11-…` 挂载；3 GiB seed 可用 |
+| 存储 | 8 GiB 到 SpringBoard；3 GiB 未定 | OS `DADD93F8-…`、SystemCryptex `96096B28-…`、Data `4B55ED11-…` 挂载；3 GiB adopt 在 Data 挂载后约 2 分钟丢 CDC 端口、回 fastboot（见证据归档） |
 | 显示 | 部分 | legacy CPU blit 出 Apple logo；单帧、无 present/retire，console 会覆盖 |
 | 输入 | 未通 | s6sy791 初始化正常，但 0 个手指坐标 |
 | GPU | 未通 | Vk 物理设备枚举 `-3`：4 个 accelerator 槽被 backboardd/mediaserverd 占满 |

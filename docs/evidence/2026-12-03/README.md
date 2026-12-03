@@ -15,6 +15,9 @@
 | `livecap524-legacy.log` | `livecap524-legacy.log` | 147,068 | `465ce05f40a346bab4c3d4b1760457559068c014cdedfcdad5521d77cf6e5deb` |
 | `livecap525-seed3g.log` | `livecap525-seed3g.log` | 22,591 | `f93ab523c79c5cb468cb5d6b6a8115b1873e3af29d8e4a2f32f4935a961531c7` |
 | `livecap526-seed3g-plain.log` | `livecap526-seed3g-plain.log` | 25,106 | `79451d9fff6bcdace033d21d870c684a15144b8cec4ca9b7ced504d9b989d94b` |
+| `livecap527-seed3g-adopt.log` | `livecap527-seed3g-adopt.log` | 24,005 | `0f6c1d2010c2a989b5e278db5a2d21ab4551e9ff99c96cfbadffe2d4092e91fc` |
+| `seed3g-adopt-capture.out` | `u2/seed-adopt/capture.out` | 17,829 | `aeabd58b61a70cd4ccde61bdc4184d1b5dce6748793655230ccc731d005e8c2a` |
+| `seed3g-adopt-failure.md` | 本目录新写（非复制） | — | — |
 | `seed3g-20h392-report.md` | `u2/seed3g-20h392/REPORT.md` | 15,694（原件） | `baa8e13d2702929fed69ea64f4bda2d5363f215aacbad1dcd3b21a17f3cf32b3` |
 | `slot-attrib-report.md` | `u2/slot-attrib/REPORT.md` | 23,874 | `a5acdc19ea7b4175f8386037d1dc0ebec6776dfe76d3a4098f8672efa7d8eaa3` |
 | `vulkan-nodevice-evidence.md` | `u2/vulkan-nodevice/EVIDENCE.md` | 9,550 | `45c20f2213bd3500af8c2a2f1d333d1c112a1377327640b66a2766636bce88e2` |
@@ -30,6 +33,9 @@
 - `livecap525-seed3g.log`、`livecap526-seed3g-plain.log`：3 GiB seed 启动。含
   `NativeUfs` 发布 OS/SystemOS、`DADD93F8-…` / `96096B28-…` 挂载和 Data
   `4B55ED11-…` 的挂载；捕获窗口在 Data 挂载处结束，未覆盖到后续用户态日志。
+- `livecap527-seed3g-adopt.log`、`seed3g-adopt-capture.out`：3 GiB adopt 镜像
+  （`26bc1a08…`）的失败启动。Data 挂载后约 2 分 10 秒 CDC 端口消失，设备回到 fastboot；
+  判读见 `seed3g-adopt-failure.md`。
 - `seed3g-20h392-report.md`：3 GiB seed 的接入与逐文件复验报告。种子 UUID 绑定是
   通过显式改 `.config` 完成的（APFS 种子残留上一代卷超级块）。
 - `slot-attrib-report.md`：SLOT 探针的字段定义、判读规则和构建复现说明。
