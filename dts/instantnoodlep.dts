@@ -16,7 +16,7 @@
     // dram_size must agree with this node.
     memory@80000000 {
         device_type = "memory";
-        reg = <0 0x80000000 0 0x200000000>;
+        reg = <0 0x80000000 0x2 0x00000000>;
     };
 
     // The bootloader leaves the display in its hand-off state; the panel is driven by
@@ -33,3 +33,32 @@
 // applies. PHY is the QMP v4 at 0x1d87000/0xe00 (stock), left in the firmware's state.
 &ufs { status = "okay"; };
 &ufsphy { status = "okay"; };
+
+// Input P0: S6SY791 on QUPv3 wrapper 0 / i2c@a94000. The stock/live FDT node is
+// s6sy791_19811@48, compatible "sec-s6sy791", address 0x48, 17x38 matrix,
+// 1440x3168 panel. The SM8250 SoC dtsi has no TLMM node yet, so reset gpio38 /
+// irq gpio39 and the pinctrl states remain in the external driver; add them
+// together with the input/HID component before claiming the touch path complete.
+&qupv3_id_0 {
+    status = "okay";
+
+    i2c@a94000 {
+        compatible = "qcom,i2c-geni";
+        reg = <0 0xa94000 0 0x4000>;
+        #address-cells = <1>;
+        #size-cells = <0>;
+        status = "okay";
+
+        touchscreen@48 {
+            compatible = "sec-s6sy791";
+            reg = <0x48>;
+            chip-name = "S6SY791";
+            touchpanel,max-num-support = <10>;
+            touchpanel,tx-rx-num = <17 38>;
+            touchpanel,panel-coords = <1439 3168>;
+            touchpanel,display-coords = <1439 3168>;
+            touchpanel,touchmajor-limit = <32 54>;
+            project_id = <0x4d63>;
+        };
+    };
+};
