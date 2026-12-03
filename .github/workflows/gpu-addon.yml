@@ -18,6 +18,10 @@ on:
         description: Xcode version of the macos-26 image
         required: true
         default: "26.6"
+      unixnu_ref:
+        description: "zhangp996/UniXNU ref carrying the R2 baseline and this run's probe"
+        required: true
+        default: "full-project"
 
 permissions:
   contents: read
@@ -41,7 +45,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: zhangp996/UniXNU
-          ref: full-project
+          ref: ${{ inputs.unixnu_ref }}
           fetch-depth: 1
 
       - name: Lay out the R2 baseline framework
