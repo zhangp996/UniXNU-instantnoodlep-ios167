@@ -1,0 +1,78 @@
+{
+  "probe": "5-slot A650 experiment: slot 0 at its 934 MiB peak plus an 89 MiB fifth window, with the SLOT probe rows",
+  "base": "Mu-migration20h392.img",
+  "base_sha256": "57de644bf6ed40724139c80a1734e72802f4e82a2cdddc8b2f0cecd25156221c",
+  "output": "Mu-gpu-slots5.img",
+  "output_sha256": "9323d0b96fe0e72fccddb1967ec5207a32eb5ba7b85b1bb0bba0b708075d8d20",
+  "output_bytes": 216559616,
+  "kernel_macho_baseline_sha256": "17c28853f87db857a3b336c2577f96a9b56af8b6c5fe58683cf88d89cb23de67",
+  "kernel_macho_control_sha256": "f169da1fadae62e1834fbf93d703b352128c28fd412aa57ed787899416640443",
+  "kernel_macho_slot_sha256": "1a08148c31388e83efd5f9a7954ac62e2991c5246ce2bd12c0f06e11192d5891",
+  "kernel_notes": {
+    "baseline_vs_control": "the baseline kernel carried a stale bsd/kern/sys_ulock.o left by the ls-lock experiment (_ulock_diag_task + two renumbered startup wrappers); control and slot both recompile that file from the staged pristine source, so they do not carry it (see u2/vkabi-probe/REPORT.md \u00a73.2)",
+    "control_vs_slot": "the slot probe plus the five-client window table: slot 0 is 934 MiB and the fifth window is 89 MiB at 0x5A700000; no other driver return value or existing field changed"
+  },
+  "payload_sha256": "f5babae611fdbed6883af6b31f734ab17c890cde6b733de9b0bfb883a3e0dd2e",
+  "payload_sealed_kernel_sha256": "30c5918b8d3ec0e4bdd1fe0b5283a9d29407c218e432815df57acf51d76e753b",
+  "payload_bytes": 201326592,
+  "payload_files_changed_vs_base": [
+    "EFI/UniXNU/Payloads/kernel.macho",
+    "EFI/UniXNU/Payloads/kernel.macho.adt",
+    "EFI/UniXNU/Payloads/kernel.macho.crypto-hmac.json"
+  ],
+  "payload_files_baseline": {
+    "EFI/UniXNU/unixnu.toml": "7f6545320c0a486827ad81f4206f3d849b13c1ef0ee699a7922a2e8bc5dcaf41",
+    "EFI/UniXNU/Payloads/kernel.macho": "a224bd78961ca7c3fc03f3c3517f180f45faee3f2a3f14d398f143d540929a6e",
+    "EFI/UniXNU/Payloads/kernel.macho.adt": "e67831d8cf6323d8fed5d062e13539572024a53a1c42a6cc235d9841c0b69247",
+    "EFI/UniXNU/Payloads/kernel.macho.trustcache": "8fbd458d86ae09bb6c2abb684376dee2705e1352b154eefb40f4b218cfa50858",
+    "EFI/UniXNU/Payloads/kernel.macho.gpuaddon": "e2c23eeadeaf8e84d90a11800b898d6ec4ea173e56145ff0caa85a9f84c6d8e7",
+    "EFI/UniXNU/Payloads/kernel.macho.crypto-hmac.json": "500345a784bb79776a1fae2743d0d1d1c3dfbeca4add2f04d2f7fcdbebc1e32e",
+    "EFI/UniXNU/Payloads/scratch-data.img": "5644b851066d73fd5733ad8f36e6904967477ab6734564a7706d744d0d83af3d"
+  },
+  "payload_files_slot": {
+    "EFI/UniXNU/unixnu.toml": "7f6545320c0a486827ad81f4206f3d849b13c1ef0ee699a7922a2e8bc5dcaf41",
+    "EFI/UniXNU/Payloads/kernel.macho": "30c5918b8d3ec0e4bdd1fe0b5283a9d29407c218e432815df57acf51d76e753b",
+    "EFI/UniXNU/Payloads/kernel.macho.adt": "1dd4340201fed3f08832e47b0d9d5f84defef1360b51d670d8b044c6a1eafaa2",
+    "EFI/UniXNU/Payloads/kernel.macho.trustcache": "8fbd458d86ae09bb6c2abb684376dee2705e1352b154eefb40f4b218cfa50858",
+    "EFI/UniXNU/Payloads/kernel.macho.gpuaddon": "e2c23eeadeaf8e84d90a11800b898d6ec4ea173e56145ff0caa85a9f84c6d8e7",
+    "EFI/UniXNU/Payloads/kernel.macho.crypto-hmac.json": "51f1a49da48592294c6aa983f5551c86d50ffc564e03c1b00d5ecdfdd05433de",
+    "EFI/UniXNU/Payloads/scratch-data.img": "5644b851066d73fd5733ad8f36e6904967477ab6734564a7706d744d0d83af3d"
+  },
+  "seed": "/root/work/seed/data-skipsetup.dbr",
+  "seed_sha256": "5644b851066d73fd5733ad8f36e6904967477ab6734564a7706d744d0d83af3d",
+  "seed_gib": 8,
+  "seed_unchanged": true,
+  "args_chars": 595,
+  "args_limit": 608,
+  "args": "native-ufs-root=1 pmgr=2 sheng-pmgr=2 smp=1 data-persist=2 -apfs_shared_datavolume persona-precreate=1 panic_on_crash_disabled=1 offline-mobile-graphics-load=1 offline-legacy-register=1 qcom-usb-debug=1 vsync=120 aks=1 sheng-aks=1 offline-key-events=1 sm8250-gpu-alioth=12 touchscreen=1 touch-hid=1 backlight=1 backlight-control=1 bl-dsi=1 native-vroot-cache=1 vm_compressor=2 kt_fixed_zones=120 armcpu-edge=1 boot-progress=2 debug=0x15e dk=0 offline-legacy-gop=1 offline-legacy-pm=1 offline-legacy-phase=4 offline-legacy-observe-only=1 fb-gpu=1 boot-ui-trace=1 gpu-addon=1 ram-system-watchdog=1",
+  "probe_markers": {
+    "SLOTASSIGN": 1,
+    "SLOTFAIL": 1,
+    "CLOSE": 2,
+    "SLOTS": 1,
+    "SLOTF": 1,
+    "SLOTP": 1,
+    "lines": [
+      "SLOTASSIGN name=%.16s kernel=%u slot=%u va=%llx+%llx pid=%u conn=%u",
+      "SLOTFAIL kind=%u name=%.16s pid=%u want=%u slot=%u st=%x busy=%x conn=%u",
+      "CLOSE name=%.16s pid=%u cp=%u slot=%u kernel=%u conn=%u st=%x freed=%u via=clos",
+      "CLOSE name=%.16s pid=%u cp=%u slot=%u kernel=%u conn=%u st=%x freed=0 via=free",
+      "%s SLOTS s0=%.31s s1=%.31s s2=%.31s s3=%.31s free=%u opens=%u closes=%u fails=%u noslot=%u openfail=%u scopefail=%u leaks=%u conns=%u",
+      "%s SLOTF k=%u i=%u kind=%u name=%.16s pid=%u want=%u slot=%u st=%x busy=%x conn=%u",
+      "%s SLOTP i=%u name=%.16s pid=%u opens=%u closes=%u live=%u slot=%u"
+    ]
+  },
+  "geometry": {
+    "kernel_bytes": 4194416,
+    "payload_bytes_region": 201326592,
+    "dtb_bytes": 11028247,
+    "page": 4096,
+    "header_version": 2
+  },
+  "unchanged": {
+    "bootshim_uefi_bytes": true,
+    "dtb_bytes": true,
+    "image_size": true
+  },
+  "note": "same firmware, same 8 GiB seed, store stays Resumed; only the A650 slot layout and the read-only probe differ"
+}

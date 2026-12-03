@@ -18,6 +18,12 @@
 | `livecap527-seed3g-adopt.log` | `livecap527-seed3g-adopt.log` | 24,005 | `0f6c1d2010c2a989b5e278db5a2d21ab4551e9ff99c96cfbadffe2d4092e91fc` |
 | `seed3g-adopt-capture.out` | `u2/seed-adopt/capture.out` | 17,829 | `aeabd58b61a70cd4ccde61bdc4184d1b5dce6748793655230ccc731d005e8c2a` |
 | `seed3g-adopt-failure.md` | 本目录新写（非复制） | — | — |
+| `livecap528-8g-baseline.log` | `livecap528-8g-baseline.log` | 152,988 | `ce87dccdc0605c5af2ffbf469cdeb9ef234187ced0179ab7c388d94f01959e08` |
+| `8g-baseline-capture.out` | `u2/baseline-8g/capture.out` | 6,083 | `8a285675705653041c2f9c326c30fdf69649b0a97db9e4adf95cfdb871f03dc8` |
+| `livecap530-gpu-slots5.log` | `livecap530-gpu-slots5.log` | 153,270 | `9a2718a90380905719cc288870aa0be7d7d8f07a7db40613aa15626203dd0c3d` |
+| `gpu-slots5-capture.out` | `u2/gpu-slots5/capture/capture.out` | 5,800 | `aec6a7a1cea0c320628d7e48346930a3951fdd3949e5bc5e4325f0d349edf878` |
+| `gpu-slots5-manifest.json` | `u2/gpu-slots5/manifest.json` | 5,278 | `974e837541b68f48a28ca8407d2d708ae8f80ffc90dbb3e30f36e4500fe8aa62` |
+| `gpu-slots5-experiment.md` | 本目录新写（非复制） | — | — |
 | `seed3g-20h392-report.md` | `u2/seed3g-20h392/REPORT.md` | 15,694（原件） | `baa8e13d2702929fed69ea64f4bda2d5363f215aacbad1dcd3b21a17f3cf32b3` |
 | `slot-attrib-report.md` | `u2/slot-attrib/REPORT.md` | 23,874 | `a5acdc19ea7b4175f8386037d1dc0ebec6776dfe76d3a4098f8672efa7d8eaa3` |
 | `vulkan-nodevice-evidence.md` | `u2/vulkan-nodevice/EVIDENCE.md` | 9,550 | `45c20f2213bd3500af8c2a2f1d333d1c112a1377327640b66a2766636bce88e2` |
@@ -36,6 +42,12 @@
 - `livecap527-seed3g-adopt.log`、`seed3g-adopt-capture.out`：3 GiB adopt 镜像
   （`26bc1a08…`）的失败启动。Data 挂载后约 2 分 10 秒 CDC 端口消失，设备回到 fastboot；
   判读见 `seed3g-adopt-failure.md`。
+- `livecap528-8g-baseline.log`、`8g-baseline-capture.out`：8 GiB 基线
+  （`Mu-migration20h392.img`）的启动。到 launchd/SpringBoard、出 2–4 帧，GPU 仍报
+  `PUB no device`（4 槽占满）；179 s 时 BootProgress 打印 DEADLINE EXCEEDED，随后 CDC 端口消失。
+- `livecap530-gpu-slots5.log`、`gpu-slots5-capture.out`、`gpu-slots5-manifest.json`：
+  A650 五槽布局实验（slot0 934 MiB + 89 MiB 第五窗口）。第五槽分配成功，失败前移到
+  `IOAcceleratorFamily2` 未加载；判读见 `gpu-slots5-experiment.md`。
 - `seed3g-20h392-report.md`：3 GiB seed 的接入与逐文件复验报告。种子 UUID 绑定是
   通过显式改 `.config` 完成的（APFS 种子残留上一代卷超级块）。
 - `slot-attrib-report.md`：SLOT 探针的字段定义、判读规则和构建复现说明。

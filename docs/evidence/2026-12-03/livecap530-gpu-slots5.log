@@ -1,0 +1,2108 @@
+kmem_large_ranges[2]    : 0 - 0 (0B)
+kmem_large_ranges[3]    : 0 - 0 (0B)
+kmem_large_ranges[4]    : 0xfffffffa9f6f3400 - 0xfffffffb0c86b000 (1745M)
+kmem_large_ranges[5]    : 0xfffffff88a741c00 - 0xfffffffa7ad53000 (7G)
+"vm_compressor_mode" is 2
+Unable to find vm tag  for btlog
+zone_init: pgzalloc  0xfffffff119800000:0xfffffff119fcb000 (7M) [997 slots]
+zone_init: map VM    0xfffffff119fcb000:0xfffffff200506000 (3685M)
+zone_init: map RO    0xfffffff200506000:0xfffffff24d16f000 (1228M)
+zone_init: map GEN0  0xfffffff24d16f000:0xfffffff3336aa000 (3685M)
+zone_init: map GEN1  0xfffffff3336aa000:0xfffffff419be5000 (3685M)
+zone_init: map GEN2  0xfffffff419be5000:0xfffffff500120000 (3685M)
+zone_init: map GEN3  0xfffffff500120000:0xfffffff5e665b000 (3685M)
+zone_init: map DATA  0xfffffff5e665b000:0xfffffff719800000 (4913M)
+zone_init: metadata  0xfffffffb0c87b000:0xfffffffb1287b000 (96M)
+zone_init: metabits  0xfffffffb1287b000:0xfffffffb1342c000 (11M)
+zone_init: extra     0:0 (0B)
+VM bootstrap done: 39 maps, 112 entries and 116 holes left
+Log queues configured: slot count: 64, per-slot size: 32768, total size: 2097152
+Long logs support configured: size: 16384
+OSLog stream configured: stream: 8192 bytes, cache: 2112 bytes
+OSLog stream verification: 0
+Firehose configured: 16 chunks, 8 io pages
+standard timeslicing quantum is 10000 us
+standard background quantum is 2500 us
+mig_table_max_displ = 54 mach_kobj_count = 372
+debug_log_init: Error!! gPanicBase is still not initialized
+log: process stack capture enabled
+debug_log_init: Error!! gPanicBase is still not initialized
+kdp_core zlib memory 0x7000
+Serial requested, consistent debug disabled or debug boot arg not present, configuring debugging over serial
+bp: bind base=fffffffa7ad53000 w=1080 h=2376 rb=4320 depth=32 enabled=2 owned=0
+bp: bind base=fffffffa7ad53000 w=1080 h=2376 rb=4320 depth=32 enabled=2 owned=0
+iBoot version: 
+iBoot Stage 2 version: 
+IONVRAM.cpp:initImageFormat:1433 - NVRAM size is 8192 bytes
+IONVRAM.cpp:getNVRAMProperties:1244 - _bankSize=0x2000, _bankCount=0x1, _currentBank=0
+IONVRAMCHRPHandler.cpp:unserializeImage:479 - NVRAM : commonPartitionOffset - 0x30, commonPartitionSize - 0x800, systemPartitionOffset - 0xffffffff, systemPartitionSize - 0
+lockdown_mode: lockdown mode in nvram is off
+bp: bind base=fffffffa7ad53000 w=1080 h=2376 rb=4320 depth=32 enabled=2 owned=0
+Darwin Image4 Validator Version 5.0.0: Fri Jul 11 15:51:49 PDT 2025; root:AppleImage4-202.120.2~1071/AppleImage4/RELEASE_ARM64
+calling mpo_policy_init for AppleImage4
+Security policy loaded: AppleImage4 sysctl hook (AppleImage4)
+AppleImage4: failed to read nvram property: oblit-inprogress: 2
+AppleImage4: failed to read nvram property: 40A0DDD2-77F8-4392-B4A3-1E7304206516:nonce-seeds: 2
+AppleImage4: nonce manager: error reading seeds: 2
+AppleImage4: nonce manager: nonce blob has unexpected length: version = 0, actual = 0, minimum = 266
+explicit BNCH-shadow-set not supported without a monitor
+calling mpo_policy_init for AMFI
+Security policy loaded: Apple Mobile File Integrity (AMFI)
+calling mpo_policy_init for Sandbox
+Security policy loaded: Seatbelt sandbox policy (Sandbox)
+attempting to load 4 external trust cache modules
+loaded external trust cache module: 0
+loaded external trust cache module: 1
+loaded external trust cache module: 2
+loaded external trust cache module: 3
+completed loading external trust cache modules
+No POST boot-arg set.
+UITRACE diag: threads=0 groups=0 busy=0 omitted=0 read_failures=0 pid0=0 pid1=0
+ARMDT: /vram published pa=0x9c000000 len=0x9ca000 mem=yes ok=1
+AppleARMBootPerf: Error: profile handoff region not found (1)
+AppleARMBootPerf: Error: failed to publish profile data (1)
+virtual bool CoreAnalyticsHub::start(IOService *)::139:CoreAnalyticsHub start
+Registered CoreAnalyticsHub functions with xnu.virtual bool CoreAnalyticsHub::start(IOService *)::218:CoreAnalyticsHub start completed
+Copyright (c) 1982, 1986, 1989, 1991, 1993
+	The Regents of the University of California. All rights reserved.
+
+MAC Framework successfully initialized
+using 16384 buffer headers and 10240 cluster IO buffer headers
+ShengPlatformPower: development ApplePMGRNub published (sheng-pmgr=2)
+ktriage_register_subsystem_strings: set subsystem 8 strings
+DISPLAY: probe entered (registered=0) mobile-graphics-load=0
+DISPLAY: preModLoad handle=0xfffffff4fff6ff60
+DISPLAY: static init done; postModLoad=0x0
+DISPLAY: embedded class NativeLegacyDisplay meta=0xfffffff007bc14e0 size=0x1900
+DISPLAY: bootargs video base=0x9c000000 w=1080 h=2376 rb=4320 depth=32 display=1
+DISPLAY: bootargs raw 20002 fffffff007004000 100004000 100000000 106a20000 9c000000 1 10e0 438 948
+DISPLAY: GOP console 0xfffffffa7ad53000 1080x2376 depth=32 stride=4320
+DISPLAY: allocated NativeLegacyDisplay size=0x1900 legacy=1 mobilefb=1
+DISPLAY: bound parent meta=0xfffffff00ca45540 raw=fffffff00bdf0388 fffffff4199711e0 fffffff00ca41000 fffffff419a9c4c0
+DISPLAY: registered family meta=0xfffffff00ca45540 name=IOMobileFramebufferLegacy size=0x1660
+DISPLAY: meta[0] NativeLegacyDisplay size=0x1900 super=IOMobileFramebufferLegacy
+DISPLAY: meta[1] IOMobileFramebufferLegacy size=0x1660 super=IOMobileFramebufferService
+DISPLAY: meta[2] IOMobileFramebufferService size=0x90 super=IOMobileFramebuffer
+DISPLAY: meta[3] IOMobileFramebuffer size=0x90 super=IOService
+DISPLAY: meta[4] IOService size=0x88 super=IORegistryEntry
+DISPLAY: meta[5] IORegistryEntry size=0x28 super=OSObject
+DISPLAY: meta[6] OSObject size=0x10 super=-
+DISPLAY: init ok phase=4
+mbinit: done [96 MB total pool size, (96/0) split]
+dlil_init: Waiting for all the create dlil kernel threads to get scheduled at least once.
+AppleARMBacklight::start: _minDACLevel=0 _maxDACLevel=5888
+AMFI: PMGRAON latched to: ffffffff
+AMFI: Enabling developer mode since protected data is not available
+AMFI: finished: 1 1
+dlil_init: All the created dlil kernel threads have been scheduled at least once. Proceeding.
+RAM_WATCHDOG registered matched started: original IOWatchdog/client; software deadline backend
+RAM_WATCHDOG state stage=3 clients=0
+DISPLAY: late probe (load handled by offline-mobile-graphics-load)
+NLD20: ACCELEARLY chain begin mode=12
+GPU53 alioth mode6 begin
+com.apple.AppleFSCompressionTypeZlib kmod start
+apfs_module_start:3058: load: com.apple.filesystems.apfs, v2142.140.9, apfs-2142.140.9.704.1, 2025/07/11
+ktriage_register_subsystem_strings: set subsystem 7 strings
+IOCPUInterruptController: not registry member at registerService()
+GPU50 active GCC memnoc=80004221>00004221 dvm=80000001>00000001
+GPU50 GPU SMMU GR0 ID read begin
+GPU50 SMMU IDR0=4c017e06 IDR1=20000005 IDR2=00005511
+GPU51 command-db cx=30000 mx=30010 gfx=30050 min=48 level=64 hlvl=2 bytes=32/32/32
+GPU51 GMU clocks cmd=80000000 cfg=00000001 gmu=80004220 cxo=00000001 pll=01206d7f axi=00100000
+GPU53 clocks step=5 failed=0 cmd=00000000 cfg=00000602 gmu=00004ff1 ahb=00000001 cxo=00000001 axi=00100001 memnoc=00004221
+GPU53 alioth mode6 complete cx=1 smmu=5 db=5 io=0 readable=1 reset=00000001 fw=00000000 hfi=00000000 fence=00000000
+PLATFORM-DMA gmu-context bank=1 ttbr0=100010cc3f000 spans=5 oas=36
+PLATFORM-DMA gmu index=0 pa=10bc30000 bytes=ffc000 iova=4000
+PLATFORM-DMA gmu index=1 pa=10cc2c000 bytes=4000 iova=60000000
+PLATFORM-DMA gmu index=2 pa=10cc30000 bytes=7000 iova=60400000
+PLATFORM-DMA gmu index=3 pa=10cc37000 bytes=4000 iova=60004000
+PLATFORM-DMA gmu index=4 pa=10cc3b000 bytes=4000 iova=60008000
+RAMBLK: start enter
+RAMBLK: packed=1 physical=0x105bc1000 bytes=0x1330a0
+GPU54 mode7 result status=0 phase=8 routes=2 blocks=16 fw=20010008 ready=1/1 hfi=0 ack=c6 error=0
+GPU55 mode8 result status=0 on=1 perf=5 vote=0 error=0 oob=2 gx=000000c0>00000000 gdscr=f8222800 rbbm=00000001
+RAMBLK: online capacity=0x1000000 sparse=1
+com.apple.AppleFSCompressionTypeZlib load succeeded
+Setting up notifier for CoreAnalyticsHub
+apfs_sysctl_register:1562: done registering sysctls.
+dev_init:296: disk0 device accelerated crypto: 0 (compiled @ Jul 11 2025 15:52:26)
+dev_init:299: disk0 device_handle block size 4096 block count 2097152 features 0 internal 
+nx_mount:1224: disk0 initializing cache w/hash_size 4096 and cache size 10064
+nx_mount:1553: disk0 checkpoint search: largest xid 8, best xid 8 @ 7
+nx_mount:1580: disk0 stable checkpoint indices: desc 6 data 11
+probe:3995: disk0 Caching extended container info for container disk0
+import_iboot_forwarded_roothash:3317: importing root hash (basesystem ? 0)...
+apfs_extract_root_hash_arm:12140: could not retrieve system-volume-auth-blob from device tree
+import_iboot_forwarded_roothash:3322: apfs_extract_root_hash_and_manifest failed with error: No such file or directory (2)
+GPU56 mode9 result status=0 routes=4 fence=0 seen=2 marker=a6500c0d rptr=1b wptr=1b fault=0
+PLATFORM-DMA gpu-context bank=0 ttbr0=200010d342000 spans=5 oas=36
+PLATFORM-DMA gpu index=0 pa=10d945000 bytes=13000 iova=2000000
+PLATFORM-DMA gpu index=1 pa=10d958000 bytes=8000 iova=2100000
+PLATFORM-DMA gpu index=2 pa=10d263000 bytes=1000 iova=2200000
+PLATFORM-DMA gpu index=3 pa=10d264000 bytes=1000 iova=2201000
+PLATFORM-DMA gpu index=4 pa=10d265000 bytes=1000 iova=2202000
+GPU57 PAS init_image
+GPU57 PAS mem_setup
+GPU57 PAS copy
+GPU57 PAS auth_and_reset
+GPU57 mode10 result status=0 zap=1 secure=1 intid=332 irq=0>1 readback=a002 nop=1 fence=4
+GPU58 mode11 published service=0xfffffff3335a2420
+SLOTASSIGN name=kernel_task kernel=1 slot=4 va=5a700000+5900000 pid=0 conn=1
+GPU64 KNOWNIMAGE w=8 h=8 px=64 bad=0 first=ff0000ff
+CLOSE name=kernel_task pid=0 cp=0 slot=4 kernel=1 conn=1 st=0 freed=1 via=clos
+GPU58 mode11 result status=0 publish=0 timer=0 phase=readback fence=5 marker=0badc0de close=0
+Can't load kext com.apple.iokit.IOAcceleratorFamily2 - requests to user space are disabled.
+GPU61 METAL family2 loaded=0 load=0xdc00800a IOAccelerator=0
+GPU59 METAL accelerator=0xfffffff3335a1980 inPlane=1 plugin=NativeAdrenoMetal registered=0
+GPU59 METAL register rc=0
+NLD20: ACCELEARLY chain probe returned service=0xfffffff3335a2420
+GPU60 METAL early register rc=e00002d5
+NLD20: ACCELEARLY rc=0xe00002d5
+ifnet_attach: All kernel threads created for interface lo0 have been scheduled at least once. Proceeding.
+skip attaching fsw to lo0 using legacy TX modelWaiting on <dict ID="0"><key>IOProviderClass</key><string ID="1">IOMedia</string><key>IOPropertyMatch</key><dict ID="2"><key>UUID</key><string ID="3">DADD93F8-DBBF-4B17-A1DF-0F11E64172F7</string></dict></dict>
+UITRACE diag: threads=0 groups=0 busy=0 omitted=0 read_failures=0 pid0=0 pid1=0
+RAM_WATCHDOG state polls=1 beats=0 enabled=1 deadline=426bdc5f8
+UITRACE diag: threads=0 groups=0 busy=0 omitted=0 read_failures=0 pid0=0 pid1=0
+DISPLAY: IOSurface kext rc=0x0
+DISPLAY: IOSurface root found=1
+DISPLAY: IOSurfaceRoot 0xfffffff419d94e00 class=IOSurfaceRoot size=0x470 vtable=0xfffffff00bd86998
+DISPLAY:   vt[0]=0xfffffff00aa58408
+DISPLAY:   vt[1]=0xfffffff00aa584f4
+DISPLAY:   vt[2]=0xfffffff0078d5d94
+DISPLAY:   vt[3]=0xfffffff0078d5b2c
+DISPLAY:   vt[4]=0xfffffff0078d5d6c
+DISPLAY:   vt[5]=0xfffffff0078d5d5c
+DISPLAY:   vt[6]=0xfffffff0078d5da8
+DISPLAY:   vt[7]=0xfffffff00aa58538
+DISPLAY: nub class AppleARMIODevice
+DISPLAY: nub memory create before phys=0x9c000000 bytes=0x9c9f00
+DISPLAY: nub memory create after mem=0xfffffff419990380
+DISPLAY: nub ranges=0xfffffff33360fa10 parent=0xfffffff3335a2d80
+DISPLAY: nub init=1 (nub=0xfffffff3337c0ba0 memory=0xfffffff419990380 ranges=0xfffffff33360fa10 parent=0xfffffff3335a2d80)
+DISPLAY: nub setDeviceMemory before
+DISPLAY: nub setDeviceMemory after
+DISPLAY: nub attach before parent=0xfffffff3335a2d80
+DISPLAY: nub attach after=1
+DISPLAY: nub start before
+DISPLAY: nub start after=1
+DISPLAY: nub 0xfffffff3337c0ba0 attach=1 start=1 mem=0x9c000000+0x9c9f00
+DISPLAY: dt attach=1
+DISPLAY: seeded surface region 0xfffffff419d38de0 bytes=33554432
+GOP20: DOTPITCH publish experimental=rowBytes value=4320 set=1 provider=0xfffffff3337c0ba0
+DISPLAY: display attach before display=0xfffffff419b69000 nub=0xfffffff3337c0ba0
+DISPLAY: display attach after=1
+DISPLAY: display start before
+GOP20: START entry provider=0xfffffff3337c0ba0
+GOP20: SD entry provider=0xfffffff3337c0ba0 primary=0 bootMapping=0
+virtual bool IOMobileFramebufferLegacy::start(IOService *)
+IOMFB: driver commit: 
+GOP20: HWREADY return true
+GOP20: SHW derived entry this=0xfffffff419b69000 enabled=1
+GOP20: SHW PE console rc=0 base=0xfffffffa7ad53000 w=1080 h=2376 rb=4320 depth=32 rot=0
+GOP20: SHW boot helper=1 phys=0x9c000000 w=1080 h=2376 rb=4320 depth=32 rot=0
+GOP20: SHW geometry compare=1 boot=1080x2376/rb4320/d32/r0 PE=1080x2376/rb4320/d32/r0
+GOP20: SHW map before provider=0xfffffff3337c0ba0 phys=0x9c000000 expectedLen=0x9c9f00
+GOP20: SHW map after mapping=0xfffffff33384a3a0
+GOP20: SHW mapping VA=0xfffffff88fc53000 PA=0x9c000000 len=0x9c9f00 expectedPA=0x9c000000 expectedLen=0x9c9f00
+GOP20: SHW dimensions after install=1080x2376 expected=1080x2376
+GOP20: SHW observer rc=1
+GOP20: SHW return valid=1
+GOP20: SD parent start rc=1
+GOP20: SD ring=0xfffffffbf859c000 cap=65536
+GOP20: SD announcePoweredByFirmware done
+GOP20: SD pm enabled=1 phase=4 provider=0xfffffff3337c0ba0 bootMapping=0xfffffff33384a3a0 primary=1
+GOP20: SD PMinit before
+GOP20: SD PMinit after logicalPM=1 initialized=1
+GOP20: SD joinPMtree before
+GOP20: SD joinPMtree after
+GOP20: SD registerPowerDriver before
+GOP20: SD registerPowerDriver after rc=0x0
+GOP20: SD changePowerStateToPriv before
+GOP20: SD changePowerStateToPriv after rc=0x0
+GOP20: SD return true reason=pm-ok
+GPU66 BISECT board-backlight publication disabled
+AKSSTEP parse ok=1 enabled=1 stage=0
+AKSSTEP chosen ok ephemeral=0 state=1 original=0
+AKSSTEP metaclass registered=0
+AKSSTEP preModLoad handle=0xfffffff4fff7efa0
+AKSSTEP postModLoad status=0x0
+AKSPROBE: enabled registered=0 stage=1
+AKSSTEP allocate=0xfffffff4fff58060
+AKSSTEP published=0xfffffff4fff58060 status=0x0
+GOP20: KEYSTORE probe called
+HIDTOUCH: start entered provider=0xfffffff3335a2380
+HIDTOUCH: publishInterface skipped (base builds the interfaces)
+HIDTOUCH: props page=1 usage=6 client=set
+HIDTOUCH: props2 dispatch=set builtin=set
+HIDTOUCH: started, report 3 digitizer published
+GOP20: TOUCH parent=IOHIDResource init=1 attach=1 start=1
+GOP20: TOUCH controller started
+GOP20: START startDisplay rc=1
+GOP20: VS start-entry timer=0 armed=0 hz=0 head1380=0 head1388=0xfffffff419b6a380
+DISPLAY: vsync 4 120
+GOP20: VS start-timer timer=0xfffffff33378bd60 armed=0 hz=120 head1380=0 head1388=0xfffffff419b6a380
+DISPLAY: vsync 0 120
+GOP20: VS arm n=1 next=6348697822 head=0
+GOP20: START return true
+DISPLAY: display start after=1
+NGPX: video cc=0 base=fffffffa7ad53000 w=1080 h=2376 depth=32 rot=0 rowBytes=4320
+NGPX: nub map phys=9c000000 len=10264320 va=0xfffffff88fc53000 want_phys=fffffffa7ad53000 want_len=10264320
+s6sy791: as found: gpio36 (I2C data): cfg 0x1 io 0: function 0, pull 1, 2 mA, input, reads 0
+s6sy791: as found: gpio37 (I2C clock): cfg 0x1 io 0: function 0, pull 1, 2 mA, input, reads 0
+s6sy791: as found: gpio38 (reset): cfg 0x1 io 0: function 0, pull 1, 2 mA, input, reads 0
+s6sy791: as found: gpio39 (interrupt): cfg 0x1 io 0: function 0, pull 1, 2 mA, input, reads 0
+NGPX: presenter start WITHOUT mapping framebuffer
+NGPX: step1 src=0xfffffff3337c0ba0 map=0xfffffff33384a3a0 pa=0x9c000000 len=10264320 gop=0x9c000000 need=10264320
+NGPX: step3 presenter online, hand-off armed, not published
+DISPLAY: gpu handoff presenter started home=0xfffffff3337c0ba0 source=0xfffffff3337c0ba0
+DISPLAY: display attach=1 start=1
+DISPLAY: service register before name=NativeLegacyDisplay inPlane=1 entryID=0x10000019b
+DISPLAY: service register after name=NativeLegacyDisplay inPlane=1 entryID=0x10000019b
+DISPLAY: field scan of the 0x1660 object
+  +0x000 = 0xfffffff007245008 vtable=0xfffffff007a5bd0c
+  +0x010 = 0xfffffff4fff6f800 vtable=0xfffffff333704550
+  +0x018 = 0xfffffff3335e0e48 vtable=0xfffffff0071f2e18
+  +0x020 = 0xfffffff3335e07b8 vtable=0xfffffff0071f2e18
+  +0x028 = 0xfffffff5000f4840 vtable=0x0
+  +0x030 = 0xfffffff3337c0ba0 vtable=0xfffffff00bc7df38
+  +0x060 = 0xfffffff419bf7400 vtable=0xfffffff0071f9818
+  +0x1318 = 0xfffffff419b6a310 vtable=0x0
+  +0x1328 = 0xfffffff419b6a320 vtable=0x0
+  +0x1338 = 0xfffffff419b6a330 vtable=0x0
+  +0x1348 = 0xfffffff419b6a340 vtable=0x0
+  +0x1358 = 0xfffffff419b6a350 vtable=0x0
+  +0x1368 = 0xfffffff419b6a360 vtable=0x0
+  +0x1378 = 0xfffffff419b6a370 vtable=0x0
+HIDTOUCH: handleOpen n=1 client=0xfffffff333957f20
+  +0x1388 = 0xfffffff419b6a380 vtable=0x0
+  +0x13a8 = 0xfffffff419d94e00 vtable=0xfffffff00bd86998
+  +0x13b0 = 0xfffffff24d21ad30 vtable=0xfffffff0071fb458
+  +0x13b8 = 0xfffffff419a717e0 vtable=0xfffffff0071faf48
+  +0x13e0 = 0xfffffff4199b4600 vtable=0xfffffff0071fb298
+  +0x13e8 = 0xfffffff3337c0ba0 vtable=0xfffffff00bc7df38
+  +0x13f0 = 0xfffffff33378bbe0 vtable=0xfffffff0071fbc68
+  +0x1580 = 0xfffffff419b6a578 vtable=0x0
+  +0x1590 = 0xfffffff71963a920 vtable=0x8000011122000000
+  +0x1600 = 0xfffffff5002a2280 vtable=0x8000011122000000
+DISPLAY: field scan done (24 pointer slots)
+GPUHO offers=0 completions=0 failures=0 abandoned=0
+DISPLAY: surfaces default=0 temp=0
+HIDTOUCH: pair shot=1 ifaces=1 drivers=1
+open by IOHIDEventDriver 0x1000001a3 (0x0)
+GOP20: VS poll-empty timer=0xfffffff33378bd60 armed=0 hz=120 head1380=0 head1388=0xfffffff419b6a380
+DISPLAY: vsync 2 120
+s6sy791: ldoa13 (0x40d00): 3008 mV, enabled, high-power mode
+s6sy791: ldoc1 (0x43000): 1800 mV, enabled, high-power mode
+GOP20: VS poll-empty timer=0xfffffff33378bd60 armed=0 hz=120 head1380=0 head1388=0xfffffff419b6a380
+DISPLAY: vsync 2 120
+s6sy791: reset high: cfg 0x200 io 0x3
+GOP20: VS poll-empty timer=0xfffffff33378bd60 armed=0 hz=120 head1380=0 head1388=0xfffffff419b6a380
+GOP20: VS poll-empty timer=0xfffffff33378bd60 armed=0 hz=120 head1380=0 head1388=0xfffffff419b6a380
+s6sy791: powered, out of reset: gpio36 (I2C data): cfg 0x1 io 0x1: function 0, pull 1, 2 mA, input, reads 1
+s6sy791: powered, out of reset: gpio37 (I2C clock): cfg 0x1 io 0x1: function 0, pull 1, 2 mA, input, reads 1
+s6sy791: powered, out of reset: gpio38 (reset): cfg 0x200 io 0x3: function 0, pull 0, 2 mA, drives high, reads 1
+s6sy791: powered, out of reset: gpio39 (interrupt): cfg 0x3 io 0: function 0, pull 3, 2 mA, input, reads 0
+s6sy791: the bus: 0x48 answers (the S6SY791's address)
+s6sy791: the bus: 1 of 112 addresses answer
+s6sy791: first event 09 00 10 00 00 00 00 00
+s6sy791: boot status 0x20 (application)
+s6sy791: device id 0x3791 (ac 37 91)
+s6sy791: panel: 1440 x 3168, 17 transmit channels, 60 05 a0 0c 60 26 3375e020
+s6sy791: firmware integrity register 0xff (not the 0x80 of the S6SY761's family: this chip's own answer, not a failure of the run)
+s6sy791: the touch function write was not acknowledged (the chip reports without it)
+s6sy791: touch screen ready (1440 x 3168); the interrupt line is looked at every 8000 us
+NativeUfs: published SystemOS
+dev_init:296: disk2 device accelerated crypto: 0 (compiled @ Jul 11 2025 15:52:26)
+dev_init:299: disk2 device_handle block size 4096 block count 669696 features 0 internal 
+nx_mount:1224: disk2 initializing cache w/hash_size 4096 and cache size 10064
+nx_mount:1553: disk2 checkpoint search: largest xid 24, best xid 24 @ 9
+nx_mount:1580: disk2 stable checkpoint indices: desc 8 data 16
+probe:3995: disk2 Caching extended container info for container disk2
+NativeUfs: SystemOS volume 96096B28-B6DC-4BC7-9D3A-2632A0FE53F1 ready
+NativeUfs: published OS
+dev_init:296: disk4s1 device accelerated crypto: 0 (compiled @ Jul 11 2025 15:52:26)
+dev_init:299: disk4s1 device_handle block size 4096 block count 1375744 features 0 internal 
+nx_mount:1224: disk4s1 initializing cache w/hash_size 4096 and cache size 10064
+nx_mount:1553: disk4s1 checkpoint search: largest xid 255, best xid 255 @ 3
+nx_mount:1580: disk4s1 stable checkpoint indices: desc 2 data 4
+probe:3995: disk4s1 Caching extended container info for container disk4s1
+Got boot device = IOService:/NativeUfs/NativeUfsBlock/IOBlockStorageDriver/Native OS Media/IOGUIDPartitionScheme/Untitled 1@1/AppleAPFSContainerScheme/AppleAPFSMedia/AppleAPFSContainer/SydneyUpdate20H392.D22D221OS@1
+BSD root: disk5s1, major 1, minor 9
+spec_open : si_devbsdunit initialized to (4), throttle_mask is (0x30), isssd is (1)
+disk5s1: device is not readable.
+mockfs_mountroot failed: 13
+apfs_vfsop_mountroot:2745: apfs: mountroot called!
+spec_open : si_devbsdunit initialized to (4), throttle_mask is (0x30), isssd is (1)
+dev_init:296: disk5 device accelerated crypto: 0 (compiled @ Jul 11 2025 15:52:26)
+dev_init:299: disk5 device_handle block size 4096 block count 1375744 features 0 internal solidstate
+nx_mount:1224: disk5 initializing cache w/hash_size 4096 and cache size 10064
+nx_mount:1553: disk5 checkpoint search: largest xid 255, best xid 255 @ 3
+nx_mount:1580: disk5 stable checkpoint indices: desc 2 data 4
+apfs_vfsop_mount:2408: disk5 Promoter has been locked 
+apfs_log_mount_unmount:2039: disk5s1 mounting volume SydneyUpdate20H392.D22D221OS, requested by: kernel_task (pid 0); parent: kernel_task (pid 0)
+handle_mount:765: disk5s1 vol-uuid: DADD93F8-DBBF-4B17-A1DF-0F11E64172F7 block size: 4096 block count: 1375744 (unencrypted; flags: 0x1; features: 8.0.12)
+handle_mount:778: disk5s1 setting dev block size to 4096 from 512
+nx_volume_group_update:7903: disk5s1 Volume SydneyUpdate20H392.D22D221OS is not in a volume group
+is_root_hash_authentication_required_ios:456: disk5s1 Release kext, booting xid: 0
+is_root_hash_authentication_required:540: disk5s1 Root Volume, root hash authentication is required
+No POST boot-arg set.
+VM Swap Subsystem is ON
+spec_open : si_devbsdunit initialized to (2), throttle_mask is (0xc), isssd is (1)
+spec_open : si_devbsdunit initialized to (2), throttle_mask is (0xc), isssd is (1)
+dev_init:296: disk3 device accelerated crypto: 0 (compiled @ Jul 11 2025 15:52:26)
+dev_init:299: disk3 device_handle block size 4096 block count 669696 features 0 internal solidstate
+nx_mount:1224: disk3 initializing cache w/hash_size 4096 and cache size 10064
+Failed to open swap file 30
+vm_swap_create_file failed @ 331 secs
+nx_mount:1553: disk3 checkpoint search: largest xid 24, best xid 24 @ 9
+nx_mount:1580: disk3 stable checkpoint indices: desc 8 data 16
+apfs_log_mount_unmount:2039: disk3s1 mounting volume SydneyUpdate20H392.D22D221SystemCryptex, requested by: init (pid 1); parent: kernel_task (pid 0)
+handle_mount:765: disk3s1 vol-uuid: 96096B28-B6DC-4BC7-9D3A-2632A0FE53F1 block size: 4096 block count: 669696 (unencrypted; flags: 0x1; features: 28.0.2)
+handle_mount:778: disk3s1 setting dev block size to 4096 from 512
+nx_volume_group_update:7897: disk3s1 Volume SydneyUpdate20H392.D22D221SystemCryptex role 0 Not a System or data volume
+NativeUfs: OS volume DADD93F8-DBBF-4B17-A1DF-0F11E64172F7 ready
+UITRACE diag: threads=0 groups=0 busy=0 omitted=0 read_failures=0 pid0=0 pid1=0
+CAPTURE diag: begin=1 task=1 publish=1
+GPUHO t=1 offers=0 completions=0 failures=0 abandoned=0
+UITRACE diag: threads=0 groups=0 busy=0 omitted=0 read_failures=0 pid0=0 pid1=0
+UITRACE diag: threads=0 groups=0 busy=0 omitted=0 read_failures=0 pid0=0 pid1=0
+PROC[0] launchd: absent from this process pass
+PROC[1] backboardd: absent from this process pass
+PROC[2] SpringBoard: absent from this process pass
+PROC[3] PreBoard: absent from this process pass
+PROC[4] runningboardd: absent from this process pass
+PROC[5] lsd: absent from this process pass
+PROC[6] keybagd: absent from this process pass
+PROC[7] cfprefsd: absent from this process pass
+PROC[8] containermanagerd: absent from this process pass
+PROC[9] kernel_task p0 n74 r9 w65 b0 t1 s9/91 Wfffffff007b77380 Cfffffff0073e0d94 U0 +ffffffff
+CAPTURE diag: begin=1 task=1 publish=1
+GPUHO t=2 offers=0 completions=0 failures=0 abandoned=0
+spec_open : si_devbsdunit initialized to (0), throttle_mask is (0x3), isssd is (1)
+spec_open : si_devbsdunit initialized to (0), throttle_mask is (0x3), isssd is (1)
+dev_init:296: disk1 device accelerated crypto: 0 (compiled @ Jul 11 2025 15:52:26)
+dev_init:299: disk1 device_handle block size 4096 block count 2097152 features 0 internal solidstate
+nx_mount:1224: disk1 initializing cache w/hash_size 4096 and cache size 10064
+nx_mount:1553: disk1 checkpoint search: largest xid 798, best xid 798 @ 23
+nx_mount:1555: disk1 reloading after unclean unmount, checkpoint xid 798, superblock xid 774
+nx_mount:1580: disk1 stable checkpoint indices: desc 22 data 3968
+spaceman_metazone_init:172: disk1 metazone for device 0 of size 131072 blocks (encrypted: 1966080-2031616 unencrypted: 2031616-2097152)
+spaceman_datazone_init:628: disk1 allocation zone on dev 0 for allocations of 1 blocks starting at paddr 32768
+spaceman_datazone_init:628: disk1 allocation zone on dev 0 for allocations of 2 blocks starting at paddr 98304
+spaceman_datazone_init:628: disk1 allocation zone on dev 0 for allocations of 3 blocks starting at paddr 163840
+spaceman_datazone_init:628: disk1 allocation zone on dev 0 for allocations of 4 blocks starting at paddr 196608
+apfs_log_mount_unmount:2039: disk1s1 mounting volume Data, requested by: init (pid 1); parent: kernel_task (pid 0)
+handle_mount:765: disk1s1 vol-uuid: CBDB1ED7-3342-4815-B901-3A2BCE7BF6D2 block size: 4096 block count: 2097152 (unencrypted; flags: 0x1; features: 1.0.2)
+spaceman_scan_free_blocks:3374: disk1 scan took 0.001421 s (no trims)
+handle_mount:778: disk1s1 setting dev block size to 4096 from 512
+nx_volume_group_update:7897: disk1s1 Volume Data role 0 Not a System or data volume
+GPU62 ADDON files=10 written=0 same=10 failed=0 err=0 ext=5/0 own=0 daem=5/0
+CRYPTEXOS stage=8 status=0 sys=0 sysf=0 usr=0 usrf=0 up=0 src=0 boot=0 cookie=0
+PERSONAPRE: type=6 login=system.root uid=0x0 init=0 id=501
+PERSONAPRE: type=6 login=system uid=0xffffff9b init=0 id=511
+PERSONAPRE: type=6 login=system.none uid=0xffffffff init=0 id=521
+PERSONAPRE: type=6 login=user.501 uid=0x1f5 init=0 id=531
+PERSONAPRE: type=4 login=system.sysroot uid=0x0 init=0 id=541
+PERSONAPRE: type=4 login=system.sys101 uid=0xffffff9b init=0 id=551
+PERSONAPRE: type=4 login=system.sysnone uid=0xffffffff init=0 id=561
+PERSONAPRE: type=4 login=user.sys501 uid=0x1f5 init=0 id=571
+load_init_program: attempting to load /usr/appleinternal/sbin/launchd.development
+load_init_program: attempting to load /sbin/launchd
+shared_region: 0x5ee09cea4dc19d0b [1(launchd)] check_np(0x16ede0bb0) vm_shared_region_start_address() failed
+shared_region: 0x5ee09cea4dc19d0b [1(launchd)] check_np(0x16ede0140) vm_shared_region_start_address() failed
+CS4KTIME begin call=0 pid=1 comm=launchd vnode=0xfffffff50031d5b0 base=dyld_shared_cache_arm64 limit=0x5c000
+CS4KTIME end call=0 pid=1 comm=launchd base=dyld_shared_cache_arm64 limit=0x5c000 bytes=376832 elapsed_ms=18 read_ms=7 hash_ms=9 error=0
+CS4KTIME begin call=1 pid=1 comm=launchd vnode=0xfffffff50031d4c0 base=dyld_shared_cache_arm64.01 limit=0x6d1c000
+CAPTURE diag: begin=1 task=1 publish=1
+GPUHO t=3 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=4 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=5 offers=0 completions=0 failures=0 abandoned=0
+DISPLAY: IOSurfaceRoot 0xfffffff419d94e00 newUserClient=0 client=0xfffffff419b245d0
+PROC[0] launchd p1 n1 r1 w0 b0 t1 s4/37 W0 C0 U1012c6aa0 +ffffffff
+PROC[9] kernel_task p0 n76 r9 w67 b0 t1 s9/91 Wfffffff007b77380 Cfffffff0073e0d94 U0 +ffffffff
+GPUHO t=6 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=7 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=8 offers=0 completions=0 failures=0 abandoned=0
+CS4KTIME end call=1 pid=1 comm=launchd base=dyld_shared_cache_arm64.01 limit=0x6d1c000 bytes=114409472 elapsed_ms=5661 read_ms=2332 hash_ms=3327 error=0
+CS4KTIME begin call=2 pid=1 comm=launchd vnode=0xfffffff50031d3d0 base=dyld_shared_cache_arm64.02 limit=0x14000
+CS4KTIME end call=2 pid=1 comm=launchd base=dyld_shared_cache_arm64.02 limit=0x14000 bytes=81920 elapsed_ms=4 read_ms=1 hash_ms=2 error=0
+CS4KTIME begin call=3 pid=1 comm=launchd vnode=0xfffffff50031d2e0 base=dyld_shared_cache_arm64.03 limit=0x6e30000
+s6sy791: the event could not be read
+GPUHO t=9 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=10 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=11 offers=0 completions=0 failures=0 abandoned=0
+BP:00: UniXNU boot diagnostics - live XNU - native 4K - no automatic reboot
+BP:01:time=14s idle=0s IRQ=10429 monitor=14 lost=14 root=1 procs=1 free=964851
+BP:02:UFS requests=1750 verified4K=39758 failures=0 integrity=0 published=2
+BP:03:TCR=22a51a251a TTBR0=106a20000 TTBR1=106a21000 SCTLR=3454593d
+BP:04:last IRQ PC=fffffff007461d60 PSR=60400304 SP=fffffffa8ff0fe60 (sample, not a fault diagnosis)
+BP:05:stage: pid=0  PE_lockdown_iokit
+BP:06:  1s pid=0  dtrace_early_init
+BP:07:  1s pid=0  trust_cache_init
+BP:08:  1s pid=0  OSKextRemoveKextBootstrap
+BP:09:  1s pid=0  machine_lockdown
+BP:10:  1s pid=0  kernel_do_post - done
+BP:11:  1s pid=0  PE_lockdown_iokit
+BP:12:PC 7s p0 idle #0 fffffff007461d60/60400304 | 8s p0 idle #0 fffffff007452394/60400304
+BP:13:PC 9s p0 idle #0 fffffff00745239c/60400304 | 10s p0 idle #0 fffffff00745239c/60400304
+BP:14:PC 11s p0 idle #0 fffffff007461d60/60400304 | 12s p1 launchd fffffff007a3a4cc/20400204
+BP:15:PC 13s p0 idle #5 fffffff007461d60/60400304 | 14s p0 idle #5 fffffff007461d60/60400304
+BP:16: Process exits: total=2 nonzero-status-or-reason=0 dropped=0; FAIL rows persist across normal exits
+BP:20:p1 init status=0 sig=0 exit=0 ns=0 sub=0
+BP:21:p1 init status=0 sig=0 exit=0 ns=0 sub=0
+BP:24:launchd p1 n1 r1 w0 b0 t1 s4/37 W0 C0 U1012c6aa0 +ffffffff
+BP:25:backboardd: absent from this process pass
+BP:26:SpringBoard: absent from this process pass
+BP:27:PreBoard: absent from this process pass
+BP:28:runningboardd: absent from this process pass
+BP:29:lsd: absent from this process pass
+BP:30:GIC stride=20000 last redistributor read: offset=80000 typer.lo=421
+BP:31:DISPLAY stage=0 PM=0 calls=0 callbacks=0 guard=0 owned=0
+BP:32:SWAP calls=0 accepted=0 reason=0 COPY calls=0 status=00000000 bytes=0 retired=0
+BP:33:HANDOFF calls=0 reason=0 attempts=0 (0=OK 1=IRQ 2=masked 3=writer timeout)
+BP:34:CLIENT calls=0 pid=0 type=0 status=00000000 class=
+BP:35:MEM totalMiB=4096 free4K=964851 active=66 inactive=8663 wired=72057 speculative=1451
+BP:36:RAMDISK sparse=1 capacityMiB=8192 residentKiB=1228; free min/reserved/target=1500/128/2000
+BP:37:CPU IRQ phase=0 id=1023 quiesce=0 halt=0; phase 0=exit 2=clock 4=IPI 6=EOI; sleep-disabled=1
+BP:38:SMP req=1 run=7 cond=1 boot=0 | c1=step7 c2=step7 c3=step7 c4=step7 c5=step7 c6=step7 c7=step7
+BP:39:containermanagerd: absent from this process pass
+BP:40:CLK cntfrq=19200000 dt-timebase=19200000 dt-converted=14035ms cntfrq-converted=14035ms (equal if the timebase is right)
+BP:41:PROC pass10 seen2 worker2 attempt10 busy0 age0s; trace phase0 index0; EXIT 2 nonzero0 crashsig0 drop0
+BP:42:TIMER vct=186f55b7f cval=186f6a97f ctl=1 DAIF=200 (read-only monitor sample)
+BP:43:OBS pulse-worker=2 anchor=0 bind=5 result=0 depth=32 base=fffffffa7ad53000 (0=bound 1=invalid 2=UI owned)
+BP:44:GOP actual mapping virtual=0 physical=0 bytes=0
+BP:45:CMD n=3650 type=01 op=28 lun=00 ocs=00 rsp=21000000 scsi=0000 power=33
+BP:46:UFS TIME verify=2497 ms read=243 ms verified=39758 blocks (155 MiB) requests=1750
+GPUHO t=12 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=13 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=14 offers=0 completions=0 failures=0 abandoned=0
+CS4KTIME end call=3 pid=1 comm=launchd base=dyld_shared_cache_arm64.03 limit=0x6e30000 bytes=115539968 elapsed_ms=5968 read_ms=2457 hash_ms=3509 error=0
+CS4KTIME begin call=4 pid=1 comm=launchd vnode=0xfffffff500325d30 base=dyld_shared_cache_arm64.04 limit=0x28000
+CS4KTIME end call=4 pid=1 comm=launchd base=dyld_shared_cache_arm64.04 limit=0x28000 bytes=163840 elapsed_ms=9 read_ms=3 hash_ms=5 error=0
+CS4KTIME begin call=5 pid=1 comm=launchd vnode=0xfffffff5003176a0 base=dyld_shared_cache_arm64.05 limit=0x6d04000
+GPUHO t=15 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=16 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=17 offers=0 completions=0 failures=0 abandoned=0
+DISPLAY: chronod job on the Data volume: 30
+DISPLAY: chronod override written: 0
+MIG16 readback err=0 resid=1 exact=1
+DISPLAY: setup-skip containers made=1 present=7 failed=0 prefs=0/0/0
+DISPLAY: re-run the Setup skip on the mounted Data volume: 0
+GPUHO t=18 offers=0 completions=0 failures=0 abandoned=0
+RAM_WATCHDOG state polls=21 beats=0 enabled=1 deadline=426bdc5f8
+GPUHO t=19 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=20 offers=0 completions=0 failures=0 abandoned=0
+CS4KTIME end call=5 pid=1 comm=launchd base=dyld_shared_cache_arm64.05 limit=0x6d04000 bytes=114311168 elapsed_ms=6066 read_ms=2489 hash_ms=3575 error=0
+CS4KTIME begin call=6 pid=1 comm=launchd vnode=0xfffffff5003175b0 base=dyld_shared_cache_arm64.06 limit=0x58000
+CS4KTIME end call=6 pid=1 comm=launchd base=dyld_shared_cache_arm64.06 limit=0x58000 bytes=360448 elapsed_ms=17 read_ms=7 hash_ms=9 error=0
+CS4KTIME begin call=7 pid=1 comm=launchd vnode=0xfffffff50031d1f0 base=dyld_shared_cache_arm64.07 limit=0x6dd8000
+GPUHO t=21 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=22 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=23 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=24 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=25 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=26 offers=0 completions=0 failures=0 abandoned=0
+CS4KTIME end call=7 pid=1 comm=launchd base=dyld_shared_cache_arm64.07 limit=0x6dd8000 bytes=115179520 elapsed_ms=5271 read_ms=2183 hash_ms=3086 error=0
+CS4KTIME begin call=8 pid=1 comm=launchd vnode=0xfffffff50031d100 base=dyld_shared_cache_arm64.08 limit=0x40000
+CS4KTIME end call=8 pid=1 comm=launchd base=dyld_shared_cache_arm64.08 limit=0x40000 bytes=262144 elapsed_ms=12 read_ms=4 hash_ms=6 error=0
+CS4KTIME begin call=9 pid=1 comm=launchd vnode=0xfffffff50031d010 base=dyld_shared_cache_arm64.09 limit=0x6e2c000
+BP:00: UniXNU boot diagnostics - live XNU - native 4K - no automatic reboot
+BP:01:time=29s idle=0s IRQ=22046 monitor=29 lost=27 root=1 procs=1 free=963831
+BP:02:UFS requests=4395 verified4K=113818 failures=0 integrity=0 published=2
+BP:03:TCR=22a51a251a TTBR0=106a20000 TTBR1=106a21000 SCTLR=3454593d
+BP:04:last IRQ PC=fffffff007461d60 PSR=60400304 SP=fffffffa8febfe60 (sample, not a fault diagnosis)
+BP:05:stage: pid=0  PE_lockdown_iokit
+BP:06:  1s pid=0  dtrace_early_init
+BP:07:  1s pid=0  trust_cache_init
+BP:08:  1s pid=0  OSKextRemoveKextBootstrap
+BP:09:  1s pid=0  machine_lockdown
+BP:10:  1s pid=0  kernel_do_post - done
+BP:11:  1s pid=0  PE_lockdown_iokit
+BP:12:PC 22s p0 idle #0 fffffff007461d60/60400304 | 23s p0 idle #0 fffffff00745239c/60400304
+BP:13:PC 24s p1 launchd fffffff007a3a798/80400204 | 25s p1 launchd fffffff007a3a4cc/20400204
+BP:14:PC 26s p0 idle #0 fffffff00745239c/60400304 | 27s p1 launchd fffffff007a3a5f4/80400204
+BP:15:PC 28s p1 launchd fffffff007a3a724/80400204 | 29s p1 launchd fffffff007a3a4ec/20400204
+BP:16: Process exits: total=2 nonzero-status-or-reason=0 dropped=0; FAIL rows persist across normal exits
+BP:20:p1 init status=0 sig=0 exit=0 ns=0 sub=0
+BP:21:p1 init status=0 sig=0 exit=0 ns=0 sub=0
+BP:24:launchd p1 n1 r1 w0 b0 t1 s4/37 W0 C0 U1012c6aa0 +ffffffff
+BP:25:backboardd: absent from this process pass
+BP:26:SpringBoard: absent from this process pass
+BP:27:PreBoard: absent from this process pass
+BP:28:runningboardd: absent from this process pass
+BP:29:lsd: absent from this process pass
+BP:30:GIC stride=20000 last redistributor read: offset=80000 typer.lo=421
+BP:31:DISPLAY stage=0 PM=0 calls=0 callbacks=0 guard=0 owned=0
+BP:32:SWAP calls=0 accepted=0 reason=0 COPY calls=0 status=00000000 bytes=0 retired=0
+BP:33:HANDOFF calls=0 reason=0 attempts=0 (0=OK 1=IRQ 2=masked 3=writer timeout)
+BP:34:CLIENT calls=0 pid=0 type=0 status=00000000 class=
+BP:35:MEM totalMiB=4096 free4K=963831 active=74 inactive=8672 wired=72960 speculative=1698
+BP:36:RAMDISK sparse=1 capacityMiB=8192 residentKiB=1228; free min/reserved/target=1500/128/2000
+BP:37:CPU IRQ phase=0 id=1023 quiesce=0 halt=0; phase 0=exit 2=clock 4=IPI 6=EOI; sleep-disabled=1
+BP:38:SMP req=1 run=7 cond=1 boot=0 | c1=step7 c2=step7 c3=step7 c4=step7 c5=step7 c6=step7 c7=step7
+BP:39:containermanagerd: absent from this process pass
+BP:40:CLK cntfrq=19200000 dt-timebase=19200000 dt-converted=29081ms cntfrq-converted=29081ms (equal if the timebase is right)
+BP:41:PROC pass26 seen2 worker2 attempt26 busy0 age0s; trace phase0 index0; EXIT 2 nonzero0 crashsig0 drop0
+BP:42:TIMER vct=1982d42f3 cval=1982d4aff ctl=1 DAIF=200 (read-only monitor sample)
+BP:43:OBS pulse-worker=2 anchor=0 bind=5 result=0 depth=32 base=fffffffa7ad53000 (0=bound 1=invalid 2=UI owned)
+BP:44:GOP actual mapping virtual=0 physical=0 bytes=0
+BP:45:CMD n=6894 type=01 op=28 lun=00 ocs=00 rsp=21000000 scsi=0000 power=33
+BP:46:UFS TIME verify=7088 ms read=650 ms verified=113818 blocks (444 MiB) requests=4395
+GPUHO t=27 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=28 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=29 offers=0 completions=0 failures=0 abandoned=0
+PROC[9] kernel_task p0 n77 r9 w68 b0 t1 s9/91 Wfffffff007b77380 Cfffffff0073e0d94 U0 +ffffffff
+GOP20: VS heartbeat n=1 tick=3600 polls=3600 sends=0 head=0 timer=0xfffffff33378bd60 armed=1
+GPUHO t=30 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=31 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=32 offers=0 completions=0 failures=0 abandoned=0
+CS4KTIME end call=9 pid=1 comm=launchd base=dyld_shared_cache_arm64.09 limit=0x6e2c000 bytes=115523584 elapsed_ms=6123 read_ms=2513 hash_ms=3607 error=0
+CS4KTIME begin call=10 pid=1 comm=launchd vnode=0xfffffff50031d6a0 base=dyld_shared_cache_arm64.10 limit=0x60000
+CS4KTIME end call=10 pid=1 comm=launchd base=dyld_shared_cache_arm64.10 limit=0x60000 bytes=393216 elapsed_ms=22 read_ms=8 hash_ms=12 error=0
+CS4KTIME begin call=11 pid=1 comm=launchd vnode=0xfffffff5003174c0 base=dyld_shared_cache_arm64.11 limit=0x6e3c000
+GPUHO t=33 offers=0 completions=0 failures=0 abandoned=0
+PROC[9] kernel_task p0 n77 r10 w67 b0 t1 s9/91 Wfffffff007b77380 Cfffffff0073e0d94 U0 +ffffffff
+GPUHO t=34 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=35 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=36 offers=0 completions=0 failures=0 abandoned=0
+CS4KTIME end call=11 pid=1 comm=launchd base=dyld_shared_cache_arm64.11 limit=0x6e3c000 bytes=115589120 elapsed_ms=5473 read_ms=2265 hash_ms=3206 error=0
+CS4KTIME begin call=12 pid=1 comm=launchd vnode=0xfffffff50031df10 base=dyld_shared_cache_arm64.12 limit=0x5c000
+CS4KTIME end call=12 pid=1 comm=launchd base=dyld_shared_cache_arm64.12 limit=0x5c000 bytes=376832 elapsed_ms=21 read_ms=8 hash_ms=11 error=0
+CS4KTIME begin call=13 pid=1 comm=launchd vnode=0xfffffff5003173d0 base=dyld_shared_cache_arm64.13 limit=0x66c4000
+GPUHO t=37 offers=0 completions=0 failures=0 abandoned=0
+PROC[0] launchd p1 n1 r1 w0 b0 t1 s4/37 W0 C0 U1012c6aa0 +ffffffff
+PROC[9] kernel_task p0 n77 r9 w68 b0 t1 s9/91 Wfffffff007b77380 Cfffffff0073e0d94 U0 +ffffffff
+GPUHO t=38 offers=0 completions=0 failures=0 abandoned=0
+RAM_WATCHDOG state polls=41 beats=0 enabled=1 deadline=426bdc5f8
+GPUHO t=39 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=40 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=41 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=42 offers=0 completions=0 failures=0 abandoned=0
+BP:00: UniXNU boot diagnostics - live XNU - native 4K - no automatic reboot
+BP:01:time=44s idle=0s IRQ=33654 monitor=44 lost=45 root=1 procs=1 free=962474
+BP:02:UFS requests=7058 verified4K=188898 failures=0 integrity=0 published=2
+BP:03:TCR=22a51a251a TTBR0=106a20000 TTBR1=106a21000 SCTLR=3454593d
+BP:04:last IRQ PC=fffffff007452394 PSR=60400304 SP=fffffffa8febfea0 (sample, not a fault diagnosis)
+BP:05:stage: pid=0  PE_lockdown_iokit
+BP:06:  1s pid=0  dtrace_early_init
+BP:07:  1s pid=0  trust_cache_init
+BP:08:  1s pid=0  OSKextRemoveKextBootstrap
+BP:09:  1s pid=0  machine_lockdown
+BP:10:  1s pid=0  kernel_do_post - done
+BP:11:  1s pid=0  PE_lockdown_iokit
+BP:12:PC 37s p1 launchd fffffff007a3a5f4/80400204 | 38s p0 idle #6 fffffff007452390/60400304
+BP:13:PC 39s p0 idle #0 fffffff007461d60/60400304 | 40s p0 idle #0 fffffff007452394/60400304
+BP:14:PC 41s p0 idle #0 fffffff007461d60/60400304 | 42s p0 idle #0 fffffff007461d60/60400304
+BP:15:PC 43s p0 idle #6 fffffff007452390/60400304 | 44s p0 idle #4 fffffff007461d60/60400304
+BP:16: Process exits: total=2 nonzero-status-or-reason=0 dropped=0; FAIL rows persist across normal exits
+BP:20:p1 init status=0 sig=0 exit=0 ns=0 sub=0
+BP:21:p1 init status=0 sig=0 exit=0 ns=0 sub=0
+BP:24:launchd p1 n1 r1 w0 b0 t1 s4/37 W0 C0 U1012c6aa0 +ffffffff
+BP:25:backboardd: absent from this process pass
+BP:26:SpringBoard: absent from this process pass
+BP:27:PreBoard: absent from this process pass
+BP:28:runningboardd: absent from this process pass
+BP:29:lsd: absent from this process pass
+BP:30:GIC stride=20000 last redistributor read: offset=80000 typer.lo=421
+BP:31:DISPLAY stage=0 PM=0 calls=0 callbacks=0 guard=0 owned=0
+BP:32:SWAP calls=0 accepted=0 reason=0 COPY calls=0 status=00000000 bytes=0 retired=0
+BP:33:HANDOFF calls=0 reason=0 attempts=0 (0=OK 1=IRQ 2=masked 3=writer timeout)
+BP:34:CLIENT calls=0 pid=0 type=0 status=00000000 class=
+BP:35:MEM totalMiB=4096 free4K=962474 active=86 inactive=8684 wired=74025 speculative=2120
+BP:36:RAMDISK sparse=1 capacityMiB=8192 residentKiB=1228; free min/reserved/target=1500/128/2000
+BP:37:CPU IRQ phase=0 id=1023 quiesce=0 halt=0; phase 0=exit 2=clock 4=IPI 6=EOI; sleep-disabled=1
+BP:38:SMP req=1 run=7 cond=1 boot=0 | c1=step7 c2=step7 c3=step7 c4=step7 c5=step7 c6=step7 c7=step7
+BP:39:containermanagerd: absent from this process pass
+BP:40:CLK cntfrq=19200000 dt-timebase=19200000 dt-converted=44126ms cntfrq-converted=44126ms (equal if the timebase is right)
+BP:41:PROC pass40 seen2 worker2 attempt40 busy0 age0s; trace phase0 index0; EXIT 2 nonzero0 crashsig0 drop0
+BP:42:TIMER vct=1a9651c2f cval=1a966d955 ctl=1 DAIF=200 (read-only monitor sample)
+BP:43:OBS pulse-worker=2 anchor=0 bind=5 result=0 depth=32 base=fffffffa7ad53000 (0=bound 1=invalid 2=UI owned)
+BP:44:GOP actual mapping virtual=0 physical=0 bytes=0
+BP:45:CMD n=10150 type=01 op=28 lun=00 ocs=00 rsp=21000000 scsi=0000 power=33
+BP:46:UFS TIME verify=11671 ms read=1057 ms verified=188898 blocks (737 MiB) requests=7058
+CS4KTIME end call=13 pid=1 comm=launchd base=dyld_shared_cache_arm64.13 limit=0x66c4000 bytes=107757568 elapsed_ms=5170 read_ms=2132 hash_ms=3036 error=0
+CS4KTIME begin call=14 pid=1 comm=launchd vnode=0xfffffff5003172e0 base=dyld_shared_cache_arm64.14 limit=0x60000
+CS4KTIME end call=14 pid=1 comm=launchd base=dyld_shared_cache_arm64.14 limit=0x60000 bytes=393216 elapsed_ms=19 read_ms=7 hash_ms=10 error=0
+CS4KTIME begin call=15 pid=1 comm=launchd vnode=0xfffffff50031f6a0 base=dyld_shared_cache_arm64.15 limit=0x6d8c000
+GPUHO t=43 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=44 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=45 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=46 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=47 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=48 offers=0 completions=0 failures=0 abandoned=0
+CS4KTIME end call=15 pid=1 comm=launchd base=dyld_shared_cache_arm64.15 limit=0x6d8c000 bytes=114868224 elapsed_ms=5175 read_ms=2144 hash_ms=3029 error=0
+CS4KTIME begin call=16 pid=1 comm=launchd vnode=0xfffffff50031f4c0 base=dyld_shared_cache_arm64.16 limit=0x6c000
+CS4KTIME end call=16 pid=1 comm=launchd base=dyld_shared_cache_arm64.16 limit=0x6c000 bytes=442368 elapsed_ms=21 read_ms=8 hash_ms=11 error=0
+CS4KTIME begin call=17 pid=1 comm=launchd vnode=0xfffffff50031f5b0 base=dyld_shared_cache_arm64.17 limit=0x5cb8000
+GPUHO t=49 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=50 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=51 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=52 offers=0 completions=0 failures=0 abandoned=0
+CS4KTIME end call=17 pid=1 comm=launchd base=dyld_shared_cache_arm64.17 limit=0x5cb8000 bytes=97222656 elapsed_ms=5101 read_ms=2095 hash_ms=3004 error=0
+CS4KTIME begin call=18 pid=1 comm=launchd vnode=0xfffffff500325c40 base=dyld_shared_cache_arm64.18 limit=0x58000
+CS4KTIME end call=18 pid=1 comm=launchd base=dyld_shared_cache_arm64.18 limit=0x58000 bytes=360448 elapsed_ms=20 read_ms=7 hash_ms=11 error=0
+CS4KTIME begin call=19 pid=1 comm=launchd vnode=0xfffffff50031f3d0 base=dyld_shared_cache_arm64.19 limit=0x666c000
+GPUHO t=53 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=54 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=55 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=56 offers=0 completions=0 failures=0 abandoned=0
+BP:00: UniXNU boot diagnostics - live XNU - native 4K - no automatic reboot
+BP:01:time=59s idle=0s IRQ=45251 monitor=59 lost=62 root=1 procs=1 free=960434
+BP:02:UFS requests=9707 verified4K=263622 failures=0 integrity=0 published=2
+BP:03:TCR=22a51a251a TTBR0=106a20000 TTBR1=106a21000 SCTLR=3454593d
+BP:04:last IRQ PC=fffffff0074523a0 PSR=60400304 SP=fffffffa8fed7ea0 (sample, not a fault diagnosis)
+BP:05:stage: pid=0  PE_lockdown_iokit
+BP:06:  1s pid=0  dtrace_early_init
+BP:07:  1s pid=0  trust_cache_init
+BP:08:  1s pid=0  OSKextRemoveKextBootstrap
+BP:09:  1s pid=0  machine_lockdown
+BP:10:  1s pid=0  kernel_do_post - done
+BP:11:  1s pid=0  PE_lockdown_iokit
+BP:12:PC 52s p0 idle #6 fffffff007461d60/60400304 | 53s p0 idle #0 fffffff007461d60/60400304
+BP:13:PC 54s p0 idle #0 fffffff007461d60/60400304 | 55s p0 idle #0 fffffff007461d60/60400304
+BP:14:PC 56s p0 idle #0 fffffff00745239c/60400304 | 57s p0 idle #0 fffffff007461d60/60400304
+BP:15:PC 58s p0 idle #0 fffffff007461d60/60400304 | 59s p0 idle #0 fffffff00745239c/60400304
+BP:16: Process exits: total=2 nonzero-status-or-reason=0 dropped=0; FAIL rows persist across normal exits
+BP:20:p1 init status=0 sig=0 exit=0 ns=0 sub=0
+BP:21:p1 init status=0 sig=0 exit=0 ns=0 sub=0
+BP:24:launchd p1 n1 r1 w0 b0 t1 s4/37 W0 C0 U1012c6aa0 +ffffffff
+BP:25:backboardd: absent from this process pass
+BP:26:SpringBoard: absent from this process pass
+BP:27:PreBoard: absent from this process pass
+BP:28:runningboardd: absent from this process pass
+BP:29:lsd: absent from this process pass
+BP:30:GIC stride=20000 last redistributor read: offset=80000 typer.lo=421
+BP:31:DISPLAY stage=0 PM=0 calls=0 callbacks=0 guard=0 owned=0
+BP:32:SWAP calls=0 accepted=0 reason=0 COPY calls=0 status=00000000 bytes=0 retired=0
+BP:33:HANDOFF calls=0 reason=0 attempts=0 (0=OK 1=IRQ 2=masked 3=writer timeout)
+BP:34:CLIENT calls=0 pid=0 type=0 status=00000000 class=
+BP:35:MEM totalMiB=4096 free4K=960434 active=98 inactive=8696 wired=75125 speculative=2574
+BP:36:RAMDISK sparse=1 capacityMiB=8192 residentKiB=1228; free min/reserved/target=1500/128/2000
+BP:37:CPU IRQ phase=0 id=1023 quiesce=0 halt=0; phase 0=exit 2=clock 4=IPI 6=EOI; sleep-disabled=1
+BP:38:SMP req=1 run=7 cond=1 boot=0 | c1=step7 c2=step7 c3=step7 c4=step7 c5=step7 c6=step7 c7=step7
+BP:39:containermanagerd: absent from this process pass
+BP:40:CLK cntfrq=19200000 dt-timebase=19200000 dt-converted=59170ms cntfrq-converted=59170ms (equal if the timebase is right)
+BP:41:PROC pass56 seen2 worker2 attempt56 busy0 age0s; trace phase0 index0; EXIT 2 nonzero0 crashsig0 drop0
+BP:42:TIMER vct=1ba9c84d4 cval=1ba9d4f2f ctl=1 DAIF=200 (read-only monitor sample)
+BP:43:OBS pulse-worker=2 anchor=0 bind=5 result=0 depth=32 base=fffffffa7ad53000 (0=bound 1=invalid 2=UI owned)
+BP:44:GOP actual mapping virtual=0 physical=0 bytes=0
+BP:45:CMD n=13393 type=01 op=28 lun=00 ocs=00 rsp=21000000 scsi=0000 power=33
+BP:46:UFS TIME verify=16262 ms read=1465 ms verified=263643 blocks (1029 MiB) requests=9708
+GPUHO t=57 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=58 offers=0 completions=0 failures=0 abandoned=0
+CS4KTIME end call=19 pid=1 comm=launchd base=dyld_shared_cache_arm64.19 limit=0x666c000 bytes=107397120 elapsed_ms=5564 read_ms=2289 hash_ms=3273 error=0
+CS4KTIME begin call=20 pid=1 comm=launchd vnode=0xfffffff50031fd30 base=dyld_shared_cache_arm64.20 limit=0x3c000
+CS4KTIME end call=20 pid=1 comm=launchd base=dyld_shared_cache_arm64.20 limit=0x3c000 bytes=245760 elapsed_ms=11 read_ms=4 hash_ms=6 error=0
+CS4KTIME begin call=21 pid=1 comm=launchd vnode=0xfffffff50031fc40 base=dyld_shared_cache_arm64.21 limit=0x6d94000
+GPUHO t=59 offers=0 completions=0 failures=0 abandoned=0
+GOP20: VS heartbeat n=2 tick=7200 polls=7200 sends=0 head=0 timer=0xfffffff33378bd60 armed=1
+GPUHO t=60 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=61 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=62 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=63 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=64 offers=0 completions=0 failures=0 abandoned=0
+CS4KTIME end call=21 pid=1 comm=launchd base=dyld_shared_cache_arm64.21 limit=0x6d94000 bytes=114900992 elapsed_ms=6087 read_ms=2501 hash_ms=3584 error=0
+CS4KTIME begin call=22 pid=1 comm=launchd vnode=0xfffffff50031fb50 base=dyld_shared_cache_arm64.22 limit=0x68000
+CS4KTIME end call=22 pid=1 comm=launchd base=dyld_shared_cache_arm64.22 limit=0x68000 bytes=425984 elapsed_ms=20 read_ms=7 hash_ms=11 error=0
+CS4KTIME begin call=23 pid=1 comm=launchd vnode=0xfffffff50031fa60 base=dyld_shared_cache_arm64.23 limit=0x6d78000
+GPUHO t=65 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=66 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=67 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=68 offers=0 completions=0 failures=0 abandoned=0
+s6sy791: so far 20 reports in 768 looks (1 bad), 0 finger positions, the last at 0, 0; interrupt line high; states 0/0/0/0, event ids 0/20
+GPUHO t=69 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=70 offers=0 completions=0 failures=0 abandoned=0
+CS4KTIME end call=23 pid=1 comm=launchd base=dyld_shared_cache_arm64.23 limit=0x6d78000 bytes=114786304 elapsed_ms=6078 read_ms=2494 hash_ms=3582 error=0
+CS4KTIME begin call=24 pid=1 comm=launchd vnode=0xfffffff50031f2e0 base=dyld_shared_cache_arm64.24 limit=0x78000
+CS4KTIME end call=24 pid=1 comm=launchd base=dyld_shared_cache_arm64.24 limit=0x78000 bytes=491520 elapsed_ms=23 read_ms=9 hash_ms=12 error=0
+CS4KTIME begin call=25 pid=1 comm=launchd vnode=0xfffffff50031f970 base=dyld_shared_cache_arm64.25 limit=0x4f94000
+GPUHO t=71 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=72 offers=0 completions=0 failures=0 abandoned=0
+BP:00: UniXNU boot diagnostics - live XNU - native 4K - no automatic reboot
+BP:01:time=74s idle=0s IRQ=56595 monitor=74 lost=84 root=1 procs=1 free=959024
+BP:02:UFS requests=12172 verified4K=333178 failures=0 integrity=0 published=2
+BP:03:TCR=22a51a251a TTBR0=106a20000 TTBR1=106a21000 SCTLR=3454593d
+BP:04:last IRQ PC=fffffff007452390 PSR=60400304 SP=fffffffa8ff0fea0 (sample, not a fault diagnosis)
+BP:05:stage: pid=0  PE_lockdown_iokit
+BP:06:  1s pid=0  dtrace_early_init
+BP:07:  1s pid=0  trust_cache_init
+BP:08:  1s pid=0  OSKextRemoveKextBootstrap
+BP:09:  1s pid=0  machine_lockdown
+BP:10:  1s pid=0  kernel_do_post - done
+BP:11:  1s pid=0  PE_lockdown_iokit
+BP:12:PC 67s p0 idle #0 fffffff007461d60/60400304 | 68s p0 idle #0 fffffff00745239c/60400304
+BP:13:PC 69s p0 idle #4 fffffff007452394/60400304 | 70s p0 idle #0 fffffff007461d60/60400304
+BP:14:PC 71s p0 idle #0 fffffff00745239c/60400304 | 72s p0 idle #4 fffffff007452394/60400304
+BP:15:PC 73s p0 idle #0 fffffff00745239c/60400304 | 74s p0 idle #0 fffffff007452394/60400304
+BP:16: Process exits: total=2 nonzero-status-or-reason=0 dropped=0; FAIL rows persist across normal exits
+BP:20:p1 init status=0 sig=0 exit=0 ns=0 sub=0
+BP:21:p1 init status=0 sig=0 exit=0 ns=0 sub=0
+BP:24:launchd p1 n1 r1 w0 b0 t1 s4/37 W0 C0 U1012c6aa0 +ffffffff
+BP:25:backboardd: absent from this process pass
+BP:26:SpringBoard: absent from this process pass
+BP:27:PreBoard: absent from this process pass
+BP:28:runningboardd: absent from this process pass
+BP:29:lsd: absent from this process pass
+BP:30:GIC stride=20000 last redistributor read: offset=80000 typer.lo=421
+BP:31:DISPLAY stage=0 PM=0 calls=0 callbacks=0 guard=0 owned=0
+BP:32:SWAP calls=0 accepted=0 reason=0 COPY calls=0 status=00000000 bytes=0 retired=0
+BP:33:HANDOFF calls=0 reason=0 attempts=0 (0=OK 1=IRQ 2=masked 3=writer timeout)
+BP:34:CLIENT calls=0 pid=0 type=0 status=00000000 class=
+BP:35:MEM totalMiB=4096 free4K=959024 active=110 inactive=8708 wired=76175 speculative=3016
+BP:36:RAMDISK sparse=1 capacityMiB=8192 residentKiB=1228; free min/reserved/target=1500/128/2000
+BP:37:CPU IRQ phase=0 id=1023 quiesce=0 halt=0; phase 0=exit 2=clock 4=IPI 6=EOI; sleep-disabled=1
+BP:38:SMP req=1 run=7 cond=1 boot=0 | c1=step7 c2=step7 c3=step7 c4=step7 c5=step7 c6=step7 c7=step7
+BP:39:containermanagerd: absent from this process pass
+BP:40:CLK cntfrq=19200000 dt-timebase=19200000 dt-converted=74215ms cntfrq-converted=74215ms (equal if the timebase is right)
+BP:41:PROC pass70 seen2 worker2 attempt70 busy0 age0s; trace phase0 index0; EXIT 2 nonzero0 crashsig0 drop0
+BP:42:TIMER vct=1cbd40289 cval=1cbd56ca1 ctl=1 DAIF=200 (read-only monitor sample)
+BP:43:OBS pulse-worker=2 anchor=0 bind=5 result=0 depth=32 base=fffffffa7ad53000 (0=bound 1=invalid 2=UI owned)
+BP:44:GOP actual mapping virtual=0 physical=0 bytes=0
+BP:45:CMD n=16401 type=01 op=28 lun=00 ocs=00 rsp=21000000 scsi=0000 power=33
+BP:46:UFS TIME verify=20846 ms read=1848 ms verified=333209 blocks (1301 MiB) requests=12173
+GPUHO t=73 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=74 offers=0 completions=0 failures=0 abandoned=0
+CS4KTIME end call=25 pid=1 comm=launchd base=dyld_shared_cache_arm64.25 limit=0x4f94000 bytes=83443712 elapsed_ms=3762 read_ms=1559 hash_ms=2201 error=0
+CS4KTIME begin call=26 pid=1 comm=launchd vnode=0xfffffff50031f1f0 base=dyld_shared_cache_arm64.26 limit=0x38000
+CS4KTIME end call=26 pid=1 comm=launchd base=dyld_shared_cache_arm64.26 limit=0x38000 bytes=229376 elapsed_ms=13 read_ms=4 hash_ms=7 error=0
+CS4KTIME begin call=27 pid=1 comm=launchd vnode=0xfffffff50031f100 base=dyld_shared_cache_arm64.27.dylddata limit=0xb214000
+GPUHO t=75 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=76 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=77 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=78 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=79 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=80 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=81 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=82 offers=0 completions=0 failures=0 abandoned=0
+CS4KTIME end call=27 pid=1 comm=launchd base=dyld_shared_cache_arm64.27.dylddata limit=0xb214000 bytes=186728448 elapsed_ms=8389 read_ms=3476 hash_ms=4911 error=0
+CS4KTIME begin call=28 pid=1 comm=launchd vnode=0xfffffff50031f880 base=dyld_shared_cache_arm64.28.dyldlinkedit limit=0x12f4000
+GPUHO t=83 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=84 offers=0 completions=0 failures=0 abandoned=0
+CS4KTIME end call=28 pid=1 comm=launchd base=dyld_shared_cache_arm64.28.dyldlinkedit limit=0x12f4000 bytes=19873792 elapsed_ms=768 read_ms=229 hash_ms=537 error=0
+CS4KTIME begin call=29 pid=1 comm=launchd vnode=0xfffffff50031f010 base=dyld_shared_cache_arm64.29 limit=0x6df8000
+GPUHO t=85 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=86 offers=0 completions=0 failures=0 abandoned=0
+BP:00: UniXNU boot diagnostics - live XNU - native 4K - no automatic reboot
+BP:01:time=89s idle=0s IRQ=68340 monitor=89 lost=106 root=1 procs=1 free=951540
+BP:02:UFS requests=14950 verified4K=411277 failures=0 integrity=0 published=2
+BP:03:TCR=22a51a251a TTBR0=106a20000 TTBR1=106a21000 SCTLR=3454593d
+BP:04:last IRQ PC=fffffff007452394 PSR=60400304 SP=fffffffa8ff4fea0 (sample, not a fault diagnosis)
+BP:05:stage: pid=0  PE_lockdown_iokit
+BP:06:  1s pid=0  dtrace_early_init
+BP:07:  1s pid=0  trust_cache_init
+BP:08:  1s pid=0  OSKextRemoveKextBootstrap
+BP:09:  1s pid=0  machine_lockdown
+BP:10:  1s pid=0  kernel_do_post - done
+BP:11:  1s pid=0  PE_lockdown_iokit
+BP:12:PC 82s p1 launchd fffffff007a3a4cc/20400204 | 83s p0 idle #5 fffffff007452394/60400304
+BP:13:PC 84s p0 idle #4 fffffff007461d60/60400304 | 85s p0 idle #0 fffffff007461d60/60400304
+BP:14:PC 86s p0 idle #0 fffffff007461d60/60400304 | 87s p0 idle #0 fffffff007461d60/60400304
+BP:15:PC 88s p0 idle #0 fffffff007461d60/60400304 | 89s p0 idle #0 fffffff007461d60/60400304
+BP:16: Process exits: total=2 nonzero-status-or-reason=0 dropped=0; FAIL rows persist across normal exits
+BP:20:p1 init status=0 sig=0 exit=0 ns=0 sub=0
+BP:21:p1 init status=0 sig=0 exit=0 ns=0 sub=0
+BP:24:launchd p1 n1 r1 w0 b0 t1 s4/37 W0 C0 U1012c6aa0 +ffffffff
+BP:25:backboardd: absent from this process pass
+BP:26:SpringBoard: absent from this process pass
+BP:27:PreBoard: absent from this process pass
+BP:28:runningboardd: absent from this process pass
+BP:29:lsd: absent from this process pass
+BP:30:GIC stride=20000 last redistributor read: offset=80000 typer.lo=421
+BP:31:DISPLAY stage=0 PM=0 calls=0 callbacks=0 guard=0 owned=0
+BP:32:SWAP calls=0 accepted=0 reason=0 COPY calls=0 status=00000000 bytes=0 retired=0
+BP:33:HANDOFF calls=0 reason=0 attempts=0 (0=OK 1=IRQ 2=masked 3=writer timeout)
+BP:34:CLIENT calls=0 pid=0 type=0 status=00000000 class=
+BP:35:MEM totalMiB=4096 free4K=951540 active=118 inactive=10139 wired=77333 speculative=8090
+BP:36:RAMDISK sparse=1 capacityMiB=8192 residentKiB=1228; free min/reserved/target=1500/128/2000
+BP:37:CPU IRQ phase=0 id=1023 quiesce=0 halt=0; phase 0=exit 2=clock 4=IPI 6=EOI; sleep-disabled=1
+BP:38:SMP req=1 run=7 cond=1 boot=0 | c1=step7 c2=step7 c3=step7 c4=step7 c5=step7 c6=step7 c7=step7
+BP:39:containermanagerd: absent from this process pass
+BP:40:CLK cntfrq=19200000 dt-timebase=19200000 dt-converted=89258ms cntfrq-converted=89258ms (equal if the timebase is right)
+BP:41:PROC pass86 seen2 worker2 attempt86 busy0 age0s; trace phase0 index0; EXIT 2 nonzero0 crashsig0 drop0
+BP:42:TIMER vct=1dd0b6b75 cval=1dd0def59 ctl=1 DAIF=200 (read-only monitor sample)
+BP:43:OBS pulse-worker=2 anchor=0 bind=5 result=0 depth=32 base=fffffffa7ad53000 (0=bound 1=invalid 2=UI owned)
+BP:44:GOP actual mapping virtual=0 physical=0 bytes=0
+BP:45:CMD n=19789 type=01 op=28 lun=00 ocs=00 rsp=21000000 scsi=0000 power=33
+BP:46:UFS TIME verify=25271 ms read=2269 ms verified=411277 blocks (1606 MiB) requests=14950
+GPUHO t=87 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=88 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=89 offers=0 completions=0 failures=0 abandoned=0
+GOP20: VS heartbeat n=3 tick=10800 polls=10800 sends=0 head=0 timer=0xfffffff33378bd60 armed=1
+GPUHO t=90 offers=0 completions=0 failures=0 abandoned=0
+CS4KTIME end call=29 pid=1 comm=launchd base=dyld_shared_cache_arm64.29 limit=0x6df8000 bytes=115310592 elapsed_ms=5983 read_ms=2460 hash_ms=3521 error=0
+CS4KTIME begin call=30 pid=1 comm=launchd vnode=0xfffffff5003171f0 base=dyld_shared_cache_arm64.30 limit=0x78000
+CS4KTIME end call=30 pid=1 comm=launchd base=dyld_shared_cache_arm64.30 limit=0x78000 bytes=491520 elapsed_ms=24 read_ms=10 hash_ms=12 error=0
+CS4KTIME begin call=31 pid=1 comm=launchd vnode=0xfffffff5003286a0 base=dyld_shared_cache_arm64.31 limit=0x62ac000
+GPUHO t=91 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=92 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=93 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=94 offers=0 completions=0 failures=0 abandoned=0
+CS4KTIME end call=31 pid=1 comm=launchd base=dyld_shared_cache_arm64.31 limit=0x62ac000 bytes=103464960 elapsed_ms=5482 read_ms=2253 hash_ms=3227 error=0
+CS4KTIME begin call=32 pid=1 comm=launchd vnode=0xfffffff500328e20 base=dyld_shared_cache_arm64.32 limit=0x88000
+CS4KTIME end call=32 pid=1 comm=launchd base=dyld_shared_cache_arm64.32 limit=0x88000 bytes=557056 elapsed_ms=30 read_ms=12 hash_ms=17 error=0
+CS4KTIME begin call=33 pid=1 comm=launchd vnode=0xfffffff5003285b0 base=dyld_shared_cache_arm64.33 limit=0x6e34000
+GPUHO t=95 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=96 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=97 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=98 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=99 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=100 offers=0 completions=0 failures=0 abandoned=0
+CS4KTIME end call=33 pid=1 comm=launchd base=dyld_shared_cache_arm64.33 limit=0x6e34000 bytes=115556352 elapsed_ms=6131 read_ms=2515 hash_ms=3614 error=0
+CS4KTIME begin call=34 pid=1 comm=launchd vnode=0xfffffff500325b50 base=dyld_shared_cache_arm64.34 limit=0x98000
+CS4KTIME end call=34 pid=1 comm=launchd base=dyld_shared_cache_arm64.34 limit=0x98000 bytes=622592 elapsed_ms=34 read_ms=13 hash_ms=19 error=0
+CS4KTIME begin call=35 pid=1 comm=launchd vnode=0xfffffff50031ff10 base=dyld_shared_cache_arm64.35 limit=0x6e30000
+GPUHO t=101 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=102 offers=0 completions=0 failures=0 abandoned=0
+BP:00: UniXNU boot diagnostics - live XNU - native 4K - no automatic reboot
+BP:01:time=104s idle=0s IRQ=79678 monitor=104 lost=124 root=1 procs=1 free=950210
+BP:02:UFS requests=17410 verified4K=480802 failures=0 integrity=0 published=2
+BP:03:TCR=22a51a251a TTBR0=106a20000 TTBR1=106a21000 SCTLR=3454593d
+BP:04:last IRQ PC=fffffff007461d60 PSR=60400304 SP=fffffffa8feafe60 (sample, not a fault diagnosis)
+BP:05:stage: pid=0  PE_lockdown_iokit
+BP:06:  1s pid=0  dtrace_early_init
+BP:07:  1s pid=0  trust_cache_init
+BP:08:  1s pid=0  OSKextRemoveKextBootstrap
+BP:09:  1s pid=0  machine_lockdown
+BP:10:  1s pid=0  kernel_do_post - done
+BP:11:  1s pid=0  PE_lockdown_iokit
+BP:12:PC 97s p0 idle #0 fffffff007461d60/60400304 | 98s p0 idle #0 fffffff007461d60/60400304
+BP:13:PC 99s p0 idle #0 fffffff007461d60/60400304 | 100s p0 idle #0 fffffff007452394/60400304
+BP:14:PC 101s p0 idle #0 fffffff007461d60/60400304 | 102s p0 idle #0 fffffff007461d60/60400304
+BP:15:PC 103s p1 launchd fffffff007a3a798/80400204 | 104s p0 idle #7 fffffff007461d60/60400304
+BP:16: Process exits: total=2 nonzero-status-or-reason=0 dropped=0; FAIL rows persist across normal exits
+BP:20:p1 init status=0 sig=0 exit=0 ns=0 sub=0
+BP:21:p1 init status=0 sig=0 exit=0 ns=0 sub=0
+BP:24:launchd p1 n1 r1 w0 b0 t1 s4/37 W0 C0 U1012c6aa0 +ffffffff
+BP:25:backboardd: absent from this process pass
+BP:26:SpringBoard: absent from this process pass
+BP:27:PreBoard: absent from this process pass
+BP:28:runningboardd: absent from this process pass
+BP:29:lsd: absent from this process pass
+BP:30:GIC stride=20000 last redistributor read: offset=80000 typer.lo=421
+BP:31:DISPLAY stage=0 PM=0 calls=0 callbacks=0 guard=0 owned=0
+BP:32:SWAP calls=0 accepted=0 reason=0 COPY calls=0 status=00000000 bytes=0 retired=0
+BP:33:HANDOFF calls=0 reason=0 attempts=0 (0=OK 1=IRQ 2=masked 3=writer timeout)
+BP:34:CLIENT calls=0 pid=0 type=0 status=00000000 class=
+BP:35:MEM totalMiB=4096 free4K=950210 active=126 inactive=10147 wired=78123 speculative=8458
+BP:36:RAMDISK sparse=1 capacityMiB=8192 residentKiB=1228; free min/reserved/target=1500/128/2000
+BP:37:CPU IRQ phase=0 id=1023 quiesce=0 halt=0; phase 0=exit 2=clock 4=IPI 6=EOI; sleep-disabled=1
+BP:38:SMP req=1 run=7 cond=1 boot=0 | c1=step7 c2=step7 c3=step7 c4=step7 c5=step7 c6=step7 c7=step7
+BP:39:containermanagerd: absent from this process pass
+BP:40:CLK cntfrq=19200000 dt-timebase=19200000 dt-converted=104302ms cntfrq-converted=104302ms (equal if the timebase is righ
+BP:41:PROC pass100 seen2 worker2 attempt100 busy0 age0s; trace phase0 index0; EXIT 2 nonzero0 crashsig0 drop0
+BP:42:TIMER vct=1ee42a957 cval=1ee43d7ef ctl=1 DAIF=200 (read-only monitor sample)
+BP:43:OBS pulse-worker=2 anchor=0 bind=5 result=0 depth=32 base=fffffffa7ad53000 (0=bound 1=invalid 2=UI owned)
+BP:44:GOP actual mapping virtual=0 physical=0 bytes=0
+BP:45:CMD n=22794 type=01 op=28 lun=00 ocs=00 rsp=21000000 scsi=0000 power=33
+BP:46:UFS TIME verify=29860 ms read=2651 ms verified=480824 blocks (1878 MiB) requests=17410
+GPUHO t=103 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=104 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=105 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=106 offers=0 completions=0 failures=0 abandoned=0
+CS4KTIME end call=35 pid=1 comm=launchd base=dyld_shared_cache_arm64.35 limit=0x6e30000 bytes=115539968 elapsed_ms=5202 read_ms=2160 hash_ms=3040 error=0
+CS4KTIME begin call=36 pid=1 comm=launchd vnode=0xfffffff500328d30 base=dyld_shared_cache_arm64.36 limit=0x74000
+CS4KTIME end call=36 pid=1 comm=launchd base=dyld_shared_cache_arm64.36 limit=0x74000 bytes=475136 elapsed_ms=22 read_ms=9 hash_ms=12 error=0
+CS4KTIME begin call=37 pid=1 comm=launchd vnode=0xfffffff500328c40 base=dyld_shared_cache_arm64.37 limit=0x6d60000
+GPUHO t=107 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=108 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=109 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=110 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=111 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=112 offers=0 completions=0 failures=0 abandoned=0
+CS4KTIME end call=37 pid=1 comm=launchd base=dyld_shared_cache_arm64.37 limit=0x6d60000 bytes=114688000 elapsed_ms=5151 read_ms=2134 hash_ms=3015 error=0
+CS4KTIME begin call=38 pid=1 comm=launchd vnode=0xfffffff500328b50 base=dyld_shared_cache_arm64.38 limit=0x88000
+CS4KTIME end call=38 pid=1 comm=launchd base=dyld_shared_cache_arm64.38 limit=0x88000 bytes=557056 elapsed_ms=27 read_ms=11 hash_ms=14 error=0
+CS4KTIME begin call=39 pid=1 comm=launchd vnode=0xfffffff500328a60 base=dyld_shared_cache_arm64.39 limit=0x52bc000
+GPUHO t=113 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=114 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=115 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=116 offers=0 completions=0 failures=0 abandoned=0
+CS4KTIME end call=39 pid=1 comm=launchd base=dyld_shared_cache_arm64.39 limit=0x52bc000 bytes=86753280 elapsed_ms=4309 read_ms=1780 hash_ms=2526 error=0
+CS4KTIME begin call=40 pid=1 comm=launchd vnode=0xfffffff500328970 base=dyld_shared_cache_arm64.40 limit=0x84000
+CS4KTIME end call=40 pid=1 comm=launchd base=dyld_shared_cache_arm64.40 limit=0x84000 bytes=540672 elapsed_ms=25 read_ms=10 hash_ms=14 error=0
+CS4KTIME begin call=41 pid=1 comm=launchd vnode=0xfffffff500328880 base=dyld_shared_cache_arm64.41.dylddata limit=0x6198000
+BP:00: UniXNU boot diagnostics - live XNU - native 4K - no automatic reboot
+BP:01:time=119s idle=0s IRQ=91503 monitor=119 lost=142 root=1 procs=1 free=948621
+BP:02:UFS requests=20238 verified4K=560136 failures=0 integrity=0 published=2
+BP:03:TCR=22a51a251a TTBR0=106a20000 TTBR1=106a21000 SCTLR=3454593d
+BP:04:last IRQ PC=fffffff007461d60 PSR=60400304 SP=fffffffa8fec7e60 (sample, not a fault diagnosis)
+BP:05:stage: pid=0  PE_lockdown_iokit
+BP:06:  1s pid=0  dtrace_early_init
+BP:07:  1s pid=0  trust_cache_init
+BP:08:  1s pid=0  OSKextRemoveKextBootstrap
+BP:09:  1s pid=0  machine_lockdown
+BP:10:  1s pid=0  kernel_do_post - done
+BP:11:  1s pid=0  PE_lockdown_iokit
+BP:12:PC 112s p0 idle #0 fffffff00745239c/60400304 | 113s p0 idle #0 fffffff007452378/60400304
+BP:13:PC 114s p0 idle #0 fffffff007461d60/60400304 | 115s p0 idle #0 fffffff00745239c/60400304
+BP:14:PC 116s p0 idle #0 fffffff007461d60/60400304 | 117s p0 idle #7 fffffff007461d60/60400304
+BP:15:PC 118s p0 idle #0 fffffff007461d60/60400304 | 119s p0 idle #0 fffffff00745239c/60400304
+BP:16: Process exits: total=2 nonzero-status-or-reason=0 dropped=0; FAIL rows persist across normal exits
+BP:20:p1 init status=0 sig=0 exit=0 ns=0 sub=0
+BP:21:p1 init status=0 sig=0 exit=0 ns=0 sub=0
+BP:24:launchd p1 n1 r1 w0 b0 t1 s4/37 W0 C0 U1012c6aa0 +ffffffff
+BP:25:backboardd: absent from this process pass
+BP:26:SpringBoard: absent from this process pass
+BP:27:PreBoard: absent from this process pass
+BP:28:runningboardd: absent from this process pass
+BP:29:lsd: absent from this process pass
+BP:30:GIC stride=20000 last redistributor read: offset=80000 typer.lo=421
+BP:31:DISPLAY stage=0 PM=0 calls=0 callbacks=0 guard=0 owned=0
+BP:32:SWAP calls=0 accepted=0 reason=0 COPY calls=0 status=00000000 bytes=0 retired=0
+BP:33:HANDOFF calls=0 reason=0 attempts=0 (0=OK 1=IRQ 2=masked 3=writer timeout)
+BP:34:CLIENT calls=0 pid=0 type=0 status=00000000 class=
+BP:35:MEM totalMiB=4096 free4K=948621 active=138 inactive=10159 wired=79235 speculative=9024
+BP:36:RAMDISK sparse=1 capacityMiB=8192 residentKiB=1228; free min/reserved/target=1500/128/2000
+BP:37:CPU IRQ phase=0 id=1023 quiesce=0 halt=0; phase 0=exit 2=clock 4=IPI 6=EOI; sleep-disabled=1
+BP:38:SMP req=1 run=7 cond=1 boot=0 | c1=step7 c2=step7 c3=step7 c4=step7 c5=step7 c6=step7 c7=step7
+BP:39:containermanagerd: absent from this process pass
+BP:40:CLK cntfrq=19200000 dt-timebase=19200000 dt-converted=119347ms cntfrq-converted=119347ms (equal if the timebase is righ
+BP:41:PROC pass116 seen2 worker2 attempt116 busy0 age0s; trace phase0 index0; EXIT 2 nonzero0 crashsig0 drop0
+BP:42:TIMER vct=1ff7a903a cval=1ff7d1a10 ctl=1 DAIF=200 (read-only monitor sample)
+BP:43:OBS pulse-worker=2 anchor=0 bind=5 result=0 depth=32 base=fffffffa7ad53000 (0=bound 1=invalid 2=UI owned)
+BP:44:GOP actual mapping virtual=0 physical=0 bytes=0
+BP:45:CMD n=26240 type=01 op=28 lun=00 ocs=00 rsp=21000000 scsi=0000 power=33
+BP:46:UFS TIME verify=34438 ms read=3084 ms verified=560136 blocks (2188 MiB) requests=20238
+GPUHO t=117 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=118 offers=0 completions=0 failures=0 abandoned=0
+GOP20: VS heartbeat n=4 tick=14400 polls=14400 sends=0 head=0 timer=0xfffffff33378bd60 armed=1
+GPUHO t=119 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=120 offers=0 completions=0 failures=0 abandoned=0
+s6sy791: finger 0 at 490, 1786 (of 1440 x 3168): down
+HIDTOUCH: evdrv frame=1 found=1 opens=1 iface=0 ifound=0 manual=0 handling=1
+HIDTOUCH: dev kid[0]=IOHIDInterface
+HIDTOUCH: iface kids=0
+HIDTOUCH: iface has PrimaryUsagePage=0
+HIDTOUCH: iface has PrimaryUsage=0
+HIDTOUCH: iface has DeviceUsagePairs=0
+HIDTOUCH: iface has ReportDescriptor=0
+HIDTOUCH: iface has HIDDefaultBehavior=0
+HIDTOUCH: iface has Transport=0
+HIDTOUCH: report=1 fingers=1 r=0x0 f0=03 01 95 2b 28 48
+s6sy791: finger 0 at 490, 1786 (of 1440 x 3168): moved
+s6sy791: finger 0 at 490, 1786 (of 1440 x 3168): moved
+s6sy791: finger 0 at 490, 1786 (of 1440 x 3168): moved
+s6sy791: finger 0 at 490, 1786 (of 1440 x 3168): moved
+s6sy791: finger 0 at 490, 1786 (of 1440 x 3168): moved
+s6sy791: finger 0 at 490, 1786 (of 1440 x 3168): moved
+s6sy791: finger 0 at 490, 1786 (of 1440 x 3168): moved
+HIDTOUCH: report=2 fingers=1 r=0x0 f0=02 01 95 2b 28 48
+s6sy791: finger 0 at 421, 1764 (of 1440 x 3168): down
+HIDTOUCH: report=3 fingers=1 r=0x0 f0=03 01 72 25 45 47
+s6sy791: finger 0 at 421, 1764 (of 1440 x 3168): moved
+s6sy791: finger 0 at 421, 1764 (of 1440 x 3168): moved
+s6sy791: finger 0 at 421, 1764 (of 1440 x 3168): moved
+s6sy791: finger 0 at 421, 1764 (of 1440 x 3168): moved
+s6sy791: finger 0 at 421, 1764 (of 1440 x 3168): moved
+s6sy791: finger 0 at 421, 1764 (of 1440 x 3168): moved
+s6sy791: finger 0 at 421, 1764 (of 1440 x 3168): moved
+s6sy791: finger 0 at 421, 1764 (of 1440 x 3168): moved
+s6sy791: finger 0 at 421, 1764 (of 1440 x 3168): moved
+s6sy791: finger 0 at 421, 1764 (of 1440 x 3168): moved
+HIDTOUCH: report=4 fingers=1 r=0x0 f0=02 01 72 25 45 47
+s6sy791: finger 0 at 44, 2642 (of 1440 x 3168): down
+HIDTOUCH: report=5 fingers=1 r=0x0 f0=03 01 e9 03 be 6a
+HIDTOUCH: report=6 fingers=1 r=0x0 f0=02 01 e9 03 be 6a
+CS4KTIME end call=41 pid=1 comm=launchd base=dyld_shared_cache_arm64.41.dylddata limit=0x6198000 bytes=102334464 elapsed_ms=5429 read_ms=2227 hash_ms=3200 error=0
+GPUHO t=121 offers=0 completions=0 failures=0 abandoned=0
+PROC[0] launchd p1 n1 r1 w0 b0 t1 s4/46 W0 C0 U1012c6aa0 +ffffffff
+CS4KTIME begin call=42 pid=1 comm=launchd vnode=0xfffffff50031fe20 base=dyld_shared_cache_arm64.42.dyldlinkedit limit=0x13e00000
+GPUHO t=122 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=123 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=124 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=125 offers=0 completions=0 failures=0 abandoned=0
+PROC[0] launchd p1 n1 r1 w0 b0 t1 s4/37 W0 C0 U1012c6aa0 +ffffffff
+GPUHO t=126 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=127 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=128 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=129 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=130 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=131 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=132 offers=0 completions=0 failures=0 abandoned=0
+BP:00: LIVE: DEADLINE EXCEEDED - OS and diagnostic recording continue
+BP:01:time=134s idle=0s IRQ=101898 monitor=134 lost=149 root=1 procs=1 free=869130
+BP:02:UFS requests=21964 verified4K=603968 failures=0 integrity=0 published=2
+BP:03:TCR=22a51a251a TTBR0=106a20000 TTBR1=106a21000 SCTLR=3454593d
+BP:04:last IRQ PC=fffffff007452394 PSR=60400304 SP=fffffffa8ff4fea0 (sample, not a fault diagnosis)
+BP:05:stage: pid=0  PE_lockdown_iokit
+BP:06:  1s pid=0  dtrace_early_init
+BP:07:  1s pid=0  trust_cache_init
+BP:08:  1s pid=0  OSKextRemoveKextBootstrap
+BP:09:  1s pid=0  machine_lockdown
+BP:10:  1s pid=0  kernel_do_post - done
+BP:11:  1s pid=0  PE_lockdown_iokit
+BP:12:PC 127s p0 idle #0 fffffff0074523a0/60400304 | 128s p0 idle #4 fffffff007461d60/60400304
+BP:13:PC 129s p0 idle #4 fffffff007461d60/60400304 | 130s p0 idle #0 fffffff007461d60/60400304
+BP:14:PC 131s p0 idle #0 fffffff00745239c/60400304 | 132s p0 idle #6 fffffff007461d60/60400304
+BP:15:PC 133s p0 idle #6 fffffff007461d60/60400304 | 134s p0 idle #5 fffffff007461d60/60400304
+BP:16: Process exits: total=2 nonzero-status-or-reason=0 dropped=0; FAIL rows persist across normal exits
+BP:20:p1 init status=0 sig=0 exit=0 ns=0 sub=0
+BP:21:p1 init status=0 sig=0 exit=0 ns=0 sub=0
+BP:24:launchd p1 n1 r1 w0 b0 t1 s4/37 W0 C0 U1012c6aa0 +ffffffff
+BP:25:backboardd: absent from this process pass
+BP:26:SpringBoard: absent from this process pass
+BP:27:PreBoard: absent from this process pass
+BP:28:runningboardd: absent from this process pass
+BP:29:lsd: absent from this process pass
+BP:30:GIC stride=20000 last redistributor read: offset=80000 typer.lo=421
+BP:31:DISPLAY stage=0 PM=0 calls=0 callbacks=0 guard=0 owned=0
+BP:32:SWAP calls=0 accepted=0 reason=0 COPY calls=0 status=00000000 bytes=0 retired=0
+BP:33:HANDOFF calls=0 reason=0 attempts=0 (0=OK 1=IRQ 2=masked 3=writer timeout)
+BP:34:CLIENT calls=0 pid=0 type=0 status=00000000 class=
+BP:35:MEM totalMiB=4096 free4K=869130 active=146 inactive=26664 wired=80686 speculative=70081
+BP:36:RAMDISK sparse=1 capacityMiB=8192 residentKiB=1228; free min/reserved/target=1500/128/2000
+BP:37:CPU IRQ phase=0 id=1023 quiesce=0 halt=0; phase 0=exit 2=clock 4=IPI 6=EOI; sleep-disabled=1
+BP:38:SMP req=1 run=7 cond=1 boot=0 | c1=step7 c2=step7 c3=step7 c4=step7 c5=step7 c6=step7 c7=step7
+BP:39:containermanagerd: absent from this process pass
+BP:40:CLK cntfrq=19200000 dt-timebase=19200000 dt-converted=134392ms cntfrq-converted=134392ms (equal if the timebase is righ
+BP:41:PROC pass130 seen2 worker2 attempt130 busy0 age0s; trace phase0 index0; EXIT 2 nonzero0 crashsig0 drop0
+BP:42:TIMER vct=210b237cd cval=210b2d781 ctl=1 DAIF=200 (read-only monitor sample)
+BP:43:OBS pulse-worker=2 anchor=0 bind=5 result=0 depth=32 base=fffffffa7ad53000 (0=bound 1=invalid 2=UI owned)
+BP:44:GOP actual mapping virtual=0 physical=0 bytes=0
+BP:45:CMD n=28310 type=01 op=28 lun=00 ocs=00 rsp=21000000 scsi=0000 power=33
+BP:46:UFS TIME verify=37152 ms read=3334 ms verified=603995 blocks (2359 MiB) requests=21965
+GPUHO t=133 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=134 offers=0 completions=0 failures=0 abandoned=0
+CS4KTIME end call=42 pid=1 comm=launchd base=dyld_shared_cache_arm64.42.dyldlinkedit limit=0x13e00000 bytes=333447168 elapsed_ms=12862 read_ms=3711 hash_ms=9148 error=0
+SRMAP: setup called files=44 mappings=52
+com.apple.xpc.launchd|2026-11-27 08:44:59.387780 <Notice>: boot-mode set by sysctl: main
+com.apple.xpc.launchd|2026-11-27 08:44:59.398582 <Notice>: hello
+com.apple.xpc.launchd|2026-11-27 08:44:59.398875 <Notice>: Darwin Bootstrapper Version 7.0.0: Thu Feb  1 20:33:09 PST 2024; root:libxpc_executables-2462.140.4.702.1~1/launchd/RELEASE_ARM64
+com.apple.xpc.launchd|2026-11-27 08:44:59.399042 <Notice>: boot-args = native-ufs-root=1 pmgr=2 sheng-pmgr=2 smp=1 data-persist=2 -apfs_shared_datavolume persona-precreate=1 panic_on_crash_disabled=1 offline-mobile-graphics-load=1 offline-legacy-register=1 qcom-usb-debug=1 vsync=120 aks=1 sheng-aks=1 offline-key-events=1 sm8250-gpu-alioth=12 touchscreen=1 touch-hid=1 backlight=1 backlight-control=1 bl-dsi=1 native-vroot-cache=1 vm_compressor=2 kt_fixed_zones=120 armcpu-edge=1 boot-progress=2 debug=0x15e dk=0 offline-legacy-gop=1 offline-legacy-pm=1 offline-legacy-phase=4 offline-legacy-observe-only=1 fb-gpu=1 boot-ui-trace=1 gpu-addon=1 ram-system-watchdog=1
+MPR(array): enter pid=1 count=1 mem=0xfffffff419cffad0
+MPR(array): ok pid=1
+com.apple.xpc.launchd|2026-11-27 08:44:59.404964 (system) <Notice>: entering ondemand mode
+com.apple.xpc.launchd|2026-11-27 08:44:59.405259 (system) <Notice>: created
+explicit release-type-set not supported without a monitor
+skip attaching fsw to lo0 using legacy TX modelcom.apple.xpc.launchd|2026-11-27 08:44:59.406471 (fsck) <Notice>: Doing boot task
+failed to get filesystem info
+fsck: not booting main or diagnostic OS. Skipping fsck on OS container
+panic-on-crash disabled via boot-arg
+com.apple.xpc.launchd|2026-11-27 08:44:59.723261 (mount-phase-1) <Notice>: Doing boot task
+failed to get filesystem info
+failed to get filesystem info
+mount: data volume missing, but not required in env: 0
+DT_get_fstab_entries:11098: failed to get filesystem entry at: /filesystems/fstab
+ERROR: BindFS bindfs_mount: lookup of /private/preboot/C9D41F8B551254A744E7F8DC66CC3F8D9E136C046A75AD8FB11EAADD61F13B71C40FA110336CE3D20BB9F73583E02CB4/usr/standalone/firmware failed error: 2
+panic-on-crash disabled via boot-arg
+com.apple.xpc.launchd|2026-11-27 08:44:59.763016 (data-protection) <Notice>: Doing boot task
+GPUHO t=135 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=136 offers=0 completions=0 failures=0 abandoned=0
+init_data_protection: No SEP present on this device
+panic-on-crash disabled via boot-arg
+com.apple.xpc.launchd|2026-11-27 08:45:00.192629 (finish-obliteration) <Notice>: Doing boot task
+Obliterator: In INIT check
+Fri Nov 27 08:45:00 2026: checkOblitNVRAMkey: IORegistryEntryGetProperty failed, may be does not exist [gF: 0x0000000000000000]
+Obliterator: No obliteration needed, continue booting, returning 0
+panic-on-crash disabled via boot-arg
+com.apple.xpc.launchd|2026-11-27 08:45:00.382565 (detect-installed-roots) <Notice>: Doing boot task
+com.apple.xpc.launchd|2026-11-27 08:45:00.383854 <Notice>: No cookie from system volume
+com.apple.xpc.launchd|2026-11-27 08:45:00.384334 <Notice>: Found cookie: /private/preboot/C9D41F8B551254A744E7F8DC66CC3F8D9E136C046A75AD8FB11EAADD61F13B71C40FA110336CE3D20BB9F73583E02CB4/.roots-installed
+com.apple.xpc.launchd|2026-11-27 08:45:00.384515 <Notice>: Found roots installed cookie
+com.apple.xpc.launchd|2026-11-27 08:45:00.384724 (commit-boot-mode) <Notice>: Doing boot task
+com.apple.xpc.launchd|2026-11-27 08:45:00.384866 <Notice>: boot-mode committed: main
+com.apple.xpc.launchd|2026-11-27 08:45:00.385013 (restore-datapartition) <Notice>: Doing boot task
+panic-on-crash disabled via boot-arg
+com.apple.xpc.launchd|2026-11-27 08:45:00.385870 (restore-datapartition) <Notice>: optional boot task not present
+com.apple.xpc.launchd|2026-11-27 08:45:00.386038 (mount-phase-2) <Notice>: Doing boot task
+failed to get filesystem info
+failed to get filesystem info
+mount: data volume missing, but not required in env: 0
+DT_get_fstab_entries:11098: failed to get filesystem entry at: /filesystems/fstab
+ERROR: BindFS bindfs_mount: lookup of /private/var/hardware/Pearl/System/Library/Pearl/ReferenceFrames failed error: 2
+ERROR: BindFS bindfs_mount: lookup of /private/var/hardware/FactoryData/System/Library/Caches/com.apple.factorydata failed error: 2
+panic-on-crash disabled via boot-arg
+com.apple.xpc.launchd|2026-11-27 08:45:00.404644 (init-with-data-volume) <Notice>: Doing boot task
+com.apple.xpc.launchd|2026-11-27 08:45:00.428998 (MSUEarlyBootTask) <Notice>: Doing boot task
+MSUEarlyBootTask: MSUEarlyBootTask running
+main: Content from the ramdisk will be present at /private/var/MobileSoftwareUpdate//c9d41f8b551254a744e7f8dc66cc3f8d9e136c046a75ad8fb11eaadd61f13b71c40fa110336ce3d20bb9f73583e02cb4-MSUData if it exists
+MSUEarlyBootTask: I have nothing to do. Goodbye!!
+com.apple.xpc.launchd|2026-11-27 08:45:00.679421 (fips) <Notice>: Doing boot task
+About to call the FIPS_POST function in the corecrypto.dylib
+Tracing: disabled
+FIPSPOST_USER [8972418264] fipspost_post:152: [FIPSPOST][Module-ID] Apple corecrypto Module v13.0 [Apple ARM, User, Software, SL1]
+FIPSPOST_USER [8972448488] fipspost_post:160: PASSED: (1 ms) - fipspost_post_hmac
+FIPSPOST_USER [8972561416] fipspost_post:164: PASSED: (5 ms) - fipspost_post_integrity
+FIPSPOST_USER [8972567432] fipspost_post:168: PASSED: (0 ms) - fipspost_post_indicator
+FIPSPOST_USER [8972567938] fipspost_post:169: PASSED: (0 ms) - fipspost_post_aes_ecb
+FIPSPOST_USER [8972569840] fipspost_post:170: PASSED: (0 ms) - fipspost_post_aes_cbc
+FIPSPOST_USER [8972711648] fipspost_post:171: PASSED: (7 ms) - fipspost_post_rsa_sig
+FIPSPOST_USER [8973030619] fipspost_post:172: PASSED: (16 ms) - fipspost_post_ecdsa
+FIPSPOST_USER [8973044808] fipspost_post:173: PASSED: (0 ms) - fipspost_post_ecdh
+FIPSPOST_USER [8973047336] fipspost_post:174: PASSED: (0 ms) - fipspost_post_aes_ccm
+FIPSPOST_USER [8973048029] fipspost_post:175: PASSED: (0 ms) - fipspost_post_aes_cmac
+FIPSPOST_USER [8973050111] fipspost_post:176: PASSED: (0 ms) - fipspost_post_hkdf
+FIPSPOST_USER [8973771866] fipspost_post:177: PASSED: (37 ms) - fipspost_post_pbkdf
+FIPSPOST_USER [8973773834] fipspost_post:178: PASSED: (0 ms) - fipspost_post_drbg_hmac
+FIPSPOST_USER [8973775115] fipspost_post:180: PASSED: (0 ms) - fipspost_post_kdf_ctr
+FIPSPOST_USER [8973775638] fipspost_post:181: PASSED: (0 ms) - fipspost_post_aes_gcm
+FIPSPOST_USER [8973776114] fipspost_post:182: PASSED: (0 ms) - fipspost_post_aes_xts
+FIPSPOST_USER [8973778234] fipspost_post:183: PASSED: (0 ms) - fipspost_post_tdes_ecb
+FIPSPOST_USER [8973778960] fipspost_post:184: PASSED: (0 ms) - fipspost_post_drbg_ctr
+FIPSPOST_USER [8974256841] fipspost_post:186: PASSED: (24 ms) - fipspost_post_ffdh
+FIPSPOST_USER [8974535603] fipspost_post:187: PASSED: (14 ms) - fipspost_post_rsa_enc_dec
+FIPSPOST_USER [8974536027] fipspost_post:206: all tests PASSED (110 ms)
+Returned from calling the FIPS_POST function in the corecrypto.dylib: result = true
+panic-on-crash disabled via boot-arg
+com.apple.xpc.launchd|2026-11-27 08:45:00.808646 (keybag) <Notice>: Doing boot task
+****** IN MKB_INIT ****
+****** DONE MKB_INIT ****
+com.apple.xpc.launchd|2026-11-27 08:45:01.000204 (usermanagerd) <Notice>: Doing boot task
+****** IN UMD_INIT ****
+****** STARTING EARLYBOOT SETUP ****
+UMD_INIT: STARTING EARLYBOOT SETUP
+UMD_INIT: LOADING USER SESSIONS
+UMD_INIT: Device Configuration Type:0
+UMD_INIT: BOOTEDUSER is:501
+UMD_INIT: diskLoadUserSessions, APNSID:, set to 18446744073709551615
+UMD_INIT: Reloaded _gUserSessionTable (
+        {
+        MKBUserSessionCreateTimeStamp = "2026-11-27 16:44:58 +0000";
+        MKBUserSessionDirty = 0;
+        MKBUserSessionDisplayName = mobile;
+        MKBUserSessionFirstName = mobile;
+        MKBUserSessionForeground = 1;
+        MKBUserSessionGroupID = 501;
+        MKBUserSessionID = 501;
+        MKBUserSessionLanguage = "en_US";
+        MKBUserSessionLastName = mobile;
+        MKBUserSessionLibinfoHomeDir = "/var/mobile";
+        MKBUserSessionLoginTimeStamp = "2026-11-27 16:44:58 +0000";
+        MKBUserSessionLoginUser = 0;
+        MKBUserSessionName = mobile;
+        MKBUserSessionNeedsMount = 1;
+        MKBUserSessionShortName = mobile;
+        MKBUserSessionType = UserSessionOther;
+        MKBUserSessionUUID = "379E6414-E711-474B-8642-CFAA92486E3B";
+        MKBUserSessionVolumeFSType = UserVolumeAPFSNative;
+        MKBUserSessionisAdminKey = 1;
+        MKBUserSessionisPrimary = 1;
+    }
+)
+UMD_INIT: FOUND NO SYNC BUBBLE UIDS:0
+UMD_INIT: FOUND NO LRU TABLE UIDS:0
+UMD_INIT: FOUND NO VOLUMETYPE, setting up volume type
+UMD_INIT: Set the new volume type to APFSNativeDevice
+UMD_INIT: SAVING SESSION TODISK
+UMD_INIT: SESSION TABLE TO BLOB
+UMD_INIT: NOTHING TO SAVE IN LRU UID LIST
+UMD_INIT: diskSaveUserSessions Success
+UMD_INIT: Read user sessions in _gUserSessionTable (
+        {
+        MKBUserSessionCreateTimeStamp = "2026-11-27 16:44:58 +0000";
+        MKBUserSessionDirty = 0;
+        MKBUserSessionDisplayName = mobile;
+        MKBUserSessionFirstName = mobile;
+        MKBUserSessionForeground = 1;
+        MKBUserSessionGroupID = 501;
+        MKBUserSessionID = 501;
+        MKBUserSessionLanguage = "en_US";
+        MKBUserSessionLastName = mobile;
+        MKBUserSessionLibinfoHomeDir = "/var/mobile";
+        MKBUserSessionLoginTimeStamp = "2026-11-27 16:44:58 +0000";
+        MKBUserSessionLoginUser = 0;
+        MKBUserSessionName = mobile;
+        MKBUserSessionNeedsMount = 1;
+        MKBUserSessionShortName = mobile;
+        MKBUserSessionType = UserSessionOther;
+        MKBUserSessionUUID = "379E6414-E711-474B-8642-CFAA92486E3B";
+        MKBUserSessionVolumeFSType = UserVolumeAPFSNative;
+        MKBUserSessionisAdminKey = 1;
+        MKBUserSessionisPrimary = 1;
+    }
+)
+UMD_INIT: LOADED USER SESSIONS
+UMD_INIT: failed to read nextsession dict
+UMD_INIT: Unable to Obtained foreground, curFG:502, nextID:-1
+UMD_INIT: Failed to get next session, booting with default id to be Loginwindow UID
+UMD_INIT: BootedUser is:501
+AKSROW: AKS opens=1 calls=0 | 
+AKSROW: AKS opens=1 calls=1 | 0:1 
+AKSROW: AKS opens=1 calls=2 | 0:1 
+UMD_INIT: XXXXXXX AKS GETPrimary Identity Unexpected FAILURE:-536870201 XXXXXXX
+UMD_INIT: Regular mode Setup for user:501: Num Sessions:1, CurrentsessionID:-1
+UMD_INIT: Set Foreground ID + multiuser in commpage successfully
+UMD_INIT: COLDBOOT: Setting up AKS Identity for the new mount
+AKSROW: AKS opens=1 calls=3 | 0:1 
+UMD_INIT: AKSLoadIdentity failed with Error:-536870201
+UMD_INIT: Moutning the volume prior to volume map
+UMD_INIT: Failed to update userdata volume device  (disk5)
+UMD_INIT: FAIL TO MOUNT DEFAULT SESSION with ERROR: 19
+UMD_INIT: not able to find the diskNode, skipped volume map
+UMD_INIT: LOADING PERSONA..
+UMD_INIT: Manifest version: 1
+UMD_INIT: Loaded Persona Generation ID from manifest:1
+UMD_INIT: Adding 99 entry to persona Table for user:FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF
+UMD_INIT: Adding 199 entry to persona Table for user:FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF
+UMD_INIT: Adding 1000 entry to persona Table for user:379E6414-E711-474B-8642-CFAA92486E3B
+UMD_INIT: Adding 0 entry to persona Table for user:379E6414-E711-474B-8642-CFAA92486E3B
+UMD_INIT: Adding 100 entry to persona Table for user:379E6414-E711-474B-8642-CFAA92486E3B
+UMD_INIT: Adding 200 entry to persona Table for user:379E6414-E711-474B-8642-CFAA92486E3B
+UMD_INIT: Loaded persona manifest
+UMD_INIT: Failed to retrieve info for kernel persona 99: No such process
+UMD_INIT: PersonaID:99 not loaded, loading..
+UMD_INIT: Allocated kernel persona with ID: 99, Type: 4, UID: 4294967295
+UMD_INIT: Failed to retrieve info for kernel persona 199: No such process
+UMD_INIT: PersonaID:199 not loaded, loading..
+UMD_INIT: Allocated kernel persona with ID: 199, Type: 6, UID: 4294967295
+UMD_INIT: Failed to retrieve info for kernel persona 1000: No such process
+UMD_INIT: PersonaID:1000 not loaded, loading..
+UMD_INIT: Allocated kernel persona with ID: 1000, Type: 5, UID: 501
+UMD_INIT: Failed to retrieve info for kernel persona 100: No such process
+UMD_INIT: PersonaID:100 not loaded, loading..
+UMD_INIT: Allocated kernel persona with ID: 100, Type: 4, UID: 501
+UMD_INIT: Failed to retrieve info for kernel persona 200: No such process
+UMD_INIT: PersonaID:200 not loaded, loading..
+UMD_INIT: Allocated kernel persona with ID: 200, Type: 6, UID: 501
+UMD_INIT: setup kernel personas
+UMD_INIT: Failed to notify_register_check com.apple.mobile.usermanagerd.personageneration_changed: 8
+UMD_INIT: Failed to notify generation changed: Failed to register for darwin notification token
+UMD_INIT: DONE EARLYBOOT SETUP
+****** DONE EARLYBOOT SETUP ****
+****** DONE UMD_INIT ****
+com.apple.xpc.launchd|2026-11-27 08:45:01.485187 (dirs_cleaner) <Notice>: Doing boot task
+Couldn't build index for com.apple.dirs_cleaner: Not eligible for acceleration
+panic-on-crash disabled via boot-arg
+panic-on-crash disabled via boot-arg
+[System Event] [8988367173] [INFO] [Subsystem: launchd] [Event: fsck] Doing boot task
+[System Event] [8988370788] [INFO] [Subsystem: launchd] [Event: mount-phase-1] Doing boot task
+[System Event] [8988374264] [INFO] [Subsystem: launchd] [Event: data-protection] Doing boot task
+[System Event] [8988377397] [INFO] [Subsystem: launchd] [Event: finish-obliteration] Doing boot task
+[System Event] [8988380506] [INFO] [Subsystem: launchd] [Event: detect-installed-roots] Doing boot task
+[System Event] [8988391283] [INFO] [Subsystem: launchd] [Event: commit-boot-mode] Doing boot task
+[System Event] [8988396867] [INFO] [Subsystem: launchd] [Event: restore-datapartition] Doing boot task
+[System Event] [8988399985] [INFO] [Subsystem: launchd] [Event: restore-datapartition] optional boot task not present
+[System Event] [8988403105] [INFO] [Subsystem: launchd] [Event: mount-phase-2] Doing boot task
+[System Event] [8988406266] [INFO] [Subsystem: launchd] [Event: init-with-data-volume] Doing boot task
+[System Event] [8988409821] [INFO] [Subsystem: launchd] [Event: MSUEarlyBootTask] Doing boot task
+[System Event] [8988412951] [INFO] [Subsystem: launchd] [Event: fips] Doing boot task
+Couldn't build index for com.apple.init_featureflags: Not eligible for acceleration
+[System Event] [8988416031] [INFO] [Subsystem: launchd] [Event: keybag] Doing boot task
+[System Event] [8988419139] [INFO] [Subsystem: launchd] [Event: usermanagerd] Doing boot task
+[System Event] [8988422194] [INFO] [Subsystem: launchd] [Event: dirs_cleaner] Doing boot task
+com.apple.xpc.launchd|2026-11-27 08:45:01.503744 <Notice>: launchd logging initialized. name: com.apple.xpc.launchd pid: 1
+com.apple.xpc.launchd|2026-11-27 08:45:01.503756 (xpcroleaccountd) <Notice>: Doing boot task
+[System Event] [8988429095] [INFO] [Subsystem: launchd] [Event: xpcroleaccountd] Doing boot task
+com.apple.xpc.launchd|2026-11-27 08:45:01.527712 (init_featureflags) <Notice>: Doing boot task
+[System Event] [8988438888] [INFO] [Subsystem: launchd] [Event: init_featureflags] Doing boot task
+s6sy791: so far 62 reports in 1555 looks (2 bad), 20 finger positions, the last at 44, 2642; interrupt line high; states 0/3/17/3, event ids 23/39
+panic-on-crash disabled via boot-arg
+com.apple.xpc.launchd|2026-11-27 08:45:01.943657 (auearlyboot) <Notice>: Doing boot task
+[System Event] [8996371641] [INFO] [Subsystem: launchd] [Event: auearlyboot] Doing boot task
+auearlyboot: -[FudEarlyBoot doFUDEarlyBoot:](): Starting Early Boot
+auearlyboot: -[AppleFirmwareUpdateController getEarlyBootListInternal:]: Pending critical earlyBoot entries (
+)
+auearlyboot: No Early Boot Accessories
+auearlyboot: -[FudEarlyBoot calculateTimeTakenForEarlyBootEntries] Time Taken to wait for critical earlyBoot entries: 0.000000 sec
+auearlyboot: -[FudEarlyBoot doFUDEarlyBoot:](): End Early Boot
+auearlyboot: Exitng Early Boot
+panic-on-crash disabled via boot-arg
+com.apple.xpc.launchd|2026-11-27 08:45:02.036065 (tzinit) <Notice>: Doing boot task
+[System Event] [8998148797] [INFO] [Subsystem: launchd] [Event: tzinit] Doing boot task
+GPUHO t=137 offers=0 completions=0 failures=0 abandoned=0
+panic-on-crash disabled via boot-arg
+PROC[0] launchd p1 n3 r0 w3 b0 t1 s41/37 Wfffffff5e6617cc0 Cfffffff007782e98 U1cbe96178 +9880000
+com.apple.xpc.launchd|2026-11-27 08:45:02.055785 (finish-restore) <Notice>: Doing boot task
+[System Event] [8998525887] [INFO] [Subsystem: launchd] [Event: finish-restore] Doing boot task
+panic-on-crash disabled via boot-arg
+com.apple.xpc.launchd|2026-11-27 08:45:02.068801 (finish-demo-restore) <Notice>: Doing boot task
+[System Event] [8998775328] [INFO] [Subsystem: launchd] [Event: finish-demo-restore] Doing boot task
+panic-on-crash disabled via boot-arg
+com.apple.xpc.launchd|2026-11-27 08:45:02.093971 (sysstatuscheck) <Notice>: Doing boot task
+[System Event] [8999258841] [INFO] [Subsystem: launchd] [Event: sysstatuscheck] Doing boot task
+GPUHO t=138 offers=0 completions=0 failures=0 abandoned=0
+com.apple.xpc.launchd|2026-11-27 08:45:02.108044 (prng_seedctl) <Notice>: Doing boot task
+[System Event] [8999529846] [INFO] [Subsystem: launchd] [Event: prng_seedctl] Doing boot task
+Couldn't build index for com.apple.prng_seedctl: Not eligible for acceleration
+kern.prng.user_reseed_count: (-1) (2) No such file or directory
+failed to load virtual random: (-147) (-536870212)
+com.apple.xpc.launchd|2026-11-27 08:45:02.124010 (launchd_cache_loader) <Notice>: Doing boot task
+[System Event] [8999836407] [INFO] [Subsystem: launchd] [Event: launchd_cache_loader] Doing boot task
+0 Found valid port: 7683 Valid: 1
+1 Found valid port: 0 Valid: 0
+2 Found valid port: 0 Valid: 0
+Using default cache paths
+Code: /System/Library/xpc/launchd.plist Sig: /System/Library/xpc/launchd.plist.sig
+static IOReturn AppleMobileFileIntegrityUserClient::isCdhashInTrustCache(OSObject *, void *, IOExternalMethodArguments *): Process 22 is checking if a cdhash is in the trust cache
+static IOReturn AppleMobileFileIntegrityUserClient::isCdhashInTrustCache(OSObject *, void *, IOExternalMethodArguments *): Returning IOReturn 0x0 to process 22
+cdhash: {length = 20, bytes = 0x17f4f2e748701d9e2d79ec16fdfd96a76e528bc2} is trusted
+Attached signature to file, checking ...
+Trying to send bytes to launchd: 7683 4096
+Sending validated cache to launchd
+Cache sent to launchd successfully
+panic-on-crash disabled via boot-arg
+com.apple.xpc.launchd|2026-11-27 08:45:02.741206 <Notice>: launchd UUID: 5C15DB07-B3BC-3DF3-B62F-3E498B993B8E
+com.apple.xpc.launchd|2026-11-27 08:45:02.741256 (boot) <Notice>: Early boot complete. Continuing system boot.
+[System Event] [9011692459] [INFO] [Subsystem: launchd] [Event: boot] Early boot complete. Continuing system boot.
+Couldn't build index for com.apple.distnoted: Not eligible for acceleration
+AKSROW: AKS opens=2 calls=3 | 0:1 
+AKSROW: AKS opens=2 calls=4 | 0:2 
+GPUHO t=139 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=140 offers=0 completions=0 failures=0 abandoned=0
+AKSROW: AKS opens=3 calls=4 | 0:2 
+AKSROW: AKS opens=3 calls=5 | 0:3 
+AKSROW: AKS opens=3 calls=6 | 0:3 17:1 
+process driverkitd [67] crossed memory high watermark (6 MB); EXC_RESOURCE 
+RAM_WATCHDOG newUserClient call=1 type=1 existing=0 rc=0x0 client=0xfffffff5000cfa00
+GOP20: CLIENT enter n=1 task=0xfffffff5e61ef9b0 pid=90 comm=IOMFB_FDR_Loader type=0
+GOP20: CLIENT observed n=1 status=0x0 client=0xfffffff4196ed600 type=0 pid=90 calls=1
+XNU-TRAP: pc=0x10137382c lr=0x10137382c esr=0xf2000001 tid=387
+XNU-DYLD-IMAGE: watchdogd pc=0x10137382c /usr/libexec/watchdogd+0xb82c load=0x101368000 images=150
+XNU-TRAP-IMAGE: watchdogd pc=0x10137382c file=/usr/libexec/watchdogd off=0xb82c map=0x101368000+0x10000
+AKSROW: AKS opens=4 calls=6 | 0:3 17:1 
+AKSROW: AKS opens=4 calls=7 | 0:4 17:1 
+AKSROW: AKS opens=4 calls=8 | 0:4 17:2 
+AKSROW: AKS opens=4 calls=9 | 0:4 7:1 17:2 
+AKSROW: AKS opens=4 calls=10 | 0:4 7:1 17:3 
+GPUHO t=141 offers=0 completions=0 failures=0 abandoned=0
+PROC[0] launchd p1 n6 r0 w6 b0 t1 s1/37 Wfffffff33383be40 Cfffffff00772c64c U1cbe914f0 +9880000
+PROC[1] backboardd p56 n3 r1 w2 b0 t1 s4/37 W0 Cfffffff0072b2994 U1cbe91d98 +9880000
+PROC[2] SpringBoard p26 n1 r0 w1 b0 t1 s9/47 Wfffffff419b9f4e0 C0 U1ade9c128 +9880000
+PROC[4] runningboardd p25 n3 r1 w2 b0 t1 s4/37 W0 Cfffffff0072b2994 U1cbe91030 +9880000
+PROC[6] keybagd p43 n3 r0 w3 b0 t1 s1/31 W0 Cfffffff00729c894 U1cbe91030 +9880000
+PROC[7] cfprefsd p93 n12 r0 w12 b0 t1 s1/4 Wfffffff007009e84 Cfffffff00730f784 U1cbe98b6c +9880000
+PROC[8] containermanage p64 n4 r1 w3 b0 t1 s1/31 W0 Cfffffff00729c894 U1cbe91030 +9880000
+PROC[9] kernel_task p0 n78 r9 w69 b0 t1 s9/91 Wfffffff007b77380 Cfffffff0073e0d94 U0 +ffffffff
+UIT[0] B01x1 7BwI3C 6GSGEi 5l55_W 0 0 0 !3                         B02x1 7BwH0m 7BwYiO 7BwYsu 7BwHKa 6NFgC8 6NFgQK !0         
+UIT[1] B01x1 f5 0 0 0 0 p-1/e1                                     B02x1 f5 7RHk3i 6S_nD8 6S_n2S 6S_vra p-1/e5                
+UIT[2] B03x1 7BwHJm 7RGQmS 7RGQSW 0 0 0 !0                         S01x1 6jwS4e 6jwOiK 6jwX1i 7RIjU4 6jwuGi 6jxdaK !0         
+UIT[3] B03x1 f5 0 0 0 0 p-1/e1                                     S01x1 f5 6jwLBG 6jwKU8 6jwJru 6jwUt8 p-1/e1                
+GPUHO t=142 offers=0 completions=0 failures=0 abandoned=0
+AKSROW: AKS opens=5 calls=10 | 0:4 7:1 17:3 
+AKSROW: AKS opens=5 calls=11 | 0:5 7:1 17:3 
+AKSROW: AKS opens=5 calls=12 | 0:5 7:2 17:3 
+AKSROW: AKS opens=5 calls=13 | 0:5 7:2 17:4 
+AKSROW: AKS opens=5 calls=14 | 0:5 7:2 17:5 
+AKSROW: AKS opens=6 calls=14 | 0:5 7:2 17:5 
+AKSROW: AKS opens=6 calls=15 | 0:6 7:2 17:5 
+AKSROW: AKS opens=6 calls=16 | 0:6 7:3 17:5 
+AKSROW: AKS opens=7 calls=16 | 0:6 7:3 17:5 
+AKSROW: AKS opens=7 calls=17 | 0:7 7:3 17:5 
+AKSROW: AKS opens=7 calls=18 | 0:7 7:3 17:6 
+AKSROW: AKS opens=7 calls=19 | 0:7 7:4 17:6 
+AKSROW: AKS opens=7 calls=20 | 0:7 7:4 17:7 
+AKSROW: AKS opens=7 calls=21 | 0:7 7:4 17:8 
+AKSROW: AKS opens=7 calls=22 | 0:7 7:4 17:9 
+AKSROW: AKS opens=8 calls=22 | 0:7 7:4 17:9 
+AKSROW: AKS opens=8 calls=23 | 0:8 7:4 17:9 
+AKSROW: AKS opens=8 calls=24 | 0:8 7:4 17:10 
+AKSROW: AKS opens=9 calls=24 | 0:8 7:4 17:10 
+AKSROW: AKS opens=9 calls=25 | 0:9 7:4 17:10 
+AKSROW: AKS opens=9 calls=26 | 0:9 7:5 17:10 
+AKSROW: AKS opens=10 calls=26 | 0:9 7:5 17:10 
+AKSROW: AKS opens=10 calls=27 | 0:10 7:5 17:10 
+AKSROW: AKS opens=10 calls=28 | 0:10 7:6 17:10 
+AKSROW: AKS opens=10 calls=29 | 0:10 7:6 17:10 
+AKSROW: AKS opens=10 calls=30 | 0:10 7:6 17:10 
+AKSROW: AKS opens=10 calls=31 | 0:10 7:7 17:10 
+apfs_vnop_reclaim:14862: disk5s1 free'ing 1 iterators
+AKSROW: AKS opens=10 calls=32 | 0:10 7:7 17:11 
+AKSROW: AKS opens=10 calls=33 | 0:10 7:7 17:12 
+AKSROW: AKS opens=11 calls=33 | 0:10 7:7 17:12 
+AKSROW: AKS opens=11 calls=34 | 0:11 7:7 17:12 
+AKSROW: AKS opens=11 calls=35 | 0:11 7:7 17:13 
+AKSROW: AKS opens=12 calls=35 | 0:11 7:7 17:13 
+AKSROW: AKS opens=12 calls=36 | 0:12 7:7 17:13 
+AKSROW: AKS opens=12 calls=37 | 0:12 7:8 17:13 
+AKSROW: AKS opens=13 calls=37 | 0:12 7:8 17:13 
+AKSROW: AKS opens=13 calls=38 | 0:13 7:8 17:13 
+AKSROW: AKS opens=13 calls=39 | 0:13 7:9 17:13 
+AKSROW: AKS opens=14 calls=39 | 0:13 7:9 17:13 
+AKSROW: AKS opens=14 calls=40 | 0:14 7:9 17:13 
+AKSROW: AKS opens=14 calls=41 | 0:14 7:10 17:13 
+AKSROW: AKS opens=15 calls=41 | 0:14 7:10 17:13 
+AKSROW: AKS opens=15 calls=42 | 0:15 7:10 17:13 
+AKSROW: AKS opens=15 calls=43 | 0:15 7:11 17:13 
+GPUHO t=143 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=144 offers=0 completions=0 failures=0 abandoned=0
+AKSROW: AKS opens=16 calls=43 | 0:15 7:11 17:13 
+AKSROW: AKS opens=16 calls=44 | 0:16 7:11 17:13 
+AKSROW: AKS opens=16 calls=45 | 0:16 7:12 17:13 
+ifnet_attach: Waiting for all kernel threads created for interface utun0 to get scheduled at least once.
+ifnet_attach: All kernel threads created for interface utun0 have been scheduled at least once. Proceeding.
+_dlil_attach_flowswitch_nexus: not attaching flowswitch to utun0
+AKSROW: AKS opens=17 calls=45 | 0:16 7:12 17:13 
+AKSROW: AKS opens=17 calls=46 | 0:17 7:12 17:13 
+AKSROW: AKS opens=17 calls=47 | 0:17 7:13 17:13 
+AKSROW: AKS opens=18 calls=47 | 0:17 7:13 17:13 
+AKSROW: AKS opens=18 calls=48 | 0:18 7:13 17:13 
+AKSROW: AKS opens=18 calls=49 | 0:18 7:14 17:13 
+AKSROW: AKS opens=19 calls=49 | 0:18 7:14 17:13 
+AKSROW: AKS opens=19 calls=50 | 0:19 7:14 17:13 
+AKSROW: AKS opens=19 calls=51 | 0:19 7:15 17:13 
+AKSROW: AKS opens=20 calls=51 | 0:19 7:15 17:13 
+AKSROW: AKS opens=20 calls=52 | 0:20 7:15 17:13 
+AKSROW: AKS opens=20 calls=53 | 0:20 7:16 17:13 
+AKSROW: AKS opens=21 calls=53 | 0:20 7:16 17:13 
+AKSROW: AKS opens=21 calls=54 | 0:21 7:16 17:13 
+AKSROW: AKS opens=21 calls=55 | 0:21 7:16 17:14 
+AKSROW: AKS opens=22 calls=55 | 0:21 7:16 17:14 
+AKSROW: AKS opens=22 calls=56 | 0:22 7:16 17:14 
+AKSROW: AKS opens=22 calls=57 | 0:22 7:16 17:15 
+AKSROW: AKS opens=22 calls=58 | 0:22 7:17 17:15 
+AKSROW: AKS opens=22 calls=59 | 0:22 7:17 17:16 
+AKSROW: AKS opens=23 calls=59 | 0:22 7:17 17:16 
+AKSROW: AKS opens=23 calls=60 | 0:23 7:17 17:16 
+AKSROW: AKS opens=23 calls=61 | 0:23 7:18 17:16 
+AKSROW: AKS opens=24 calls=61 | 0:23 7:18 17:16 
+AKSROW: AKS opens=24 calls=62 | 0:24 7:18 17:16 
+AKSROW: AKS opens=24 calls=63 | 0:24 7:18 14:1 17:16 
+AKSROW: AKS opens=24 calls=64 | 0:24 7:18 14:1 17:17 
+AKSROW: AKS opens=24 calls=65 | 0:24 7:18 14:1 17:18 
+AKSROW: AKS opens=25 calls=65 | 0:24 7:18 14:1 17:18 
+AKSROW: AKS opens=25 calls=66 | 0:25 7:18 14:1 17:18 
+AKSROW: AKS opens=25 calls=67 | 0:25 7:19 14:1 17:18 
+AKSROW: AKS opens=25 calls=68 | 0:25 7:20 14:1 17:18 
+AKSROW: AKS opens=26 calls=68 | 0:25 7:20 14:1 17:18 
+AKSROW: AKS opens=26 calls=69 | 0:26 7:20 14:1 17:18 
+AKSROW: AKS opens=26 calls=70 | 0:26 7:21 14:1 17:18 
+AKSROW: AKS opens=26 calls=71 | 0:26 7:22 14:1 17:18 
+AKSROW: AKS opens=26 calls=72 | 0:26 7:23 14:1 17:18 
+AKSROW: AKS opens=26 calls=73 | 0:26 7:23 11:1 14:1 17:18 
+AKSROW: AKS opens=26 calls=74 | 0:26 7:23 11:2 14:1 17:18 
+AKSROW: AKS opens=26 calls=75 | 0:26 7:23 11:2 14:1 17:19 
+AKSROW: AKS opens=27 calls=75 | 0:26 7:23 11:2 14:1 17:19 
+AKSROW: AKS opens=27 calls=76 | 0:27 7:23 11:2 14:1 17:19 
+AKSROW: AKS opens=27 calls=77 | 0:27 7:23 11:2 14:1 17:20 
+AKSROW: AKS opens=28 calls=77 | 0:27 7:23 11:2 14:1 17:20 
+AKSROW: AKS opens=28 calls=78 | 0:28 7:23 11:2 14:1 17:20 
+AKSROW: AKS opens=28 calls=79 | 0:28 7:24 11:2 14:1 17:20 
+GPUHO t=145 offers=0 completions=0 failures=0 abandoned=0
+PROC[0] launchd p1 n7 r1 w6 b0 t1 s4/20 W0 C0 U1cbe93030 +9880000
+PROC[1] backboardd p56 n6 r1 w5 b0 t1 s1/47 Wfffffff007009e84 Cfffffff00730f784 U1cbe90fac +9880000
+PROC[2] SpringBoard p26 n1 r1 w0 b0 t1 s4/47 W0 C0 U189959868 +9880000
+PROC[4] runningboardd p25 n7 r1 w6 b0 t1 s1/31 W0 Cfffffff00729c894 U1cbe91030 +9880000
+PROC[5] lsd p99 n8 r0 w8 b0 t1 s1/37 Wfffffff007009e84 Cfffffff00730f784 U1cbe90fac +9880000
+PROC[6] keybagd p43 n3 r1 w2 b0 t1 s1/31 W0 Cfffffff00729c894 U1cbe91030 +9880000
+PROC[7] cfprefsd p93 n11 r2 w9 b0 t1 s1/31 Wfffffff5e61c8660 Cfffffff007782e98 U1cbe9892c +9880000
+PROC[9] kernel_task p0 n80 r11 w69 b0 t1 s9/91 Wfffffff007b77380 Cfffffff0073e0d94 U0 +ffffffff
+UIT[0] B01x1 7BwG-i 6NFdqa 6NFeDW 6NucA4 6NuUP4 78VURW !0          B02x2 7BwHJm 7RGQmS 7RGQSW 0 0 0 !0                        
+UIT[1] B01x1 f5 40p2DS 40p32C 40p2Cq 40p2ci p-1/e1                 B02x2 f5 0 0 0 0 p-1/e1                                    
+UIT[2] B04x1 7BwH0m 7BwYiO 7BwYsu 7BwHKa 6NFgC8 6NFgQK !0          B05x1 7BwH0m 7BwYiO 7BwYsu 7BwHKa 6GRS58 6GRTBW !0         
+UIT[3] B04x1 f5 7RHk3i 6AgC8a 6Aebom 6AebIC p96/e5                 B05x1 f5 6GRXqW 6GSWli 6NuYzm 7RGS3i p-1/e2                
+UIT[4] B06x1 0 0 0 0 0 0 !0                                        S01x1 69bPXe 69bPXK 69b8g8 69b7CS 6jwKtS 6jxEbe !0         
+UIT[5] B06x1 f5 0 0 0 0 p-1/e1                                     S01x1 f5 6jwc7C 6jwaBW 0 0 p-1/e1                          
+GPUHO t=146 offers=0 completions=0 failures=0 abandoned=0
+AKSROW: AKS opens=29 calls=79 | 0:28 7:24 11:2 14:1 17:20 
+AKSROW: AKS opens=29 calls=80 | 0:29 7:24 11:2 14:1 17:20 
+AKSROW: AKS opens=29 calls=81 | 0:29 7:24 11:2 14:1 17:21 
+AKSROW: AKS opens=30 calls=81 | 0:29 7:24 11:2 14:1 17:21 
+AKSROW: AKS opens=30 calls=82 | 0:30 7:24 11:2 14:1 17:21 
+AKSROW: AKS opens=30 calls=83 | 0:30 7:25 11:2 14:1 17:21 
+GOP20: CLIENT enter n=2 task=0xfffffff5e6606bd0 pid=96 comm=MobileGestaltHel type=0
+GOP20: CLIENT observed n=2 status=0x0 client=0xfffffff4196e9f00 type=0 pid=96 calls=2
+GOP20: DOTPITCH n=1 rc=0x0 why=ok provider=0xfffffff3337c0ba0 prop=0xfffffff419ab58d0 pitch=4320
+AKSROW: AKS opens=31 calls=83 | 0:30 7:25 11:2 14:1 17:21 
+AKSROW: AKS opens=31 calls=84 | 0:31 7:25 11:2 14:1 17:21 
+AKSROW: AKS opens=31 calls=85 | 0:31 7:25 11:2 14:1 17:22 
+AKSROW: AKS opens=31 calls=86 | 0:31 7:26 11:2 14:1 17:22 
+AKSROW: AKS opens=32 calls=86 | 0:31 7:26 11:2 14:1 17:22 
+AKSROW: AKS opens=32 calls=87 | 0:32 7:26 11:2 14:1 17:22 
+AKSROW: AKS opens=32 calls=88 | 0:32 7:27 11:2 14:1 17:22 
+AKSROW: AKS opens=32 calls=89 | 0:32 7:27 11:2 14:1 17:22 31:1e 
+AKSROW: AKS opens=33 calls=89 | 0:32 7:27 11:2 14:1 17:22 31:1e 
+AKSROW: AKS opens=33 calls=90 | 0:33 7:27 11:2 14:1 17:22 31:1e 
+AKSROW: AKS opens=33 calls=91 | 0:33 7:28 11:2 14:1 17:22 31:1e 
+AKSROW: AKS opens=34 calls=91 | 0:33 7:28 11:2 14:1 17:22 31:1e 
+AKSROW: AKS opens=34 calls=92 | 0:34 7:28 11:2 14:1 17:22 31:1e 
+AKSROW: AKS opens=34 calls=93 | 0:34 7:29 11:2 14:1 17:22 31:1e 
+AKSROW: AKS opens=34 calls=94 | 0:34 7:29 11:2 14:1 17:23 31:1e 
+AKSROW: AKS opens=34 calls=95 | 0:34 7:30 11:2 14:1 17:23 31:1e 
+AKSROW: AKS opens=34 calls=96 | 0:34 7:30 11:2 14:1 17:24 31:1e 
+AKSROW: AKS opens=34 calls=97 | 0:34 7:30 11:2 14:1 17:25 31:1e 
+AKSROW: AKS opens=34 calls=98 | 0:34 7:30 11:2 14:1 17:26 31:1e 
+AKSROW: AKS opens=34 calls=99 | 0:34 7:30 11:2 14:1 17:27 31:1e 
+AKSROW: AKS opens=34 calls=100 | 0:34 7:30 11:2 14:1 17:28 31:1e 
+AKSROW: AKS opens=35 calls=100 | 0:34 7:30 11:2 14:1 17:28 31:1e 
+AKSROW: AKS opens=35 calls=101 | 0:35 7:30 11:2 14:1 17:28 31:1e 
+AKSROW: AKS opens=35 calls=102 | 0:35 7:31 11:2 14:1 17:28 31:1e 
+AKSROW: AKS opens=36 calls=102 | 0:35 7:31 11:2 14:1 17:28 31:1e 
+AKSROW: AKS opens=36 calls=103 | 0:36 7:31 11:2 14:1 17:28 31:1e 
+AKSROW: AKS opens=36 calls=104 | 0:36 7:32 11:2 14:1 17:28 31:1e 
+AKSROW: AKS opens=37 calls=104 | 0:36 7:32 11:2 14:1 17:28 31:1e 
+AKSROW: AKS opens=37 calls=105 | 0:37 7:32 11:2 14:1 17:28 31:1e 
+AKSROW: AKS opens=37 calls=106 | 0:37 7:33 11:2 14:1 17:28 31:1e 
+AKSROW: AKS opens=37 calls=107 | 0:37 7:33 11:2 14:1 17:29 31:1e 
+process CommCenter[88] crossed thread count high watermark (32), EXC_RESOURCE suppressed, internal diagnostics disabled.
+BP:00: LIVE: DEADLINE EXCEEDED - OS and diagnostic recording continue
+BP:01:time=149s idle=0s IRQ=234328 monitor=149 lost=1895 root=1 procs=116 free=666960
+BP:02:UFS requests=138640 verified4K=766668 failures=0 integrity=0 published=2
+BP:03:TCR=22a51a251a TTBR0=106a20000 TTBR1=106a21000 SCTLR=3454593d
+BP:04:last IRQ PC=fffffff007a505e4 PSR=60400204 SP=fffffffa9007e190 (sample, not a fault diagnosis)
+BP:05:stage: pid=0  PE_lockdown_iokit
+BP:06:B01x1 7BwG-i 6NFdqa 6NFeDW 6NucA4 6NuUP4 78VURW !0          B02x2 7BwHJm 7RGQmS 7RGQSW 0 0 0 !0                        
+BP:07:B01x1 f5 40p2DS 40p32C 40p2Cq 40p2ci p-1/e1                 B02x2 f5 0 0 0 0 p-1/e1                                    
+BP:08:B04x1 7BwH0m 7BwYiO 7BwYsu 7BwHKa 6NFgC8 6NFgQK !0          B05x1 7BwH0m 7BwYiO 7BwYsu 7BwHKa 6GRS58 6GRTBW !0         
+BP:09:B04x1 f5 7RHk3i 6AgC8a 6Aebom 6AebIC p96/e5                 B05x1 f5 6GRXqW 6GSWli 6NuYzm 7RGS3i p-1/e2                
+BP:10:B06x1 0 0 0 0 0 0 !0                                        S01x1 69bPZW 69bPXK 69b8g8 69b7CS 6jwKtS 6jxEbe !0         
+BP:11:B06x1 f5 0 0 0 0 p-1/e1                                     S01x1 f5 6jwc7C 6jwaBW 0 0 p-1/e1                          
+BP:12:                                                                                                                       
+BP:13:                                                                                                                       
+BP:14:                                                                                                                       
+BP:15:                                                                                                                       
+BP:16:                                                                                                                       
+BP:17:                                                                                                                       
+BP:18:                                                                                                                       
+BP:19:                                                                                                                       
+BP:20:STACK64 1/2 B=p56+9880000 S=p26+9880000 T=p0 U=p0 T7 G6 b0 o0 rd0 PC/LR/FP8; last=MAIN32
+BP:21:p50 watchdogd status=5 sig=5 exit=0 ns=2 sub=5
+BP:22:No additional nonzero exit status/reason recorded
+BP:23:No additional nonzero exit status/reason recorded
+BP:24:launchd p1 n7 r1 w6 b0 t1 s1/20 Wfffffff33383be40 Cfffffff00772c64c U1cbe914f0 +9880000
+BP:25:backboardd p56 n6 r1 w5 b0 t1 s1/47 Wfffffff007009e84 Cfffffff00730f784 U1cbe90fac +9880000
+BP:26:SpringBoard p26 n1 r1 w0 b0 t1 s4/47 W0 C0 U1899598e0 +9880000
+BP:27:PreBoard: absent from this process pass
+BP:28:runningboardd p25 n7 r1 w6 b0 t1 s1/31 W0 Cfffffff00729c894 U1cbe91030 +9880000
+BP:29:lsd p99 n8 r0 w8 b0 t1 s1/37 Wfffffff007009e84 Cfffffff00730f784 U1cbe90fac +9880000
+BP:30:GIC stride=20000 last redistributor read: offset=80000 typer.lo=421
+BP:31:DISPLAY stage=0 PM=0 calls=0 callbacks=0 guard=0 owned=0
+BP:32:SWAP calls=0 accepted=0 reason=0 COPY calls=0 status=00000000 bytes=0 retired=0
+BP:33:HANDOFF calls=0 reason=0 attempts=0 (0=OK 1=IRQ 2=masked 3=writer timeout)
+BP:34:CLIENT calls=2 pid=96 type=0 status=00000000 class=
+BP:35:MEM totalMiB=4096 free4K=666960 active=81792 inactive=6738 wired=89226 speculative=201598
+BP:36:RAMDISK sparse=1 capacityMiB=8192 residentKiB=1228; free min/reserved/target=1500/128/2000
+BP:37:CPU IRQ phase=0 id=1023 quiesce=0 halt=0; phase 0=exit 2=clock 4=IPI 6=EOI; sleep-disabled=1
+BP:38:SMP req=1 run=7 cond=1 boot=0 | c1=step7 c2=step7 c3=step7 c4=step7 c5=step7 c6=step7 c7=step7
+BP:39:containermanage p64 n4 r1 w3 b0 t1 s1/31 W0 Cfffffff00729c894 U1cbe91030 +9880000
+BP:40:CLK cntfrq=19200000 dt-timebase=19200000 dt-converted=149434ms cntfrq-converted=149434ms (equal if the timebase is righ
+BP:41:PROC pass146 seen9 worker2 attempt146 busy0 age0s; trace phase0 index1; EXIT 146 nonzero7 crashsig1 drop0
+BP:42:TIMER vct=221e90ff5 cval=221ea4d59 ctl=1 DAIF=200 (read-only monitor sample)
+BP:43:OBS pulse-worker=2 anchor=0 bind=5 result=0 depth=32 base=fffffffa7ad53000 (0=bound 1=invalid 2=UI owned)
+BP:44:GOP actual mapping virtual=0 physical=0 bytes=0
+BP:45:CMD n=150501 type=01 op=28 lun=00 ocs=00 rsp=21000001 scsi=0000 power=33
+BP:46:UFS TIME verify=49301 ms read=14813 ms verified=766679 blocks (2994 MiB) requests=138651
+SLOTASSIGN name=mediaserverd kernel=0 slot=1 va=60000000+aaa9000 pid=28 conn=2
+CLOSE name=mediaserverd pid=28 cp=28 slot=1 kernel=0 conn=2 st=0 freed=1 via=clos
+Kernel data abort. at pc 0xfffffff00746542c, lr 0xfffffff00741ec38 (saved state: 0xfffffffa90147700)
+	  x0:  0x0000000000000000 x1:  0x0000000000000000  x2:  0x0000000000000080  x3:  0xfffffff0078d5c3c
+	  x4:  0xfffffff5e668ab00 x5:  0xfffffffa90147a80  x6:  0xfffffffa90147a70  x7:  0xfffffffa90147a60
+	  x8:  0xfffffff007a55dd0 x9:  0x0000000000000001  x10: 0x0000000000043895  x11: 0x0000000000000000
+	  x12: 0x0000000000000000 x13: 0x0000000000000100  x14: 0x0000000000000000  x15: 0x0000000000000000
+	  x16: 0x0000000000000000 x17: 0x0000000000000000  x18: 0x0000000000000000  x19: 0xfffffff5e668ab14
+	  x20: 0xfffffff5e668ab14 x21: 0x0000000000000000  x22: 0x0000000000000080  x23: 0x0000000000000b54
+	  x24: 0x0000000000000039 x25: 0xfffffff00719e158  x26: 0x0000000000000af0  x27: 0x00000000000000b4
+	  x28: 0xfffffff333cdff40 fp:  0xfffffffa90147a50  lr:  0xfffffff00741ec38  sp:  0xfffffffa90147a50
+	  pc:  0xfffffff00746542c cpsr: 0x80400204         esr: 0x96000005          far: 0x0000000000000000
+AKSROW: AKS opens=38 calls=107 | 0:37 7:33 11:2 14:1 17:29 31:1e 
+AKSROW: AKS opens=38 calls=108 | 0:38 7:33 11:2 14:1 17:29 31:1e 
+AKSROW: AKS opens=38 calls=109 | 0:38 7:33 11:2 14:1 17:30 31:1e 
+AKSROW: AKS opens=38 calls=110 | 0:38 7:33 11:2 14:1 17:31 31:1e 
+AKSROW: AKS opens=38 calls=111 | 0:38 7:34 11:2 14:1 17:31 31:1e 
+SLOTASSIGN name=mediaserverd kernel=0 slot=1 va=60000000+aaa9000 pid=28 conn=3
+AKSROW: AKS opens=38 calls=112 | 0:38 7:34 11:3 14:1 17:31 31:1e 
+AKSROW: AKS opens=38 calls=113 | 0:38 7:34 11:4 14:1 17:31 31:1e 
+AKSROW: AKS opens=38 calls=114 | 0:38 7:34 11:5 14:1 17:31 31:1e 
+AKSROW: AKS opens=39 calls=114 | 0:38 7:34 11:5 14:1 17:31 31:1e 
+AKSROW: AKS opens=39 calls=115 | 0:39 7:34 11:5 14:1 17:31 31:1e 
+AKSROW: AKS opens=39 calls=116 | 0:39 7:34 11:5 14:1 17:32 31:1e 
+AKSROW: AKS opens=39 calls=117 | 0:39 7:35 11:5 14:1 17:32 31:1e 
+AKSROW: AKS opens=40 calls=117 | 0:39 7:35 11:5 14:1 17:32 31:1e 
+AKSROW: AKS opens=40 calls=118 | 0:40 7:35 11:5 14:1 17:32 31:1e 
+AKSROW: AKS opens=40 calls=119 | 0:40 7:35 11:5 14:1 17:33 31:1e 
+AKSROW: AKS opens=40 calls=120 | 0:40 7:35 11:6 14:1 17:33 31:1e 
+AKSROW: AKS opens=41 calls=120 | 0:40 7:35 11:6 14:1 17:33 31:1e 
+AKSROW: AKS opens=41 calls=121 | 0:41 7:35 11:6 14:1 17:33 31:1e 
+AKSROW: AKS opens=41 calls=122 | 0:41 7:36 11:6 14:1 17:33 31:1e 
+AKSROW: AKS opens=41 calls=123 | 0:41 7:36 11:7 14:1 17:33 31:1e 
+AKSROW: AKS opens=41 calls=124 | 0:41 7:36 11:8 14:1 17:33 31:1e 
+AKSROW: AKS opens=41 calls=125 | 0:41 7:36 11:9 14:1 17:33 31:1e 
+AKSROW: AKS opens=41 calls=126 | 0:41 7:36 11:9 14:1 17:34 31:1e 
+AKSROW: AKS opens=41 calls=127 | 0:41 7:36 11:9 14:1 17:35 31:1e 
+AKSROW: AKS opens=41 calls=128 | 0:41 7:36 11:10 14:1 17:35 31:1e 
+AKSROW: AKS opens=41 calls=129 | 0:41 7:36 11:11 14:1 17:35 31:1e 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8906800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8906800 size=2048)
+AKSROW: AKS opens=41 calls=130 | 0:41 7:36 11:11 14:1 17:35 31:1e 35:1 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8906800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+AKSROW: AKS opens=41 calls=131 | 0:41 7:36 11:12 14:1 17:35 31:1e 35:1 
+GPUHO t=147 offers=0 completions=0 failures=0 abandoned=0
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+GPUHO t=148 offers=0 completions=0 failures=0 abandoned=0
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d861f800 size=2048)
+AKSROW: AKS opens=41 calls=132 | 0:41 7:36 11:12 14:1 17:36 31:1e 35:1 
+AKSROW: AKS opens=41 calls=133 | 0:41 7:36 11:12 14:1 17:37 31:1e 35:1 
+AKSROW: AKS opens=42 calls=133 | 0:41 7:36 11:12 14:1 17:37 31:1e 35:1 
+AKSROW: AKS opens=42 calls=134 | 0:42 7:36 11:12 14:1 17:37 31:1e 35:1 
+AKSROW: AKS opens=42 calls=135 | 0:42 7:36 11:12 14:1 17:38 31:1e 35:1 
+AKSROW: AKS opens=42 calls=136 | 0:42 7:36 11:12 14:1 17:39 31:1e 35:1 
+AKSROW: AKS opens=42 calls=137 | 0:42 7:37 11:12 14:1 17:39 31:1e 35:1 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d861f800 size=2048)
+AKSROW: AKS opens=42 calls=138 | 0:42 7:37 11:12 14:1 17:40 31:1e 35:1 
+AKSROW: AKS opens=42 calls=139 | 0:42 7:37 11:12 14:1 17:41 31:1e 35:1 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d861f800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff01e9f4800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0dd229800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+AKSROW: AKS opens=42 calls=140 | 0:42 7:37 11:12 14:1 17:42 31:1e 35:1 
+AKSROW: AKS opens=42 calls=141 | 0:42 7:37 11:12 14:1 17:43 31:1e 35:1 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+AKSROW: AKS opens=43 calls=141 | 0:42 7:37 11:12 14:1 17:43 31:1e 35:1 
+AKSROW: AKS opens=43 calls=142 | 0:43 7:37 11:12 14:1 17:43 31:1e 35:1 
+AKSROW: AKS opens=43 calls=143 | 0:43 7:38 11:12 14:1 17:43 31:1e 35:1 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0dd229800 size=2048)
+AKSROW: AKS opens=43 calls=144 | 0:43 7:38 11:12 14:1 17:44 31:1e 35:1 
+AKSROW: AKS opens=43 calls=145 | 0:43 7:38 11:12 14:1 17:45 31:1e 35:1 
+AKSROW: AKS opens=43 calls=146 | 0:43 7:39 11:12 14:1 17:45 31:1e 35:1 
+AKSROW: AKS opens=44 calls=146 | 0:43 7:39 11:12 14:1 17:45 31:1e 35:1 
+AKSROW: AKS opens=44 calls=147 | 0:44 7:39 11:12 14:1 17:45 31:1e 35:1 
+AKSROW: AKS opens=44 calls=148 | 0:44 7:39 11:12 14:1 17:46 31:1e 35:1 
+AKSROW: AKS opens=44 calls=149 | 0:44 7:39 11:12 14:1 17:47 31:1e 35:1 
+AKSROW: AKS opens=44 calls=150 | 0:44 7:40 11:12 14:1 17:47 31:1e 35:1 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0dd229800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0dd229800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d839a000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d67df000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+AKSROW: AKS opens=45 calls=150 | 0:44 7:40 11:12 14:1 17:47 31:1e 35:1 
+AKSROW: AKS opens=45 calls=151 | 0:45 7:40 11:12 14:1 17:47 31:1e 35:1 
+AKSROW: AKS opens=45 calls=152 | 0:45 7:41 11:12 14:1 17:47 31:1e 35:1 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+AKSROW: AKS opens=45 calls=153 | 0:45 7:42 11:12 14:1 17:47 31:1e 35:1 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+AKSROW: AKS opens=45 calls=154 | 0:45 7:42 11:12 14:1 17:48 31:1e 35:1 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8906800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8906800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d67df000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d839a000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d839a000 size=2048)
+AKSROW: AKS opens=46 calls=154 | 0:45 7:42 11:12 14:1 17:48 31:1e 35:1 
+AKSROW: AKS opens=46 calls=155 | 0:46 7:42 11:12 14:1 17:48 31:1e 35:1 
+AKSROW: AKS opens=46 calls=156 | 0:46 7:43 11:12 14:1 17:48 31:1e 35:1 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d839a000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+AKSROW: AKS opens=46 calls=157 | 0:46 7:43 11:12 14:1 17:49 31:1e 35:1 
+AKSROW: AKS opens=46 calls=158 | 0:46 7:43 11:12 14:1 17:50 31:1e 35:1 
+AKSROW: AKS opens=46 calls=159 | 0:46 7:43 11:12 14:1 17:51 31:1e 35:1 
+AKSROW: AKS opens=46 calls=160 | 0:46 7:43 11:12 14:1 17:52 31:1e 35:1 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d839a000 size=2048)
+AKSROW: AKS opens=47 calls=160 | 0:46 7:43 11:12 14:1 17:52 31:1e 35:1 
+AKSROW: AKS opens=47 calls=161 | 0:47 7:43 11:12 14:1 17:52 31:1e 35:1 
+AKSROW: AKS opens=47 calls=162 | 0:47 7:44 11:12 14:1 17:52 31:1e 35:1 
+AKSROW: AKS opens=48 calls=162 | 0:47 7:44 11:12 14:1 17:52 31:1e 35:1 
+AKSROW: AKS opens=48 calls=163 | 0:48 7:44 11:12 14:1 17:52 31:1e 35:1 
+AKSROW: AKS opens=48 calls=164 | 0:48 7:45 11:12 14:1 17:52 31:1e 35:1 
+AKSROW: AKS opens=48 calls=165 | 0:48 7:45 11:12 14:1 17:53 31:1e 35:1 
+AKSROW: AKS opens=48 calls=166 | 0:48 7:45 11:12 14:1 17:54 31:1e 35:1 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d839a000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d839a000 size=2048)
+AKSROW: AKS opens=48 calls=167 | 0:48 7:45 11:12 14:1 17:55 31:1e 35:1 
+AKSROW: AKS opens=48 calls=168 | 0:48 7:45 11:12 14:1 17:56 31:1e 35:1 
+AKSROW: AKS opens=48 calls=169 | 0:48 7:45 11:12 14:1 17:57 31:1e 35:1 
+AKSROW: AKS opens=48 calls=170 | 0:48 7:45 11:12 14:1 17:58 31:1e 35:1 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d839a000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d69d7000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8fd3000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+AKSROW: AKS opens=48 calls=171 | 0:48 7:45 11:12 14:1 17:59 31:1e 35:1 
+AKSROW: AKS opens=48 calls=172 | 0:48 7:45 11:12 14:1 17:60 31:1e 35:1 
+RAM_WATCHDOG newUserClient call=2 type=1 existing=0 rc=0x0 client=0xfffffff5000cf000
+XNU-TRAP: pc=0x10092882c lr=0x10092882c esr=0xf2000001 tid=1218
+XNU-DYLD-IMAGE: watchdogd pc=0x10092882c /usr/libexec/watchdogd+0xb82c load=0x10091d000 images=150
+XNU-TRAP-IMAGE: watchdogd pc=0x10092882c file=/usr/libexec/watchdogd off=0xb82c map=0x10091d000+0x10000
+AKSROW: AKS opens=48 calls=173 | 0:48 7:45 11:12 14:1 17:61 31:1e 35:1 
+AKSROW: AKS opens=49 calls=173 | 0:48 7:45 11:12 14:1 17:61 31:1e 35:1 
+AKSROW: AKS opens=49 calls=174 | 0:49 7:45 11:12 14:1 17:61 31:1e 35:1 
+AKSROW: AKS opens=49 calls=175 | 0:49 7:45 11:12 14:1 17:62 31:1e 35:1 
+AKSROW: AKS opens=49 calls=176 | 0:49 7:46 11:12 14:1 17:62 31:1e 35:1 
+AKSROW: AKS opens=49 calls=177 | 0:49 7:46 11:12 14:1 17:63 31:1e 35:1 
+AKSROW: AKS opens=49 calls=178 | 0:49 7:46 11:12 14:1 17:64 31:1e 35:1 
+AKSROW: AKS opens=49 calls=179 | 0:49 7:46 11:12 14:1 17:65 31:1e 35:1 
+AKSROW: AKS opens=49 calls=180 | 0:49 7:46 11:12 14:1 17:66 31:1e 35:1 
+AKSROW: AKS opens=49 calls=181 | 0:49 7:46 11:12 14:1 17:67 31:1e 35:1 
+AKSROW: AKS opens=49 calls=182 | 0:49 7:46 11:12 14:1 17:68 31:1e 35:1 
+AKSROW: AKS opens=49 calls=183 | 0:49 7:46 11:12 14:1 17:69 31:1e 35:1 
+AKSROW: AKS opens=49 calls=184 | 0:49 7:46 11:12 14:1 17:70 31:1e 35:1 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8906800 size=2048)
+AKSROW: AKS opens=49 calls=185 | 0:49 7:46 11:12 14:1 17:71 31:1e 35:1 
+AKSROW: AKS opens=49 calls=186 | 0:49 7:46 11:12 14:1 17:72 31:1e 35:1 
+AKSROW: AKS opens=49 calls=187 | 0:49 7:46 11:12 14:1 17:73 31:1e 35:1 
+AKSROW: AKS opens=49 calls=188 | 0:49 7:46 11:12 14:1 17:74 31:1e 35:1 
+AKSROW: AKS opens=49 calls=189 | 0:49 7:46 11:12 14:1 17:75 31:1e 35:1 
+AKSROW: AKS opens=49 calls=190 | 0:49 7:46 11:12 14:1 17:76 31:1e 35:1 
+GOP20: VS heartbeat n=5 tick=18000 polls=18000 sends=0 head=0 timer=0xfffffff33378bd60 armed=1
+PROC[0] launchd p1 n7 r2 w5 b0 t1 s4/20 W0 Cfffffff00772c64c U1cbe914f0 +9880000
+PROC[1] backboardd p56 n10 r1 w9 b0 t1 s1/47 Wfffffff4197167c0 Cfffffff0077b43dc U1cbe91ad0 +9880000
+PROC[2] SpringBoard p26 n11 r2 w9 b0 t1 s1/47 W0 Cfffffff00729c894 U1cbe91030 +9880000
+PROC[4] runningboardd p25 n9 r2 w7 b0 t1 s1/31 W0 Cfffffff00729c894 U1cbe91030 +9880000
+PROC[7] cfprefsd p93 n7 r1 w6 b0 t1 s1/31 Wfffffff5e61c8660 Cfffffff007782e98 U1cbe9892c +9880000
+PROC[9] kernel_task p0 n79 r10 w69 b0 t1 s9/91 Wfffffff007b77380 Cfffffff0073e0d94 U0 +ffffffff
+UIT[0] MAIN B p56 image=100cb9000 err=0 cache+=9880000 PC=1cbe91ad0 LR=1db42069c FPerr=0
+UIT[1] trap=203 opt=1eb96ec1c remote=0 recv=1 msgid=0 peer=-1 pt=0 q=0 w=0 t=0 e1 qm=0 (sampled, not atomic)
+UIT[2] B FP01 6ugfse 6NGOU0 6NFetS 6ugfby 6Hmkoa 6HrZ68 6HrhVe 6NGOU0
+UIT[3] B FP09 6NFetS 6HrhSq 40pMam 6NGOU0 6NFetS 40p2Cq 40p2e0 6jwaD4
+UIT[4] B FP17 0 0 0 0 0 0 0 0
+UIT[5] B FP25 0 0 0 0 0 0 0 0
+UIT[6] peer e0=owner(-1=none) e1=not Mach2 e2=no remote e3=no space e4=lookup failed e5=receive arg candidate; FPerr 0/1/2/3
+UIT[7] MAIN S p26 image=100619000 err=0 cache+=9880000 PC=1cbe91030 LR=1cbea2b18 FPerr=0
+UIT[8] trap=ffffffffffffffd1 opt=400304003 remote=7b03 recv=1e03 msgid=5b9171 peer=1 pt=fffffff50013fe20 q=4 w=0 t=0 e0 qm=fff
+UIT[9] S FP01 7BwYsu 7BwHKa 6NL7hK 6NLAMG 6NLBDq 6NLv10 6NLuDy 6hxtfC
+UIT[10] S FP09 6hxtsu 6NGOU0 6NFetS 6hxtsC 6hyS6G 7F3bN8 6jwaD4 0
+UIT[11] S FP17 0 0 0 0 0 0 0 0
+UIT[12] S FP25 0 0 0 0 0 0 0 0
+UIT[13] peer e0=owner(-1=none) e1=not Mach2 e2=no remote e3=no space e4=lookup failed e5=receive arg candidate; FPerr 0/1/2/3
+GPUHO t=149 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=150 offers=0 completions=0 failures=0 abandoned=0
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8906800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8fd3000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8906800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d839a000 size=2048)
+AKSROW: AKS opens=50 calls=190 | 0:49 7:46 11:12 14:1 17:76 31:1e 35:1 
+AKSROW: AKS opens=50 calls=191 | 0:50 7:46 11:12 14:1 17:76 31:1e 35:1 
+AKSROW: AKS opens=50 calls=192 | 0:50 7:47 11:12 14:1 17:76 31:1e 35:1 
+AKSROW: AKS opens=50 calls=193 | 0:50 7:47 11:12 14:1 17:77 31:1e 35:1 
+AKSROW: AKS opens=50 calls=194 | 0:50 7:47 11:12 14:1 17:78 31:1e 35:1 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d839a000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d839a000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d69d7000 size=2048)
+AKSROW: AKS opens=51 calls=194 | 0:50 7:47 11:12 14:1 17:78 31:1e 35:1 
+AKSROW: AKS opens=51 calls=195 | 0:51 7:47 11:12 14:1 17:78 31:1e 35:1 
+AKSROW: AKS opens=51 calls=196 | 0:51 7:48 11:12 14:1 17:78 31:1e 35:1 
+static IOReturn AppleMobileFileIntegrityUserClient::isCdhashInTrustCache(OSObject *, void *, IOExternalMethodArguments *): Process 99 is checking if a cdhash is in the trust cache
+static IOReturn AppleMobileFileIntegrityUserClient::isCdhashInTrustCache(OSObject *, void *, IOExternalMethodArguments *): Returning IOReturn 0x0 to process 99
+apfs_is_valid_class:2242: disk1s1 rejecting class open (class 2) because we're not content protected
+AKSROW: AKS opens=52 calls=196 | 0:51 7:48 11:12 14:1 17:78 31:1e 35:1 
+AKSROW: AKS opens=52 calls=197 | 0:52 7:48 11:12 14:1 17:78 31:1e 35:1 
+AKSROW: AKS opens=52 calls=198 | 0:52 7:48 11:12 14:1 17:79 31:1e 35:1 
+AKSROW: AKS opens=52 calls=199 | 0:52 7:49 11:12 14:1 17:79 31:1e 35:1 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d69d7000 size=2048)
+AKSROW: AKS opens=53 calls=199 | 0:52 7:49 11:12 14:1 17:79 31:1e 35:1 
+AKSROW: AKS opens=53 calls=200 | 0:53 7:49 11:12 14:1 17:79 31:1e 35:1 
+AKSROW: AKS opens=53 calls=201 | 0:53 7:49 11:12 14:1 17:80 31:1e 35:1 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d69d7000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d69d7000 size=2048)
+AKSROW: AKS opens=54 calls=201 | 0:53 7:49 11:12 14:1 17:80 31:1e 35:1 
+AKSROW: AKS opens=54 calls=202 | 0:54 7:49 11:12 14:1 17:80 31:1e 35:1 
+AKSROW: AKS opens=54 calls=203 | 0:54 7:49 11:12 14:1 17:81 31:1e 35:1 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d69d7000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d69d7000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+AKSROW: AKS opens=54 calls=204 | 0:54 7:49 11:12 14:1 17:82 31:1e 35:1 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+AKSROW: AKS opens=55 calls=204 | 0:54 7:49 11:12 14:1 17:82 31:1e 35:1 
+AKSROW: AKS opens=55 calls=205 | 0:55 7:49 11:12 14:1 17:82 31:1e 35:1 
+AKSROW: AKS opens=55 calls=206 | 0:55 7:49 11:12 14:1 17:83 31:1e 35:1 
+AKSROW: AKS opens=55 calls=207 | 0:55 7:50 11:12 14:1 17:83 31:1e 35:1 
+GPUHO t=151 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=152 offers=0 completions=0 failures=0 abandoned=0
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+AKSROW: AKS opens=55 calls=208 | 0:55 7:50 11:12 14:1 17:84 31:1e 35:1 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d87d4800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d7e6f800 size=2048)
+AKSROW: AKS opens=55 calls=209 | 0:55 7:50 11:12 14:1 17:85 31:1e 35:1 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0db334000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0db334000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff08c567000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d7e6f800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8b94800 size=2048)
+AKSROW: AKS opens=56 calls=209 | 0:55 7:50 11:12 14:1 17:85 31:1e 35:1 
+AKSROW: AKS opens=56 calls=210 | 0:56 7:50 11:12 14:1 17:85 31:1e 35:1 
+AKSROW: AKS opens=56 calls=211 | 0:56 7:51 11:12 14:1 17:85 31:1e 35:1 
+AKSROW: AKS opens=57 calls=211 | 0:56 7:51 11:12 14:1 17:85 31:1e 35:1 
+AKSROW: AKS opens=57 calls=212 | 0:57 7:51 11:12 14:1 17:85 31:1e 35:1 
+AKSROW: AKS opens=57 calls=213 | 0:57 7:52 11:12 14:1 17:85 31:1e 35:1 
+AKSROW: AKS opens=58 calls=213 | 0:57 7:52 11:12 14:1 17:85 31:1e 35:1 
+AKSROW: AKS opens=58 calls=214 | 0:58 7:52 11:12 14:1 17:85 31:1e 35:1 
+AKSROW: AKS opens=58 calls=215 | 0:58 7:52 11:12 14:1 17:86 31:1e 35:1 
+AKSROW: AKS opens=58 calls=216 | 0:58 7:53 11:12 14:1 17:86 31:1e 35:1 
+AKSROW: AKS opens=58 calls=217 | 0:58 7:53 11:12 14:1 17:87 31:1e 35:1 
+AKSROW: AKS opens=59 calls=217 | 0:58 7:53 11:12 14:1 17:87 31:1e 35:1 
+AKSROW: AKS opens=59 calls=218 | 0:59 7:53 11:12 14:1 17:87 31:1e 35:1 
+AKSROW: AKS opens=59 calls=219 | 0:59 7:54 11:12 14:1 17:87 31:1e 35:1 
+AKSROW: AKS opens=59 calls=220 | 0:59 7:54 11:12 14:1 17:88 31:1e 35:1 
+AKSROW: AKS opens=60 calls=220 | 0:59 7:54 11:12 14:1 17:88 31:1e 35:1 
+AKSROW: AKS opens=60 calls=221 | 0:60 7:54 11:12 14:1 17:88 31:1e 35:1 
+AKSROW: AKS opens=60 calls=222 | 0:60 7:54 11:12 14:1 17:89 31:1e 35:1 
+AKSROW: AKS opens=60 calls=223 | 0:60 7:55 11:12 14:1 17:89 31:1e 35:1 
+AKSROW: AKS opens=61 calls=223 | 0:60 7:55 11:12 14:1 17:89 31:1e 35:1 
+AKSROW: AKS opens=61 calls=224 | 0:61 7:55 11:12 14:1 17:89 31:1e 35:1 
+AKSROW: AKS opens=61 calls=225 | 0:61 7:55 11:12 14:1 17:90 31:1e 35:1 
+PROC[0] launchd p1 n7 r1 w6 b0 t1 s1/37 Wfffffff33383be40 Cfffffff00772c64c U1cbe914f0 +9880000
+PROC[1] backboardd p56 n8 r0 w8 b0 t1 s1/47 Wfffffff4197167c0 Cfffffff0077b43dc U1cbe91ad0 +9880000
+PROC[2] SpringBoard p26 n11 r0 w11 b0 t1 s1/47 W0 Cfffffff00729c894 U1cbe91030 +9880000
+PROC[4] runningboardd p25 n9 r1 w8 b0 t1 s1/31 W0 Cfffffff00729c894 U1cbe91030 +9880000
+PROC[5] lsd p99 n8 r0 w8 b0 t1 s1/31 Wfffffff4ffac7480 Cfffffff007750d3c U1cbe91538 +9880000
+PROC[6] keybagd p43 n3 r0 w3 b0 t1 s1/31 W0 Cfffffff00729c894 U1cbe91030 +9880000
+PROC[7] cfprefsd p93 n7 r2 w5 b0 t1 s1/4 Wfffffff5e61c8660 Cfffffff007782e98 U1cbe9892c +9880000
+PROC[9] kernel_task p0 n80 r9 w71 b0 t1 s9/91 Wfffffff007b77380 Cfffffff0073e0d94 U0 +ffffffff
+GPUHO t=153 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=154 offers=0 completions=0 failures=0 abandoned=0
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8b94800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d69d7000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d69d7000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d69d7000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8b94800 size=2048)
+AKSROW: AKS opens=61 calls=226 | 0:61 7:55 11:12 14:1 17:90 31:1e 35:2 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8b94800 size=2048)
+AKSROW: AKS opens=62 calls=226 | 0:61 7:55 11:12 14:1 17:90 31:1e 35:2 
+AKSROW: AKS opens=62 calls=227 | 0:62 7:55 11:12 14:1 17:90 31:1e 35:2 
+AKSROW: AKS opens=62 calls=228 | 0:62 7:55 11:12 14:1 17:91 31:1e 35:2 
+AKSROW: AKS opens=62 calls=229 | 0:62 7:56 11:12 14:1 17:91 31:1e 35:2 
+AKSROW: AKS opens=62 calls=230 | 0:62 7:56 11:12 14:1 17:92 31:1e 35:2 
+AKSROW: AKS opens=63 calls=230 | 0:62 7:56 11:12 14:1 17:92 31:1e 35:2 
+AKSROW: AKS opens=63 calls=231 | 0:63 7:56 11:12 14:1 17:92 31:1e 35:2 
+AKSROW: AKS opens=63 calls=232 | 0:63 7:56 11:12 14:1 17:93 31:1e 35:2 
+AKSROW: AKS opens=63 calls=233 | 0:63 7:56 11:12 14:1 17:94 31:1e 35:2 
+AKSROW: AKS opens=63 calls=234 | 0:63 7:56 11:12 14:1 17:95 31:1e 35:2 
+AKSROW: AKS opens=63 calls=235 | 0:63 7:57 11:12 14:1 17:95 31:1e 35:2 
+AKSROW: AKS opens=63 calls=236 | 0:63 7:57 11:12 14:1 17:96 31:1e 35:2 
+AKSROW: AKS opens=63 calls=237 | 0:63 7:57 11:12 14:1 17:97 31:1e 35:2 
+AKSROW: AKS opens=63 calls=238 | 0:63 7:57 11:12 14:1 17:98 31:1e 35:2 
+AKSROW: AKS opens=63 calls=239 | 0:63 7:57 11:12 14:1 17:99 31:1e 35:2 
+AKSROW: AKS opens=63 calls=240 | 0:63 7:57 11:12 14:1 17:100 31:1e 35:2 
+AKSROW: AKS opens=63 calls=241 | 0:63 7:57 11:12 14:1 17:101 31:1e 35:2 
+AKSROW: AKS opens=63 calls=242 | 0:63 7:57 11:12 14:1 17:102 31:1e 35:2 
+AKSROW: AKS opens=63 calls=243 | 0:63 7:57 11:12 14:1 17:103 31:1e 35:2 
+AKSROW: AKS opens=63 calls=244 | 0:63 7:57 11:12 14:1 17:104 31:1e 35:2 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8b94800 size=2048)
+AKSROW: AKS opens=63 calls=245 | 0:63 7:57 11:12 14:1 17:105 31:1e 35:2 
+AKSROW: AKS opens=63 calls=246 | 0:63 7:57 11:12 14:1 17:106 31:1e 35:2 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8b94800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8b94800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8b94800 size=2048)
+AKSROW: AKS opens=63 calls=247 | 0:63 7:57 11:12 14:1 17:107 31:1e 35:2 
+AKSROW: AKS opens=63 calls=248 | 0:63 7:57 11:12 14:1 17:108 31:1e 35:2 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8b94800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff09582d000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff09582d000 size=2048)
+AKSROW: AKS opens=63 calls=249 | 0:63 7:57 11:12 14:1 17:109 31:1e 35:2 
+AKSROW: AKS opens=63 calls=250 | 0:63 7:57 11:12 14:1 17:110 31:1e 35:2 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff09582d000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8b94800 size=2048)
+AKSROW: AKS opens=63 calls=251 | 0:63 7:57 11:12 14:1 17:111 31:1e 35:2 
+AKSROW: AKS opens=63 calls=252 | 0:63 7:57 11:12 14:1 17:112 31:1e 35:2 
+AKSROW: AKS opens=63 calls=253 | 0:63 7:57 11:12 14:1 17:113 31:1e 35:2 
+AKSROW: AKS opens=63 calls=254 | 0:63 7:57 11:12 14:1 17:114 31:1e 35:2 
+AKSROW: AKS opens=63 calls=255 | 0:63 7:57 11:12 14:1 17:115 31:1e 35:2 
+AKSROW: AKS opens=63 calls=256 | 0:63 7:57 11:12 14:1 17:116 31:1e 35:2 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8b94800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d69d7000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff09582d000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0db334000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8b94800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0956c2800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0956c2800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0956c2000 size=2048)
+AKSROW: AKS opens=64 calls=256 | 0:63 7:57 11:12 14:1 17:116 31:1e 35:2 
+AKSROW: AKS opens=64 calls=257 | 0:64 7:57 11:12 14:1 17:116 31:1e 35:2 
+AKSROW: AKS opens=64 calls=258 | 0:64 7:58 11:12 14:1 17:116 31:1e 35:2 
+AKSROW: AKS opens=64 calls=259 | 0:64 7:58 11:12 14:1 17:116 31:1e 35:3 
+AKSROW: AKS opens=64 calls=260 | 0:64 7:58 11:12 14:1 17:116 31:1e 35:4 
+GPUHO t=155 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=156 offers=0 completions=0 failures=0 abandoned=0
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0956c2000 size=2048)
+Couldn't build index for com.apple.coresymbolicationd: Not eligible for acceleration
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0956c2000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0956c2800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8c82000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8c82000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8c82000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0956c2800 size=2048)
+AKSROW: AKS opens=64 calls=261 | 0:64 7:58 11:12 14:1 17:117 31:1e 35:4 
+AKSROW: AKS opens=64 calls=262 | 0:64 7:58 11:12 14:1 17:118 31:1e 35:4 
+AKSROW: AKS opens=64 calls=263 | 0:64 7:58 11:12 14:1 17:119 31:1e 35:4 
+AKSROW: AKS opens=64 calls=264 | 0:64 7:58 11:12 14:1 17:120 31:1e 35:4 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0956c2800 size=2048)
+AKSROW: AKS opens=64 calls=265 | 0:64 7:59 11:12 14:1 17:120 31:1e 35:4 
+AKSROW: AKS opens=64 calls=266 | 0:64 7:59 11:13 14:1 17:120 31:1e 35:4 
+AKSROW: AKS opens=64 calls=267 | 0:64 7:60 11:13 14:1 17:120 31:1e 35:4 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0956c2800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0956c2800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff09e286000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff09dbc1000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0956c2800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff09dbc1800 size=2048)
+AKSROW: AKS opens=64 calls=268 | 0:64 7:60 11:14 14:1 17:120 31:1e 35:4 
+AKSROW: AKS opens=64 calls=269 | 0:64 7:60 10:1 11:14 14:1 17:120 31:1e 35:4 
+AKSROW: AKS opens=64 calls=270 | 0:64 7:60 10:1 11:14 14:1 17:121 31:1e 35:4 
+AKSROW: AKS opens=65 calls=270 | 0:64 7:60 10:1 11:14 14:1 17:121 31:1e 35:4 
+AKSROW: AKS opens=65 calls=271 | 0:65 7:60 10:1 11:14 14:1 17:121 31:1e 35:4 
+AKSROW: AKS opens=65 calls=272 | 0:65 7:61 10:1 11:14 14:1 17:121 31:1e 35:4 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff09dbc1800 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8c82000 size=2048)
+AKSROW: AKS opens=65 calls=273 | 0:65 7:61 10:1 11:14 14:1 17:122 31:1e 35:4 
+PROC[0] launchd p1 n7 r0 w7 b0 t1 s1/20 Wfffffff33383be40 Cfffffff00772c64c U1cbe914f0 +9880000
+PROC[1] backboardd p56 n7 r0 w7 b0 t1 s1/47 Wfffffff4197167c0 Cfffffff0077b43dc U1cbe91ad0 +9880000
+PROC[2] SpringBoard p26 n7 r0 w7 b0 t1 s1/47 W0 Cfffffff00729c894 U1cbe91030 +9880000
+PROC[4] runningboardd p25 n8 r0 w8 b0 t1 s1/31 W0 Cfffffff00729c894 U1cbe91030 +9880000
+PROC[6] keybagd p43 n2 r0 w2 b0 t1 s1/31 W0 Cfffffff00729c894 U1cbe91030 +9880000
+PROC[7] cfprefsd p93 n6 r0 w6 b0 t1 s1/4 Wfffffff5e61c8660 Cfffffff007782e98 U1cbe9892c +9880000
+PROC[8] containermanage p64 n4 r0 w4 b0 t1 s1/31 W0 Cfffffff00729c894 U1cbe91030 +9880000
+UIT[0] B01x1 7BwHhG 7RGWQS 6ugfse 6NGOU0 6NFetS 6ugfby !0          B02x3 7BwHJm 7RGQmS 7RGQSW 0 0 0 !0                        
+UIT[1] B01x1 f5 6Hmkoa 6HrZ68 6HrhVe 6NGOU0 p-1/e1                 B02x3 f5 0 0 0 0 p-1/e1                                    
+UIT[2] B04x1 7BwH0m 7BwYiO 7BwYsu 7BwHKa 6GRS58 6GRTBW !0          B06x1 7BwH0m 7BwYiO 7BwYsu 7BwHKa 6HjCY4 6HsBGO !0         
+UIT[3] B04x1 f5 6GRXqW 6GSWli 6NuYzm 7RGS3i p-1/e2                 B06x1 f5 7RGS3i 7RGQSi 0 0 p-1/e2                          
+UIT[4] B07x1 7BwH0m 7BwYiO 7BwYsu 7BwHKa 6GRS58 6GRTBW !0          S01x1 7BwH0m 7BwYiO 7BwYsu 7BwHKa 6NL7hK 6NLAMG !0         
+UIT[5] B07x1 f5 6GRXqW 6ugfwS 7RGS3i 7RGQSi p-1/e2                 S01x1 f5 6NLBDq 6NLv10 6NLuDy 6hxtfC p1/e0                 
+UIT[6] S02x5 7BwHJm 7RGQmS 7RGQSW 0 0 0 !0                         S07x1 0 0 0 0 0 0 !0                                       
+UIT[7] S02x5 f5 0 0 0 0 p-1/e1                                     S07x1 f5 0 0 0 0 p-1/e1                                    
+GPUHO t=157 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=158 offers=0 completions=0 failures=0 abandoned=0
+AKSROW: AKS opens=66 calls=273 | 0:65 7:61 10:1 11:14 14:1 17:122 31:1e 35:4 
+AKSROW: AKS opens=66 calls=274 | 0:66 7:61 10:1 11:14 14:1 17:122 31:1e 35:4 
+AKSROW: AKS opens=66 calls=275 | 0:66 7:62 10:1 11:14 14:1 17:122 31:1e 35:4 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8c82000 size=2048)
+AKSROW: AKS opens=66 calls=276 | 0:66 7:62 10:1 11:14 14:1 17:122 31:1e 35:5 
+AKSROW: AKS opens=66 calls=277 | 0:66 7:62 10:1 11:14 14:1 17:122 31:1e 35:6 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8c82000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff09dbc1800 size=2048)
+AKSROW: AKS opens=66 calls=278 | 0:66 7:62 10:1 11:14 14:1 17:123 31:1e 35:6 
+AKSROW: AKS opens=67 calls=278 | 0:66 7:62 10:1 11:14 14:1 17:123 31:1e 35:6 
+AKSROW: AKS opens=67 calls=279 | 0:67 7:62 10:1 11:14 14:1 17:123 31:1e 35:6 
+ called while in KDP (tt=0xfffffff0d861f000 size=2048)
+AKSROW: AKS opens=71 calls=312 | 0:71 7:69 10:1 11:14 14:1 17:143 31:1e 35:8 
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d861f000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff09e286000 size=2048)
+AKSROW: AKS opens=72 calls=312 | 0:71 7:69 10:1 11:14 14:1 17:143 31:1e 35:8 
+AKSROW: AKS opens=72 calls=313 | 0:72 7:69 10:1 11:14 14:1 17:143 31:1e 35:8 
+AKSROW: AKS opens=72 calls=314 | 0:72 7:70 10:1 11:14 14:1 17:143 31:1e 35:8 
+ifnet_attach: Waiting for all kernel threads created for interface utun1 to get scheduled at least once.
+ifnet_attach: All kernel threads created for interface utun1 have been scheduled at least once. Proceeding.
+_dlil_attach_flowswitch_nexus: not attaching flowswitch to utun1
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff09e286000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff09e286000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d861f000 size=2048)
+GPUHO t=175 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=176 offers=0 completions=0 failures=0 abandoned=0
+GOP20: CLIENT enter n=3 task=0xfffffff5e61f7890 pid=56 comm=backboardd type=0
+GOP20: CLIENT observed n=3 status=0x0 client=0xfffffff4196edb00 type=0 pid=56 calls=3
+GOP20: DOTPITCH n=2 rc=0x0 why=ok provider=0xfffffff3337c0ba0 prop=0xfffffff419ab58d0 pitch=4320
+GOP20: DOTPITCH n=3 rc=0x0 why=ok provider=0xfffffff3337c0ba0 prop=0xfffffff419ab58d0 pitch=4320
+SLOTASSIGN name=backboardd kernel=0 slot=0 va=20000000+3a700000 pid=56 conn=4
+CLOSE name=backboardd pid=56 cp=56 slot=0 kernel=0 conn=4 st=0 freed=1 via=clos
+SLOTASSIGN name=backboardd kernel=0 slot=0 va=20000000+3a700000 pid=56 conn=5
+SLOTASSIGN name=backboardd kernel=0 slot=2 va=6aaa9000+aaa9000 pid=56 conn=6
+CLOSE name=backboardd pid=56 cp=56 slot=2 kernel=0 conn=6 st=0 freed=1 via=clos
+SLOTASSIGN name=backboardd kernel=0 slot=2 va=6aaa9000+aaa9000 pid=56 conn=7
+SLOTASSIGN name=backboardd kernel=0 slot=3 va=75552000+aaa9000 pid=56 conn=8
+CLOSE name=backboardd pid=56 cp=56 slot=3 kernel=0 conn=8 st=0 freed=1 via=clos
+SLOTASSIGN name=backboardd kernel=0 slot=3 va=75552000+aaa9000 pid=56 conn=9
+SLOTASSIGN name=backboardd kernel=0 slot=4 va=5a700000+5900000 pid=56 conn=10
+CLOSE name=backboardd pid=56 cp=56 slot=4 kernel=0 conn=10 st=0 freed=1 via=clos
+SLOTASSIGN name=backboardd kernel=0 slot=4 va=5a700000+5900000 pid=56 conn=11
+GOP20: CLIENT enter n=4 task=0xfffffff5e61fb010 pid=54 comm=thermalmonitord type=0
+GOP20: CLIENT observed n=4 status=0x0 client=0xfffffff4196ea900 type=0 pid=54 calls=4
+GOP20: SWAIT enter n=1 client=0xfffffff4196edb00 id=0 flags=0x80000003 timeout=0
+GOP20: QSNAP pre n=1 q=0 id=0 masks=00000000/00000000 field32c=00000000 req54a=0 flags=1/0 surf=0 fence=0
+GOP20: QSNAP post n=2 q=0 id=0 masks=00000000/00000000 field32c=00000000 req54a=0 flags=1/0 surf=0 fence=0
+GOP20: SWAIT exit n=1 rc=0x0
+GPU65 TYPE1 opener=backboardd type=0x1
+GPU66 POSTOPEN armed tick=21280
+GOP20: DOTPITCH n=4 rc=0x0 why=ok provider=0xfffffff3337c0ba0 prop=0xfffffff419ab58d0 pitch=4320
+GOP20: SWAPEND enter n=1 req=0xfffffff7197ef214 mask=0x80000007 swapid=1 sid=2,0,0,0 display=1080x2376 dotpitch=4320
+GOP20: SWAPEND layer n=1 i=0 sid=2 src=0,0,1080,2376 dst=0,0,1080,2376
+GOP20: SWAPEND layer n=1 i=1 sid=0 src=0,0,0,0 dst=0,0,0,0
+GOP20: SWAPEND layer n=1 i=2 sid=0 src=0,0,0,0 dst=0,0,0,0
+GOP20: V282 n=1 req=0xfffffff3332eb000 swapid=1 mask=80000007/80000006/ff000000 dims=1080x2376/1080x2376 opts=0/0/0 surf=fffffff41946c930,0,0,0 rect11=0,0,1080,2376 rect51=0,0,1080,2376
+GOP20: V282 meta n=1 surf0=0xfffffff41946c930 metaIOS=1 w=1080 h=2376 stride=4352 fmt=0x42475241 alloc=10342400 planes=0 offset=0 desc=0xfffffff419d29f18 md=1 len=10342400
+GOP20: V282 accept n=1 swapid=1 mask=80000007/80000006/ff000000 planes=0 offset=0
+BP:00:DISPLAY HANDOFF: CPU scanout copy pending; diagnostic renderer yielding
+BP:01:time=179s idle=0s IRQ=338958 monitor=179 lost=2494 root=1 procs=153 free=526881
+BP:02:UFS requests=213481 verified4K=885068 failures=0 integrity=0 published=2
+BP:03:TCR=22a51a251a TTBR0=106a20000 TTBR1=106a21000 SCTLR=3454593d
+BP:04:last IRQ PC=fffffff007461d60 PSR=60400304 SP=fffffffa8ff0fe60 (sample, not a fault diagnosis)
+BP:05:stage: pid=0  PE_lockdown_iokit
+BP:06:B01x1 7BwHhG 7RGWQS 6ugfse 6NGOU0 6NFetS 6ugfby !0          B02x1 7BwHJm 7RGQmS 7RGQSW 0 0 0 !0                        
+BP:07:B01x1 f5 6Hmkoa 6HrZ68 6HrhVe 6NGOU0 p-1/e1                 B02x1 f5 0 0 0 0 p-1/e1                                    
+BP:08:B03x1 7BwH0m 7BwYiO 7BwYsu 7BwHKa 6GRS58 6GRTBW !0          B04x1 7BwH0m 7BwYiO 7BwYsu 7BwHKa 6HjCY4 6HsBGO !0         
+BP:09:B03x1 f5 6GRXqW 6GSWli 6NuYzm 7RGS3i p-1/e2                 B04x1 f5 7RGS3i 7RGQSi 0 0 p-1/e2                          
+BP:10:B05x1 7BwH0m 7BwYiO 7BwYsu 7BwHKa 6GRS58 6GRTBW !0          S01x1 7BwH0m 7BwYiO 7BwYsu 7BwHKa 6NL7hK 6NLAMG !0         
+BP:11:B05x1 f5 6GRXqW 6ugfwS 7RGS3i 7RGQSi p-1/e2                 S01x1 f5 6NLBDq 6NLv10 6NLuDy 6hxtfC p1/e0                 
+BP:12:S02x1 0 0 0 0 0 0 !0                                                                                                   
+BP:13:S02x1 f5 0 0 0 0 p-1/e1                                                                                                
+BP:14:                                                                                                                       
+BP:15:                                                                                                                       
+BP:16:                                                                                                                       
+BP:17:                                                                                                                       
+BP:18:                                                                                                                       
+BP:19:                                                                                                                       
+BP:20:STACK64 1/2 B=p56+9880000 S=p26+9880000 T=p0 U=p0 T7 G7 b0 o0 rd0 PC/LR/FP8; last=MAIN32
+BP:21:p168 CommCenter status=b sig=11 exit=0 ns=2 sub=b
+BP:22:p183 watchdogd status=5 sig=5 exit=0 ns=2 sub=5
+BP:23:p189 watchdogd status=5 sig=5 exit=0 ns=2 sub=5
+BP:24:launchd p1 n8 r0 w8 b0 t1 s1/20 Wfffffff33383be40 Cfffffff00772c64c U1cbe914f0 +9880000
+BP:25:backboardd p56 n5 r0 w5 b0 t1 s1/47 Wfffffff4197167c0 Cfffffff0077b43dc U1cbe91ad0 +9880000
+BP:26:SpringBoard p26 n2 r0 w2 b0 t1 s1/47 W0 Cfffffff00729c894 U1cbe91030 +9880000
+BP:27:PreBoard: absent from this process pass
+BP:28:runningboardd p25 n7 r0 w7 b0 t1 s1/31 W0 Cfffffff00729c894 U1cbe91030 +9880000
+BP:29:lsd p99 n12 r0 w12 b0 t1 s1/31 Wfffffff4ffac7480 Cfffffff007750d3c U1cbe91538 +9880000
+BP:30:GIC stride=20000 last redistributor read: offset=80000 typer.lo=421
+BP:31:DISPLAY stage=0 PM=0 calls=0 callbacks=0 guard=0 owned=0
+BP:32:SWAP calls=0 accepted=0 reason=0 COPY calls=0 status=00000000 bytes=0 retired=0
+BP:33:HANDOFF calls=0 reason=0 attempts=0 (0=OK 1=IRQ 2=masked 3=writer timeout)
+BP:34:CLIENT calls=2 pid=96 type=0 status=00000000 class=
+BP:35:MEM totalMiB=4096 free4K=526881 active=160875 inactive=5920 wired=99776 speculative=253741
+BP:36:RAMDISK sparse=1 capacityMiB=8192 residentKiB=1228; free min/reserved/target=1500/128/2000
+BP:37:CPU IRQ phase=0 id=1023 quiesce=0 halt=0; phase 0=exit 2=clock 4=IPI 6=EOI; sleep-disabled=1
+BP:38:SMP req=1 run=7 cond=1 boot=0 | c1=step7 c2=step7 c3=step7 c4=step7 c5=step7 c6=step7 c7=step7
+BP:39:containermanage p64 n3 r0 w3 b0 t1 s1/31 W0 Cfffffff00729c894 U1cbe91030 +9880000
+BP:40:CLK cntfrq=19200000 dt-timebase=19200000 dt-converted=179501ms cntfrq-converted=179501ms (equal if the timebase is righ
+BP:41:PROC pass176 seen9 worker2 attempt176 busy0 age0s; trace phase0 index2; EXIT 214 nonzero15 crashsig6 drop0
+BP:42:TIMER vct=24451a289 cval=244547309 ctl=1 DAIF=200 (read-only monitor sample)
+BP:43:OBS pulse-worker=2 anchor=0 bind=5 result=0 depth=32 base=fffffffa7ad53000 (0=bound 1=invalid 2=UI owned)
+BP:44:GOP actual mapping virtual=0 physical=0 bytes=0
+BP:45:CMD n=230561 type=01 op=28 lun=00 ocs=00 rsp=21000000 scsi=0000 power=33
+BP:46:UFS TIME verify=57793 ms read=21843 ms verified=885068 blocks (3457 MiB) requests=213481
+GOP20: V276 n=1 q=0xfffffff3332eb000 presented=1 us=19978
+GOP20: SWAPEND post n=1 rc=0x0 pending=0 q1310=fffffff3332eb000 q1320=0 q1328=fffffff419b6a320 pm=0xfffffff24d21ad30 vt29=fffffff0079695c4 mgr_vt290=fffffff00796c65c
+IOMFB: default_fb_surface: No Default FB Surface found. Return error
+GOP20: SWAIT enter n=2 client=0xfffffff4196edb00 id=1 flags=0x1 timeout=0
+GOP20: QSNAP pre n=3 q=0 id=0 masks=00000000/00000000 field32c=00000000 req54a=0 flags=1/0 surf=0 fence=0
+GOP20: QSNAP post n=4 q=0 id=0 masks=00000000/00000000 field32c=00000000 req54a=0 flags=1/0 surf=0 fence=0
+GOP20: SWAIT exit n=2 rc=0x0
+GOP20: SWAIT enter n=3 client=0xfffffff4196edb00 id=1 flags=0x80000000 timeout=0
+GOP20: QSNAP pre n=5 q=0 id=0 masks=00000000/00000000 field32c=00000000 req54a=0 flags=1/0 surf=0 fence=0
+GOP20: QSNAP post n=6 q=0 id=0 masks=00000000/00000000 field32c=00000000 req54a=0 flags=1/0 surf=0 fence=0
+GOP20: SWAIT exit n=3 rc=0xe00002d5
+GOP20: SWAPEND enter n=2 req=0xfffffff7197ef214 mask=0x1 swapid=2 sid=3,0,0,0 display=1080x2376 dotpitch=4320
+GOP20: SWAPEND layer n=2 i=0 sid=3 src=0,0,1080,2376 dst=0,0,1080,2376
+GOP20: V282 n=2 req=0xfffffff3332eb000 swapid=2 mask=00000001/00000000/00000000 dims=1080x2376/1080x2376 opts=0/0/0 surf=fffffff41946cdc0,0,0,0 rect11=0,0,1080,2376 rect51=0,0,1080,2376
+GOP20: V282 meta n=2 surf0=0xfffffff41946cdc0 metaIOS=1 w=1080 h=2376 stride=4352 fmt=0x42475241 alloc=10342400 planes=0 offset=0 desc=0xfffffff419d28048 md=1 len=10342400
+GOP20: V282 accept n=2 swapid=2 mask=00000001/00000000/00000000 planes=0 offset=0
+GOP20: V276 n=2 q=0xfffffff3332eb000 presented=1 us=20487
+GOP20: SWAPEND post n=2 rc=0x0 pending=0 q1310=fffffff3332eb000 q1320=0 q1328=fffffff419b6a320 pm=0xfffffff24d21ad30 vt29=fffffff0079695c4 mgr_vt290=fffffff00796c65c
+AKSROW: AKS opens=72 calls=315 | 0:72 7:70 10:1 11:14 14:1 17:144 31:1e 35:8 
+AKSROW: AKS opens=73 calls=315 | 0:72 7:70 10:1 11:14 14:1 17:144 31:1e 35:8 
+AKSROW: AKS opens=73 calls=316 | 0:73 7:70 10:1 11:14 14:1 17:144 31:1e 35:8 
+AKSROW: AKS opens=73 calls=317 | 0:73 7:70 10:1 11:14 14:1 17:144 31:1e 35:9 
+AKSROW: AKS opens=73 calls=318 | 0:73 7:71 10:1 11:14 14:1 17:144 31:1e 35:9 
+AKSROW: AKS opens=73 calls=319 | 0:73 7:71 10:1 11:14 14:1 17:144 31:1e 35:10 
+Process[187] crashed: CommCenter. Too many corpses being created.
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8c82000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8c82000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d8c82000 size=2048)
+pmap_tt1_deallocate: called while in KDP (tt=0xfffffff0d861f000 size=2048)
+PROC[0] launchd p1 n8 r0 w8 b0 t1 s1/20 Wfffffff33383be40 Cfffffff00772c64c U1cbe914f0 +9880000
+PROC[4] runningboardd p25 n7 r0 w7 b0 t1 s1/31 W0 Cfffffff00729c894 U1cbe91030 +9880000
+PROC[5] lsd p99 n12 r0 w12 b0 t1 s1/31 Wfffffff4ffac7480 Cfffffff007750d3c U1cbe91538 +9880000
+PROC[9] kernel_task p0 n82 r9 w73 b0 t1 s9/91 Wfffffff007b77380 Cfffffff0073e0d94 U0 +ffffffff
+GPUHO t=177 offers=0 completions=0 failures=0 abandoned=0
+GPUHO t=178 offers=0 completions=0 failures=0 abandoned=0
+AKSROW: AKS opens=74 calls=319 | 0:73 7:71 10:1 11:14 14:1 17:144 31:1e 35:10 
+AKSROW: AKS opens=74 calls=320 | 0:74 7:71 10:1 11:14 14:1 17:144 31:1e 35:10 
+AKSROW: AKS opens=74 calls=321 | 0:74 7:72 10:1 11:14 14:1 17:144 31:1e 35:10 
+AKSROW: AKS opens=74 calls=322 | 0:74 7:72 10:1 11:14 14:1 17:144 31:1e 35:11 
+GOP20: SWAIT enter n=4 client=0xfffffff4196edb00 id=1 flags=0x80000000 timeout=0
+GOP20: QSNAP pre n=7 q=0 id=0 masks=00000000/00000000 field32c=00000000 req54a=0 flags=1/0 surf=0 fence=0
+GOP20: QSNAP post n=8 q=0 id=0 masks=00000000/00000000 field32c=00000000 req54a=0 flags=1/0 surf=0 fence=0
+GOP20: SWAIT exit n=4 rc=0x0
+GOP20: SWAIT enter n=5 client=0xfffffff4196edb00 id=2 flags=0x80000000 timeout=0
+GOP20: SWAIT exit n=5 rc=0xe00002d5
+GOP20: SWAPEND enter n=3 req=0xfffffff71954d814 mask=0x1 swapid=3 sid=2,0,0,0 display=1080x2376 dotpitc
