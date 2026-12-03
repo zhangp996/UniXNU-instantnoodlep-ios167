@@ -24,6 +24,7 @@
 | `gpu-slots5-capture.out` | `u2/gpu-slots5/capture/capture.out` | 5,800 | `aec6a7a1cea0c320628d7e48346930a3951fdd3949e5bc5e4325f0d349edf878` |
 | `gpu-slots5-manifest.json` | `u2/gpu-slots5/manifest.json` | 5,278 | `974e837541b68f48a28ca8407d2d708ae8f80ffc90dbb3e30f36e4500fe8aa62` |
 | `gpu-slots5-experiment.md` | 本目录新写（非复制） | — | — |
+| `gpu-slots5.patch` | 相对 `u2/slot-attrib/NativeAdrenoPublish.cpp` 的 diff | 1,436 | `12a3b8aa267ffc195ba7c405cbd9e15f1e0f482c57439808f39c4fa276eade3c` |
 | `seed3g-20h392-report.md` | `u2/seed3g-20h392/REPORT.md` | 15,694（原件） | `baa8e13d2702929fed69ea64f4bda2d5363f215aacbad1dcd3b21a17f3cf32b3` |
 | `slot-attrib-report.md` | `u2/slot-attrib/REPORT.md` | 23,874 | `a5acdc19ea7b4175f8386037d1dc0ebec6776dfe76d3a4098f8672efa7d8eaa3` |
 | `vulkan-nodevice-evidence.md` | `u2/vulkan-nodevice/EVIDENCE.md` | 9,550 | `45c20f2213bd3500af8c2a2f1d333d1c112a1377327640b66a2766636bce88e2` |
@@ -47,7 +48,7 @@
   `PUB no device`（4 槽占满）；179 s 时 BootProgress 打印 DEADLINE EXCEEDED，随后 CDC 端口消失。
 - `livecap530-gpu-slots5.log`、`gpu-slots5-capture.out`、`gpu-slots5-manifest.json`：
   A650 五槽布局实验（slot0 934 MiB + 89 MiB 第五窗口）。第五槽分配成功，失败前移到
-  `IOAcceleratorFamily2` 未加载；判读见 `gpu-slots5-experiment.md`。
+  `IOAcceleratorFamily2` 未加载；判读见 `gpu-slots5-experiment.md`，源码差异见 `gpu-slots5.patch`。
 - `seed3g-20h392-report.md`：3 GiB seed 的接入与逐文件复验报告。种子 UUID 绑定是
   通过显式改 `.config` 完成的（APFS 种子残留上一代卷超级块）。
 - `slot-attrib-report.md`：SLOT 探针的字段定义、判读规则和构建复现说明。

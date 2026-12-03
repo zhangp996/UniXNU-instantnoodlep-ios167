@@ -1,0 +1,18 @@
+--- u2/slot-attrib/NativeAdrenoPublish.cpp	2026-12-03 10:23:16.801730100 +0800
++++ u2/gpu-slots5/NativeAdrenoPublish.cpp	2026-12-03 12:23:39.088419000 +0800
+@@ -148,9 +148,13 @@
+  * wallpaper, iconservicesagent for the icons, WidgetRenderer_Default for the widgets: int-196's screen pictures showed a black wallpaper and white widget
+  * boxes, none of which had a native device), 170 MiB each (page aligned). int-198: iconservicesagent reached 128 MiB into its window and then lost its
+  * Metal device; whether the window is the cause is what the [gpu windows] log row decides before these sizes change. */
+-enum : unsigned {NativeAdrenoMaxClients=4};
++/* 5-slot experiment (2026-12-03): the render server's slot 0 is 934 MiB, its measured peak; the freed
++ * 89 MiB at 0x5A700000 is a fifth window, so the plugin's enumeration open no longer needs to evict a
++ * live Metal connection. This is the only functional change versus the slot-attribution source. */
++enum : unsigned {NativeAdrenoMaxClients=5};
+ static const struct {uint64_t start,bytes;} kClientWindows[NativeAdrenoMaxClients]={
+-    {0x20000000ull,0x40000000ull},{0x60000000ull,0x0AAA9000ull},{0x6AAA9000ull,0x0AAA9000ull},{0x75552000ull,0x0AAA9000ull}};
++    {0x20000000ull,0x3A700000ull},{0x60000000ull,0x0AAA9000ull},{0x6AAA9000ull,0x0AAA9000ull},
++    {0x75552000ull,0x0AAA9000ull},{0x5A700000ull,0x05900000ull}};
+ 
+ namespace {
+ void shiftName(char names[3][17]) {
