@@ -1,7 +1,7 @@
 name: package
 
-# The example's copy of the packaging action (docs/porting/packaging.md). Replace the
-# firmware repository below with this board's; the device name appears in the artifact
+# The device repository's packaging workflow (docs/porting/packaging.md). The firmware
+# repository and ref are workflow inputs; the device name appears in the artifact
 # paths. The platform seed comes from the repository secret UNIXNU_UNIQUE_CHIP_ID and is
 # baked into the images, so the run's artifacts belong to one device alone: download
 # them, then delete the run. Run it in a fork of the device repository.
@@ -12,8 +12,15 @@ on:
       os:
         description: "OS profile of the images"
         type: choice
-        options: ["16", "17", "26", "27"]
-        default: "17"
+        options: ["ios-16.7.16-20H392"]
+        default: "ios-16.7.16-20H392"
+      uefi_repository:
+        description: "Firmware repository (owner/uefi-instantnoodlep)"
+        required: true
+      uefi_ref:
+        description: "Firmware branch, tag or commit"
+        required: true
+        default: "main"
 
 permissions:
   contents: read
@@ -38,8 +45,9 @@ jobs:
           submodules: recursive
       - uses: actions/checkout@v4
         with:
-          repository: zhangp996/uefi-sheng   # this board's firmware checkout
-          path: uefi-sheng
+          repository: ${{ inputs.uefi_repository }}
+          ref: ${{ inputs.uefi_ref }}
+          path: uefi-instantnoodlep
           submodules: recursive   # the firmware volume builds from the checkout's submodules
       - name: tools
         run: |
@@ -58,8 +66,8 @@ jobs:
         env:
           seed: ${{ secrets.UNIXNU_UNIQUE_CHIP_ID }}
         run: |
-          if ! [[ "$seed" =~ ^[0-9a-fA-F]{8}$ ]]; then
-            echo 'Set the repository secret UNIXNU_UNIQUE_CHIP_ID: the platform seed of the device, 8 hex digits.' >&2
+          if ! [[ "$seed" =~ ^[0-9a-fA-F]{1,16}$ ]] || [[ "$seed" =~ ^0+$ ]]; then
+            echo 'Set UNIXNU_UNIQUE_CHIP_ID to a nonzero 1-16 digit hexadecimal platform identity seed.' >&2
             exit 1
           fi
       - name: package
@@ -67,7 +75,7 @@ jobs:
         env:
           UNIXNU_UNIQUE_CHIP_ID: ${{ secrets.UNIXNU_UNIQUE_CHIP_ID }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: scripts/package.sh --os "${{ inputs.os }}" --uefi ../uefi-sheng
+        run: scripts/package.sh --os "${{ inputs.os }}" --uefi ../uefi-instantnoodlep
       - name: images
         uses: actions/upload-artifact@v4
         with:
@@ -75,7 +83,7 @@ jobs:
           retention-days: 1
           if-no-files-found: error
           path: |
-            UniXNU/out/example/*/*/boot/boot.img
-            UniXNU/out/example/*/*/payload/payload.img
-            UniXNU/out/example/*/*/kernel/kernel.macho
-            UniXNU/out/example/*/*/package.manifest.json
+            UniXNU/out/instantnoodlep/*/*/boot/boot.img
+            UniXNU/out/instantnoodlep/*/*/payload/payload.img
+            UniXNU/out/instantnoodlep/*/*/kernel/kernel.macho
+            UniXNU/out/instantnoodlep/*/*/package.manifest.json

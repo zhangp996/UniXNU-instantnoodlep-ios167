@@ -124,6 +124,10 @@ kernel_args = ["-v", "serial=3", "native-ufs-root=1"]
 root_match_volume_uuid = "DADD93F8-DBBF-4B17-A1DF-0F11E64172F7"
 chip_id = "0x8015"
 unique_chip_id = "required"
+# First-boot request: one 4 GiB contiguous DarwinBoot window. Android's live memory
+# map shows 0x100000000..0x200000000 as System RAM; confirm the EFI allocation before
+# relying on this window. XNU's PhysicalBase/MemorySize come from DarwinBoot boot_args.
+owned_memory_size = "0x100000000"
 
 [package]
 unixnu = "../src/UniXNU"
