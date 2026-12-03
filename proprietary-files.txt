@@ -21,16 +21,17 @@
 # Firmware DTB (consumed by the firmware build, in uefi-instantnoodlep/Resources/DTBs):
 #   instantnoodlep.dtb | validated firmware | f7fa0c06d6719bd9a04f3a39be7fd117a527ced59904b5c76da8ae37c5de27f7 | UEFI FDT
 #
-# A650 firmware measured from the Hydrogen 15.H.45 OTA payload (vendor partition; not the
-# stock ColorOS 11 super.img). SHA-256 measured 2026-12-03.
+# A650 firmware measured from the stock ColorOS 11.F.64 OTA payload (vendor partition,
+# erofs; extracted 2026-12-03). The Hydrogen 15.H.45 payload has a different
+# a650_sqe.fw / a650_zap.b01 / .elf / .mdt; the stock values below are the target's.
 #   relative path | source | SHA-256 | consumer
-vendor/firmware/a650_zap.elf | OnePlus8ProHydrogen_15.H.45_OTA_0450_all_2202142225:vendor | b43bd7a7a93f2c488dad27ef550ffe8d1b5c5d098d1637d73e8c7b4c04cad058 | Adreno 650 ZAP
-vendor/firmware/a650_zap.b00 | OnePlus8ProHydrogen_15.H.45_OTA_0450_all_2202142225:vendor | ec9b9d5a67456384809624b14a00d15d36297e5f2e75728504cd872bc95e0947 | Adreno 650 ZAP split
-vendor/firmware/a650_zap.b01 | OnePlus8ProHydrogen_15.H.45_OTA_0450_all_2202142225:vendor | 94c3a1d972a0eb625538e43b9673c552fdb941c8e888cffba80571768fe9e4bd | Adreno 650 ZAP split
-vendor/firmware/a650_zap.b02 | OnePlus8ProHydrogen_15.H.45_OTA_0450_all_2202142225:vendor | a415e5452fa8f597670a6e51010e97bfabca7d20fbce8044caed64d9d5873113 | Adreno 650 ZAP split
-vendor/firmware/a650_zap.mdt | OnePlus8ProHydrogen_15.H.45_OTA_0450_all_2202142225:vendor | 95d7af3ba8cb2d45062f38a815ad6270c0ed5e0645885288d94f83f2f9b6fa33 | Adreno 650 ZAP split
-vendor/firmware/a650_sqe.fw | OnePlus8ProHydrogen_15.H.45_OTA_0450_all_2202142225:vendor | 2a6a0a8390434de2f27df2ec9d6fa7a30a31b32aa4e799aa75c809167c228a3f | Adreno 650 SQE
-vendor/firmware/a650_gmu.bin | OnePlus8ProHydrogen_15.H.45_OTA_0450_all_2202142225:vendor | df79fa8482fcc7587bb239b9c9e2b24bce4729893b990fe3f82b30da8175b01c | Adreno 650 GMU
+vendor/firmware/a650_zap.elf | IN2020_11.F.64_2640_202304071314:vendor | 66afc187d0080014d4556c63987ae5222aa081792bfe9db4ba27b28c298af26a | Adreno 650 ZAP
+vendor/firmware/a650_zap.b00 | IN2020_11.F.64_2640_202304071314:vendor | ec9b9d5a67456384809624b14a00d15d36297e5f2e75728504cd872bc95e0947 | Adreno 650 ZAP split
+vendor/firmware/a650_zap.b01 | IN2020_11.F.64_2640_202304071314:vendor | 0cb15804a211908cb5dccd5e04c12992619bcfed7a6112ad4835244422a1effd | Adreno 650 ZAP split
+vendor/firmware/a650_zap.b02 | IN2020_11.F.64_2640_202304071314:vendor | a415e5452fa8f597670a6e51010e97bfabca7d20fbce8044caed64d9d5873113 | Adreno 650 ZAP split
+vendor/firmware/a650_zap.mdt | IN2020_11.F.64_2640_202304071314:vendor | f549801110c7686527b036e8e530f09b932f09f3cceaca13f18089f2569a5c08 | Adreno 650 ZAP split
+vendor/firmware/a650_sqe.fw | IN2020_11.F.64_2640_202304071314:vendor | b4c27420fd6a5c6b511b254cc0fad8cdd40eea38ceb3418f895a1084f4460487 | Adreno 650 SQE
+vendor/firmware/a650_gmu.bin | IN2020_11.F.64_2640_202304071314:vendor | df79fa8482fcc7587bb239b9c9e2b24bce4729893b990fe3f82b30da8175b01c | Adreno 650 GMU
 # Required from the stock ColorOS 11 super.img (vendor_a); the Hydrogen 15.H.45
 # vendor/odm/system do not carry the S6SY791/UFS firmware.
 vendor/firmware/s6sy791.fw | IN2020domestic_11_13.1.0.185CN01:vendor_a | REQUIRED_SHA256 | S6SY791 touch
