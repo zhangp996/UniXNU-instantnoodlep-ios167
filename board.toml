@@ -148,6 +148,7 @@ kernel_args = [
   "sm8250-gpu-alioth=12",
   "touchscreen=1",
   "touch-hid=1",
+  "touch-evdrv=1",
   "backlight=1",
   "backlight-control=1",
   "bl-dsi=1",
