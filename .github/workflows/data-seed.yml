@@ -111,6 +111,57 @@ jobs:
           python3 scripts/make-data-seed.py "$MOUNT" "$RUNNER_TEMP/data.dbr" "${args[@]}"
           ls -la "$RUNNER_TEMP/data.dbr"
 
+      - name: Drop stale APFS volume superblocks from the packed seed
+        # hdiutil create -fs APFS makes a role-less placeholder volume. make-data-seed.py deletes it and adds the Data
+        # volume with APFS_VOL_ROLE_DATA, but the placeholder's APSB superblock survives in the raw image, so
+        # runtime.py:seed_uuid() then sees two volume UUIDs and refuses the seed. Zero every APSB whose volume UUID is
+        # not the Data volume's (the one that appears most often) and repack.
+        working-directory: UniXNU
+        run: |
+          python3 - "$RUNNER_TEMP/data.dbr" <<'PY'
+          import importlib.util
+          import sys
+          import uuid
+          from pathlib import Path
+
+          spec = importlib.util.spec_from_file_location('packed_ramdisk', 'drivers/DarwinBoot/Test/packed_ramdisk.py')
+          module = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+
+          seed = Path(sys.argv[1])
+          blob = seed.read_bytes()
+          logical, extents = module.regions(blob)
+          entries = []
+          for offset, data in extents:
+              for at in range(0, len(data), 4096):
+                  block = bytes(data[at:at + 4096])
+                  if block[32:36] == b'APSB':
+                      entries.append((offset + at, str(uuid.UUID(bytes=block[240:256])).upper()))
+          if not entries:
+              raise SystemExit('no APSB superblocks found')
+          counts = {}
+          for _, value in entries:
+              counts[value] = counts.get(value, 0) + 1
+          keep = max(counts, key=counts.get)
+          stale = [offset for offset, value in entries if value != keep]
+          print('volume UUIDs', counts, 'keep', keep, 'drop', [value for _, value in entries if value != keep])
+          if not stale:
+              print('already one volume UUID')
+              raise SystemExit(0)
+          raw = seed.with_suffix('.raw')
+          with raw.open('wb') as handle:
+              handle.truncate(logical)
+              for offset, data in extents:
+                  handle.seek(offset)
+                  handle.write(bytes(data))
+              for offset in stale:
+                  handle.seek(offset)
+                  handle.write(b'\x00' * 4096)
+          module.pack(raw, seed)
+          raw.unlink()
+          print('repacked %s (%d bytes)' % (seed, seed.stat().st_size))
+          PY
+
       - name: Report the APFS container and Data volume UUID of the seed
         # A regenerated seed is a new installation: the APFS container and the Data volume get fresh UUIDs, and the
         # port binds the volume UUID (CONFIG_XNU_OWNER_DATA_VOLUME_UUID, runtime.bind_seed). Without this step the run
