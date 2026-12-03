@@ -33,6 +33,10 @@ archives = [
   "component:RamBlock",
   "component:AppleKeyStoreState",
   "component:ShengUfs",
+  # Official GopFramebuffer component selected in [components]. The working 20H392 legacy
+  # display archive (build-gop-legacy-display-20h392.py) is a device-owned overlay still
+  # built outside this repository; see porting.toml display/limits.
+  "component:GopFramebuffer",
   # Bind NativeUfs's inherited IOBlockStorageDevice imports to the statically measured
   # 20H392 donor addresses (audit-20h392-storage-abi.py) and re-archive libShengUfs.a.
   "build-storage-bindings.py",
@@ -122,7 +126,47 @@ timeout = 3
 # to the 21H461 iPadOS build, so this board passes its own 20H392 build explicitly.
 skip_setup_tool = "scripts/seed-data-skip-setup.py"
 skip_setup_args = ["--no-auto-dim", "--build=20H392"]
-kernel_args = ["-v", "serial=3", "native-ufs-root=1"]
+# Working 20H392 command line (595 B, the same set passed by the u2 comparison build).
+# Keep it here so a clean scripts/package.sh build enables the display/GPU/input/storage paths;
+# the custom display/input/GPU archives themselves are still device-owned and outside this repo.
+kernel_args = [
+  "native-ufs-root=1",
+  "pmgr=2",
+  "sheng-pmgr=2",
+  "smp=1",
+  "data-persist=2",
+  "-apfs_shared_datavolume",
+  "persona-precreate=1",
+  "panic_on_crash_disabled=1",
+  "offline-mobile-graphics-load=1",
+  "offline-legacy-register=1",
+  "qcom-usb-debug=1",
+  "vsync=120",
+  "aks=1",
+  "sheng-aks=1",
+  "offline-key-events=1",
+  "sm8250-gpu-alioth=12",
+  "touchscreen=1",
+  "touch-hid=1",
+  "backlight=1",
+  "backlight-control=1",
+  "bl-dsi=1",
+  "native-vroot-cache=1",
+  "vm_compressor=2",
+  "kt_fixed_zones=120",
+  "armcpu-edge=1",
+  "boot-progress=2",
+  "debug=0x15e",
+  "dk=0",
+  "offline-legacy-gop=1",
+  "offline-legacy-pm=1",
+  "offline-legacy-phase=4",
+  "offline-legacy-observe-only=1",
+  "fb-gpu=1",
+  "boot-ui-trace=1",
+  "gpu-addon=1",
+  "ram-system-watchdog=1",
+]
 
 [payload.adt]
 root_match_volume_uuid = "DADD93F8-DBBF-4B17-A1DF-0F11E64172F7"

@@ -21,11 +21,17 @@
 # Firmware DTB (consumed by the firmware build, in uefi-instantnoodlep/Resources/DTBs):
 #   instantnoodlep.dtb | validated firmware | f7fa0c06d6719bd9a04f3a39be7fd117a527ced59904b5c76da8ae37c5de27f7 | UEFI FDT
 #
-# Still to extract from super.img (vendor_a, via lpunpack) before storage/GPU/input builds:
-#   a650_zap.elf / a650_sqe.fw / a650_gmu.bin | vendor firmware | (unmeasured) | Adreno 650 [gpu]
-#   s6sy791*.fw                              | vendor firmware | (unmeasured) | S6SY791 touch [input]
-#   ufs PHY/ICE firmware                     | vendor firmware | (unmeasured) | UFS [storage]
-#   NON-HLOS.bin (modem/adsp/cdsp/slpi)      | stock NON-HLOS  | (in package)  | baseband/DSP [network/audio]
-#   dspso.bin                                | stock dspso     | (in package)  | DSP shared objects [audio]
+# Required from super.img (vendor_a, via lpunpack) before the GPU/input/storage areas can be
+# completed. The paths and source are recorded; SHA-256 stays REQUIRED_ until the stock
+# super.img is unpacked and the exact vendor filename is measured. Do not commit the files.
+#   relative path | source | SHA-256 | consumer
+vendor/firmware/a650_zap.elf | super.img:vendor_a | REQUIRED_SHA256 | Adreno 650 ZAP
+vendor/firmware/a650_sqe.fw | super.img:vendor_a | REQUIRED_SHA256 | Adreno 650 SQE
+vendor/firmware/a650_gmu.bin | super.img:vendor_a | REQUIRED_SHA256 | Adreno 650 GMU
+vendor/firmware/s6sy791.fw | super.img:vendor_a | REQUIRED_SHA256 | S6SY791 touch (stock name may carry a variant suffix)
+vendor/firmware/ufs_phy.bin | super.img:vendor_a | REQUIRED_SHA256 | UFS PHY
+vendor/firmware/ice.bin | super.img:vendor_a | REQUIRED_SHA256 | UFS ICE
+#   NON-HLOS.bin (modem/adsp/cdsp/slpi) | stock NON-HLOS | (in package) | baseband/DSP [network/audio]
+#   dspso.bin | stock dspso | (in package) | DSP shared objects [audio]
 #
 # super.img is 8 GiB; extract only the named vendor firmware files, do not commit them.
