@@ -63,6 +63,29 @@ jobs:
           path: UniXNU
           submodules: recursive
 
+      - name: Patch the seed generator to set APFS_VOL_ROLE_DATA
+        # usermanagerd identifies the userdata volume by APFS role; a role-less Data volume fails UMD_INIT
+        # with ENODEV. scripts/make-data-seed.py only does hdiutil create -fs APFS, so add the role change
+        # on the attached 32 MiB volume before it is detached. The container grow preserves the volume role.
+        working-directory: UniXNU
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path('scripts/make-data-seed.py')
+          text = path.read_text()
+          anchor = "        finally:\n            subprocess.run(['hdiutil', 'detach', device], check=True)"
+          insert = (
+              "            subprocess.run(['diskutil', 'apfs', 'changeVolumeRole', device, 'D'], check=True)\n"
+              "            subprocess.run(['diskutil', 'apfs', 'list'], check=True)\n"
+          )
+          if 'changeVolumeRole' in text:
+              raise SystemExit('make-data-seed.py already sets the volume role')
+          if anchor not in text:
+              raise SystemExit('make-data-seed.py anchor moved; patch by hand')
+          path.write_text(text.replace(anchor, insert + anchor))
+          print('patched scripts/make-data-seed.py')
+          PY
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
