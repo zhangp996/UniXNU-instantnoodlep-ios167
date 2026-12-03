@@ -27,7 +27,9 @@
 - **事实**：这次 3 GiB 启动在 Data 挂载后没有用户态输出，约 2 分钟后 CDC 端口消失、设备回到 fastboot。
 - **对照**：同一天的 8 GiB 运行（`livecap523-slot.log`、`livecap524-legacy.log`）能到
   launchd/backboardd/SpringBoard；因此硬件、UFS 和基本启动链本身仍然可用，失败与
-  3 GiB seed/adopt 镜像相关。
+  3 GiB seed/adopt 镜像相关。但 12-03 12:25 的 8 GiB 基线（`livecap528-8g-baseline.log`）
+  也在约 179–201 s 丢 CDC 端口——**端口消失本身不是 3 GiB 特有**；3 GiB 的差别是它在
+  端口消失前没有进入用户态。
 - **推断（未证实）**：3 GiB seed 残留上一代 APFS 卷超级块、构建时手写
   `CONFIG_XNU_OWNER_DATA_VOLUME_UUID` 的路径，可能在 Data 挂载后的用户态初始化里触发
   重置/挂起；没有 panic 文本，无法区分「内核 reset」与「用户态挂起后看门狗复位」。
